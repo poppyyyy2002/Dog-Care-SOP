@@ -2471,11 +2471,26 @@
                 canvas.width = img.width;
                 canvas.height = img.height;
                 ctx.drawImage(img, 0, 0);
-                const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                const w = canvas.width, h = canvas.height;
+                const imgData = ctx.getImageData(0, 0, w, h);
                 const d = imgData.data;
-                for (let i = 0; i < d.length; i += 4) {
-                    if (d[i] > 235 && d[i + 1] > 235 && d[i + 2] > 235) {
-                        d[i + 3] = 0;
+                const visited = new Uint8Array(w * h);
+                const stack = [];
+                for (let x = 0; x < w; x++) { stack.push(x, 0, x, h - 1); }
+                for (let y = 0; y < h; y++) { stack.push(0, y, w - 1, y); }
+                while (stack.length > 0) {
+                    const y = stack.pop();
+                    const x = stack.pop();
+                    if (x < 0 || x >= w || y < 0 || y >= h) continue;
+                    const idx = y * w + x;
+                    if (visited[idx]) continue;
+                    visited[idx] = 1;
+                    const p = idx * 4;
+                    const r = d[p], g = d[p + 1], b = d[p + 2];
+                    const maxC = Math.max(r, g, b), minC = Math.min(r, g, b);
+                    if (r > 195 && g > 195 && b > 195 && (maxC - minC) < 30) {
+                        d[p + 3] = 0;
+                        stack.push(x + 1, y, x - 1, y, x, y + 1, x, y - 1);
                     }
                 }
                 ctx.putImageData(imgData, 0, 0);
