@@ -434,7 +434,7 @@
                 <strong><input type="checkbox" id="c-6" class="auto-save"> <span data-i18n="chk6Title">🏠 Home Safety Check</span></strong>
                 <div data-i18n-html="chk6Desc"></div>
             </div>
-            <img src="A Warm and Inviting City Apartment For a Rescue Dog and Her Owners.jpeg" alt="Home Safety" class="checklist-image">
+            <img src="Мальтипу.jpeg" alt="Home Safety" class="checklist-image">
         </div>
     </div>
 
@@ -546,9 +546,9 @@
     <div class="section-box">
         <h2 data-i18n="trainingTitle">Training Tips</h2>
         <div class="training-grid">
-            <div class="training-tile"><i class="fa-solid fa-toilet"></i><h4 data-i18n="train1Title">Potty</h4><p data-i18n="train1Desc">Go out every 2 hours & after meals. Reward success!</p></div>
-            <div class="training-tile"><i class="fa-solid fa-hand"></i><h4 data-i18n="train2Title">Sit</h4><p data-i18n="train2Desc">Hold treat over nose. Move it back over head. Praise!</p></div>
-            <div class="training-tile"><i class="fa-solid fa-anchor"></i><h4 data-i18n="train3Title">Stay</h4><p data-i18n="train3Desc">Use a flat palm. Start with 2 seconds, then reward.</p></div>
+            <div class="training-tile"><i class="fa-solid fa-toilet"></i><h4 data-i18n="train1Title">Potty</h4><div data-i18n-html="train1Desc" style="text-align:left;"></div></div>
+            <div class="training-tile"><i class="fa-solid fa-hand"></i><h4 data-i18n="train2Title">Sit</h4><div data-i18n-html="train2Desc" style="text-align:left;"></div></div>
+            <div class="training-tile"><i class="fa-solid fa-anchor"></i><h4 data-i18n="train3Title">Stay</h4><div data-i18n-html="train3Desc" style="text-align:left;"></div></div>
         </div>
         <div class="video-section-title" data-i18n="videoSectionTitle">Recommended Training Videos</div>
         <div class="video-grid">
@@ -712,11 +712,11 @@
             dewormLegend: `<span class="status-icon icon-check"></span> = Effective, <span class="status-icon icon-cross"></span> = Ineffective, <span class="status-icon icon-warn"></span> = Partially Effective / Conditional`,
             trainingTitle: "Training Tips",
             train1Title: "Potty",
-            train1Desc: "Go out every 2 hours & after meals. Reward success!",
+            train1Desc: `<ul class="checklist-list"><li>Take your dog out every 2 hours, right after waking up, 15 mins after meals, and after play. Reward success!</li><li>When sniffing and circling, guide them to the pee pad.</li><li>Reward immediately for going in the right spot; never scold accidents (scolding teaches them to hide and pee).</li></ul>`,
             train2Title: "Sit",
-            train2Desc: "Hold treat over nose. Move it back over head. Praise!",
+            train2Desc: `<ul class="checklist-list"><li>Hold a treat in front of their nose and slowly move it back over their head.</li><li>As soon as their bottom touches the floor, say "Good!" and give the treat.</li><li>Repeat until consistent, then add the "Sit" cue right before the motion.</li></ul>`,
             train3Title: "Stay",
-            train3Desc: "Use a flat palm. Start with 2 seconds, then reward.",
+            train3Desc: `<ul class="checklist-list"><li>Have your dog sit, show a flat palm stop gesture, and say "Stay".</li><li>Step back half a step; if they don't move, reward within 2 seconds (walk back to feed them so they learn to stay in place).</li><li>Gradually increase duration and distance after a few successes.</li></ul>`,
             videoSectionTitle: "Recommended Training Videos",
             vidPotty: "Potty Training",
             vidSocial: "Socialization Training",
@@ -767,7 +767,7 @@
             chk5Title: "🐕‍🦺 外出",
             chk5Desc: `<ul class="checklist-list"><li>外出使用防掙脫胸背帶與掛名牌的項圈</li><li>約 1.5 至 2 公尺的固定長度牽繩</li><li>撿便袋以及警示燈</li></ul>`,
             chk6Title: "🏠 環境安全檢查",
-            chk6Desc: `<ul class="checklist-list"><li>收好危險物品：將電線、清潔劑、藥物、塑膠袋，以及對狗有毒的食物（如巧克力、洋蔥、葡萄、木糖醇）收進櫃子或高處避免誤食或觸電</li><li>防滑與防墜：確認陽台與窗戶縫隙安全</li><li>磁磚等光滑地板，在活動區鋪設防滑墊，保護關節</li><li>在安靜的角落，擺放睡窩（或運輸籠）、水碗與尿布墊，讓狗狗有能夠躲藏休息的區域</li></ul>`,
+            chk6Desc: `<ul class="checklist-list"><li>將電線、清潔劑、藥物、塑膠袋，以及對狗有毒的食物（如巧克力、洋蔥、葡萄、木糖醇）收進櫃子或高處，避免誤食或觸電</li><li>防滑與防墜：確認陽台與窗戶縫隙安全</li><li>磁磚等光滑地板，在活動區鋪設防滑墊，保護關節</li><li>在安靜的角落，擺放睡窩（或運輸籠）、水碗與尿布墊，讓狗狗有能夠躲藏休息的區域</li></ul>`,
             exerciseTitle: "運動與休息指南",
             thType: "狗狗類型",
             thExercise: "運動時間",
@@ -812,12 +812,12 @@
             dtColTape: "絛蟲",
             dewormLegend: `<span class="status-icon icon-check"></span>＝有效防護、<span class="status-icon icon-cross"></span>＝無效、<span class="status-icon icon-warn"></span>＝部分有效或有條件限制`,
             trainingTitle: "基礎訓練小技巧",
-            train1Title: "定點如廁",
-            train1Desc: "每 2 小時及飯後帶去上廁所，成功後立即給予獎勵！",
+            train1Title: "定點上廁所",
+            train1Desc: `<ul class="checklist-list"><li>每 2 小時以及剛睡醒、吃飽後 15 分鐘、玩耍後帶去上廁所，成功後立即給予獎勵！</li><li>低頭繞圈嗅聞時，引導牠至尿布墊。</li><li>在正確位置上廁所，馬上給零食和稱讚；不小心尿在外面，不要打罵（打罵會讓牠以為排泄本身是錯的，而躲起來偷尿）。</li></ul>`,
             train2Title: "坐下",
-            train2Desc: "將零食放在鼻前，慢慢往頭頂後方移動並給予稱讚！",
+            train2Desc: `<ul class="checklist-list"><li>將零食放在鼻前，慢慢往頭頂後方移動並給予稱讚！</li><li>屁股一碰到地板，立刻說「好棒」並餵食零食。</li><li>重複練習到牠每次都會跟著坐下，在動作開始前加入「坐下」口令。</li></ul>`,
             train3Title: "等待",
-            train3Desc: "伸平手掌示意，從等待 2 秒開始練習，成功後獎勵。",
+            train3Desc: `<ul class="checklist-list"><li>先讓狗狗坐下，在牠面前比出停的手勢說「等等」。</li><li>退後半步，若狗狗沒動，2 秒內餵食獎勵（注意：不要叫牠過來吃，要走回去餵，牠才懂要待在原地）。</li><li>成功幾次後，再拉長等待的秒數與後退的距離。</li></ul>`,
             videoSectionTitle: "推薦訓練影片",
             vidPotty: "定點上廁所",
             vidSocial: "社會化訓練",
