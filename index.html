@@ -10,6 +10,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         /* --- 1. 你原本的所有樣式 (完全保留) --- */
+        html {
+            scroll-behavior: smooth;
+        }
         body {
             font-family: 'Poppins', sans-serif;
             background-color: #ffdbb6;
@@ -158,6 +161,38 @@
         .video-card i {
             color: #ef4444;
             font-size: 1.5rem;
+        }
+        .floating-nav {
+            position: fixed;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid #ffe5df;
+            border-radius: 18px;
+            padding: 12px 10px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .floating-nav a {
+            text-decoration: none;
+            color: #5d688a;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 6px 10px;
+            border-radius: 10px;
+            white-space: nowrap;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+        .floating-nav a:hover {
+            background: #5d688a;
+            color: white;
+        }
+        @media (max-width: 1280px) {
+            .floating-nav { display: none; }
         }
         .vet-finder-box {
             margin-top: 25px;
@@ -404,7 +439,10 @@
 
         @media print {
             .admin-controls, .lang-switcher, .subtitle-note, input[type="checkbox"] { display: none !important; }
-            body { background: white; padding: 0; }
+            html {
+            scroll-behavior: smooth;
+        }
+        body { background: white; padding: 0; }
             .section-box { box-shadow: none; border: 1px solid #eee; page-break-inside: avoid; }
             body.print-routine-only .section-box:not(#routineSection),
             body.print-routine-only h1,
@@ -562,6 +600,19 @@
 </head>
 <body>
 
+<nav class="floating-nav" aria-label="Quick Navigation">
+    <a href="#sec-profile" data-i18n="navProfile">🐶 狗狗檔案</a>
+    <a href="#sec-checklist" data-i18n="navChecklist">📋 必備清單</a>
+    <a href="#sec-medical" data-i18n="navMedical">🏥 醫療與照顧</a>
+    <a href="#sec-exercise" data-i18n="navExercise">🦮 活動與休息</a>
+    <a href="#sec-calc" data-i18n="navCalc">🥣 飲食與看診</a>
+    <a href="#sec-deworm" data-i18n="navDeworm">💊 驅蟲藥表</a>
+    <a href="#sec-training" data-i18n="navTraining">🎓 基礎訓練</a>
+    <a href="#sec-faq" data-i18n="navFaq">❓ 常見問答</a>
+    <a href="#sec-logs" data-i18n="navLogs">📝 日常管理</a>
+    <a href="#routineSection" data-i18n="navRoutine">📅 每日作息</a>
+</nav>
+
 <div class="container">
     <div class="top-actions">
         <div class="admin-controls">
@@ -581,7 +632,7 @@
         Welcome to the Dog Care Manual! We hope this helps first-time dog owners get started quickly. Wishing you and your dog a wonderful time together!
     </div>
 
-    <div class="section-box">
+    <div class="section-box" id="sec-profile">
         <h2 data-i18n="profileTitle">Dog Profile</h2>
         <div class="profile-card">
             <div style="text-align: center; min-width: 150px;">
@@ -607,7 +658,7 @@
         </div>
     </div>
 
-    <div class="section-box">
+    <div class="section-box" id="sec-checklist">
         <h2 data-i18n="checklistTitle">Checklist</h2>
         <p class="section-subnote" data-i18n="checklistSubnote">Check off what you have prepared! Your dog can't wait to meet you 🥰</p>
         <div class="checklist-item">
@@ -654,7 +705,7 @@
         </div>
     </div>
 
-    <div class="section-box" style="text-align: center;">
+    <div class="section-box" id="sec-medical" style="text-align: center;">
         <h2 data-i18n="medCareTitle">Medical & Care</h2>
         <div style="display: flex; justify-content: center;">
             <a href="https://www.google.com/maps/search/24hr+veterinary+hospital+near+me" target="_blank" class="btn-tool btn-emergency"><i class="fa-solid fa-truck-medical"></i> <span data-i18n="btnEmergency">Emergency Vet Finder</span></a>
@@ -664,12 +715,28 @@
             <div class="vet-controls">
                 <select id="vet-city" onchange="updateVetDistricts()">
                     <option value="">選擇縣市</option>
+                    <option value="基隆市">基隆市</option>
                     <option value="台北市">台北市</option>
                     <option value="新北市">新北市</option>
                     <option value="桃園市">桃園市</option>
+                    <option value="新竹市">新竹市</option>
+                    <option value="新竹縣">新竹縣</option>
+                    <option value="苗栗縣">苗栗縣</option>
                     <option value="台中市">台中市</option>
+                    <option value="彰化縣">彰化縣</option>
+                    <option value="南投縣">南投縣</option>
+                    <option value="雲林縣">雲林縣</option>
+                    <option value="嘉義市">嘉義市</option>
+                    <option value="嘉義縣">嘉義縣</option>
                     <option value="台南市">台南市</option>
                     <option value="高雄市">高雄市</option>
+                    <option value="屏東縣">屏東縣</option>
+                    <option value="宜蘭縣">宜蘭縣</option>
+                    <option value="花蓮縣">花蓮縣</option>
+                    <option value="台東縣">台東縣</option>
+                    <option value="澎湖縣">澎湖縣</option>
+                    <option value="金門縣">金門縣</option>
+                    <option value="連江縣">連江縣</option>
                 </select>
                 <select id="vet-district" onchange="searchVets()">
                     <option value="">選擇區域</option>
@@ -681,7 +748,7 @@
         </div>
     </div>
 
-    <div class="section-box">
+    <div class="section-box" id="sec-exercise">
         <h2 data-i18n="exerciseTitle">Activity & Rest Time</h2>
         <p class="section-subnote" data-i18n="exerciseSubnote">Choose activities suited to your dog's needs 🦮</p>
         <table class="exercise-table">
@@ -698,7 +765,7 @@
         </table>
     </div>
 
-    <div class="logger-grid">
+    <div class="logger-grid" id="sec-calc">
         <div class="section-box">
             <h2 style="font-size: 2rem;" data-i18n="kibbleTitle">Diet Calculator</h2>
             <div class="calc-box">
@@ -756,7 +823,7 @@
         </div>
     </div>
 
-    <div class="section-box">
+    <div class="section-box" id="sec-deworm">
         <h2 data-i18n="dewormTableTitle">Deworming Medication Reference</h2>
         <p style="text-align: center; margin: -10px 0 20px 0; font-size: 0.9rem; color: #7a5a58;" data-i18n-html="dewormLegend"></p>
         <div style="overflow-x: auto;">
@@ -799,7 +866,7 @@
         </div>
     </div>
 
-    <div class="section-box">
+    <div class="section-box" id="sec-training">
         <h2 data-i18n="trainingTitle">Training Tips</h2>
         <p class="section-subnote" data-i18n="trainingSubnote">The secret to living more smoothly with your dog. 😁</p>
         <div class="training-grid">
@@ -836,7 +903,7 @@
         </div>
     </div>
 
-    <div class="section-box">
+    <div class="section-box" id="sec-faq">
         <h2 data-i18n="faqTitle">Common Q&A</h2>
         <p class="section-subnote" data-i18n="faqSubnote">First time raising a dog? Have lots of questions? Let's get to know dogs better! 🐶</p>
         <div class="faq-cat-tabs" id="faqCatTabs">
@@ -849,7 +916,7 @@
         <div id="faqCategoryContent"></div>
     </div>
 
-    <div class="section-box">
+    <div class="section-box" id="sec-logs">
         <h2 data-i18n="logsTitle">Management Logs</h2>
         <p class="section-subnote" data-i18n="logsSubnote">Good budgeting habits and tracking weight changes are also very important 🐷</p>
         <div class="logger-grid">
@@ -1593,12 +1660,28 @@
     }
 
     const vetDistrictMap = {
-        "台北市": ["大安區", "信義區", "中山區", "松山區", "內湖區", "士林區"],
-        "新北市": ["板橋區", "中和區", "新莊區", "三重區", "新店區"],
-        "桃園市": ["桃園區", "中壢區", "平鎮區"],
-        "台中市": ["西區", "西屯區", "北屯區", "南屯區"],
-        "台南市": ["東區", "永康區", "中西區"],
-        "高雄市": ["左營區", "鼓山區", "三民區", "苓雅區"]
+        "基隆市": ["仁愛區", "信義區", "中正區", "中山區", "安樂區", "暖暖區", "七堵區"],
+        "台北市": ["中正區", "大同區", "中山區", "松山區", "大安區", "萬華區", "信義區", "士林區", "北投區", "內湖區", "南港區", "文山區"],
+        "新北市": ["板橋區", "三重區", "中和區", "永和區", "新莊區", "新店區", "土城區", "蘆洲區", "樹林區", "汐止區", "淡水區", "林口區", "三峽區"],
+        "桃園市": ["桃園區", "中壢區", "平鎮區", "八德區", "楊梅區", "蘆竹區", "龜山區", "龍潭區", "大溪區"],
+        "新竹市": ["東區", "北區", "香山區"],
+        "新竹縣": ["竹北市", "竹東鎮", "新豐鄉", "湖口鄉"],
+        "苗栗縣": ["苗栗市", "頭份市", "竹南鎮", "苑裡鎮"],
+        "台中市": ["中區", "東區", "南區", "西區", "北區", "北屯區", "西屯區", "南屯區", "太平區", "大里區", "豐原區", "沙鹿區"],
+        "彰化縣": ["彰化市", "員林市", "和美鎮", "鹿港鎮"],
+        "南投縣": ["南投市", "草屯鎮", "埔里鎮"],
+        "雲林縣": ["斗六市", "虎尾鎮", "斗南鎮"],
+        "嘉義市": ["東區", "西區"],
+        "嘉義縣": ["太保市", "朴子市", "民雄鄉"],
+        "台南市": ["中西區", "東區", "南區", "北區", "安平區", "安南區", "永康區", "歸仁區", "新營區", "善化區"],
+        "高雄市": ["楠梓區", "左營區", "鼓山區", "三民區", "苓雅區", "新興區", "前金區", "前鎮區", "小港區", "鳳山區", "岡山區"],
+        "屏東縣": ["屏東市", "潮州鎮", "東港鎮"],
+        "宜蘭縣": ["宜蘭市", "羅東鎮", "蘇澳鎮"],
+        "花蓮縣": ["花蓮市", "吉安鄉", "玉里鎮"],
+        "台東縣": ["台東市", "成功鎮"],
+        "澎湖縣": ["馬公市"],
+        "金門縣": ["金城鎮", "金湖鎮"],
+        "連江縣": ["南竿鄉"]
     };
 
     const vetDatabase = [
@@ -1646,9 +1729,13 @@
         }
 
         let list = vetDatabase.filter(v => v.city === city && (!district || v.district === district));
+        if (list.length === 0 && district) {
+            list = vetDatabase.filter(v => v.city === city);
+        }
+        const q = encodeURIComponent(`${city} ${district} 動物醫院`);
+        const mapSearchBanner = `<div style="text-align:center; margin-bottom:15px;"><a href="https://www.google.com/maps/search/${q}" target="_blank" style="color:#5d688a; font-weight:700; font-size:0.9rem;">📍 在 Google 地圖查看「${city}${district}」所有動物醫院 →</a></div>`;
         if (list.length === 0) {
-            const q = encodeURIComponent(`${city} ${district} 動物醫院`);
-            container.innerHTML = `<div style="text-align:center; color:#7a5a58; font-size:0.9rem;">此區域尚無內建資料，建議直接：<a href="https://www.google.com/maps/search/${q}" target="_blank" style="color:#5d688a; font-weight:700;">在 Google 地圖搜尋「${city}${district} 動物醫院」</a></div>`;
+            container.innerHTML = mapSearchBanner;
             return;
         }
 
@@ -1658,7 +1745,7 @@
             return b.rating - a.rating;
         });
 
-        container.innerHTML = list.map(v => {
+        container.innerHTML = mapSearchBanner + list.map(v => {
             const specsHtml = (v.specialties && v.specialties.length > 0)
                 ? `<div class="vet-specialties">${v.specialties.map(s => `<span class="vet-tag">${s}</span>`).join('')}</div>`
                 : '';
