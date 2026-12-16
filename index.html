@@ -295,61 +295,6 @@
             margin-top: 56px;
         }
 
-        .dog-mascot-badge {
-            position: relative;
-            display: inline-block;
-            margin: 0 auto -6px auto;
-            pointer-events: none;
-        }
-
-        .dog-speech-bubble {
-            position: absolute;
-            bottom: calc(100% - 22px);
-            left: 72%;
-            background: white;
-            color: #7a5a58;
-            font-family: 'Fredoka', 'Poppins', sans-serif;
-            font-weight: 700;
-            font-size: 1.12rem;
-            line-height: 1.2;
-            padding: 7px 16px;
-            border-radius: 20px;
-            border: 2.5px solid #7a5a58;
-            box-shadow: 0 4px 12px rgba(122, 90, 88, 0.14);
-            white-space: nowrap;
-        }
-
-        .dog-speech-bubble::before {
-            content: "";
-            position: absolute;
-            bottom: -10px;
-            left: 18px;
-            transform: skewX(-18deg);
-            border-width: 10px 8px 0 5px;
-            border-style: solid;
-            border-color: #7a5a58 transparent transparent transparent;
-        }
-
-        .dog-speech-bubble::after {
-            content: "";
-            position: absolute;
-            bottom: -6px;
-            left: 19.5px;
-            transform: skewX(-18deg);
-            border-width: 8px 6px 0 4px;
-            border-style: solid;
-            border-color: white transparent transparent transparent;
-        }
-
-        .header-dog-head {
-            width: 170px;
-            height: auto;
-            object-fit: contain;
-            margin: 0;
-            display: block;
-            pointer-events: none;
-        }
-
         .floating-nav a {
             text-decoration: none;
             color: #7a5a58;
@@ -1043,17 +988,8 @@
         }
 
         @media (max-width: 768px) {
-            .header-dog-head {
-                width: 135px;
-            }
-            .dog-speech-bubble {
-                font-size: 0.95rem;
-                padding: 5px 12px;
-                left: 66%;
-                bottom: calc(100% - 18px);
-            }
             .title-hero-row {
-                margin-top: 48px;
+                margin-top: 40px;
             }
             h1 {
                 font-size: 3.5rem;
@@ -1116,10 +1052,6 @@
         </div>
 
         <div class="title-hero-row">
-            <div class="dog-mascot-badge">
-                <div class="dog-speech-bubble">Welcome!</div>
-                <img src="S__172408850_head.png" alt="Dog" class="header-dog-head">
-            </div>
             <h1 data-i18n="mainTitle">🐾 Dog Care SOP</h1>
         </div>
         <span class="author" data-i18n="author">made by Poppy H.</span>
@@ -1200,7 +1132,7 @@
                             Readiness</span></strong>
                     <div data-i18n-html="chk4Desc"></div>
                 </div>
-                <img src="How do I monitor my pet’s recovery after surgery at home_.jpeg" alt="Medical"
+                <img src="Testing for Leptospirosis in Dogs s.jpeg" alt="Medical"
                     class="checklist-image">
             </div>
             <div class="checklist-item">
@@ -1232,7 +1164,7 @@
                 <h4 style="color: #7a5a58; margin: 0 0 15px 0; text-align: center;" data-i18n="vetFinderTitle">🏥 獸醫院查詢</h4>
                 <div class="vet-controls">
                     <select id="vet-city" onchange="updateVetDistricts()">
-                        <option value="">選擇縣市</option>
+                        <option value="" data-i18n="optVetSelectCity">選擇縣市</option>
                         <option value="基隆市">基隆市</option>
                         <option value="台北市">台北市</option>
                         <option value="新北市">新北市</option>
@@ -1256,12 +1188,12 @@
                         <option value="金門縣">金門縣</option>
                         <option value="連江縣">連江縣</option>
                     </select>
-                    <select id="vet-district" onchange="searchVets()">
-                        <option value="">選擇區域</option>
+                    <select id="vet-district" onchange="resetAndSearchVets()">
+                        <option value="" data-i18n="optVetSelectDist">選擇區域</option>
                     </select>
-                    <input type="text" id="vet-address" placeholder="選填：輸入詳細地址以預估距離..." oninput="searchVets()">
+                    <input type="text" id="vet-address" data-i18n-placeholder="phVetAddress" placeholder="選填：輸入詳細地址（預估距離）或院名關鍵字..." oninput="onVetAddressInput()">
                     <button type="button" class="btn-health btn-health-save" style="flex: none; padding: 10px 18px;"
-                        onclick="searchVets()"><i class="fa-solid fa-magnifying-glass"></i> <span
+                        onclick="resetAndSearchVets()"><i class="fa-solid fa-magnifying-glass"></i> <span
                             data-i18n="btnSearchVet">搜尋</span></button>
                 </div>
                 <div id="vet-results"></div>
@@ -1766,6 +1698,7 @@
         </div>
     </div>
 
+    <script src="vets_tw.js"></script>
     <script>
         // 1. 原本的 Routine 產生邏輯 (完全保留)
         const grid = document.getElementById('routineGrid');
@@ -1852,6 +1785,10 @@
                 chk6Desc: `<ul class="checklist-list"><li>Store hazards away: keep electrical cords, cleaners, medications, plastic bags, and toxic foods (chocolate, onions, grapes, xylitol) in cabinets or high places.</li><li>Slip & fall prevention: secure balcony and window gaps.</li><li>Place non-slip mats on smooth tile floors in play areas to protect joints.</li><li>Set up a quiet corner with a bed (or crate), water bowl, and pee pad so your dog has a safe retreat.</li></ul>`,
                 medCareTitle: "Medical & Care",
                 vetFinderTitle: "🏥 Vet Clinic Finder",
+                optVetSelectCity: "Select City...",
+                optVetSelectDist: "All Districts",
+                phVetAddress: "Optional: Enter street address (distance) or clinic name...",
+                btnSearchVet: "Search",
                 exerciseTitle: "Activity & Rest Time",
                 exerciseSubnote: "Choose activities suited to your dog's needs 🦮",
                 thType: "Dog Type",
@@ -1988,6 +1925,10 @@
                 chk6Desc: `<ul class="checklist-list"><li>將電線、清潔劑、藥物、塑膠袋，以及對狗有毒的食物（如巧克力、洋蔥、葡萄、木糖醇）收進櫃子或高處，避免誤食或觸電</li><li>防滑與防墜：確認陽台與窗戶縫隙安全</li><li>磁磚等光滑地板，在活動區鋪設防滑墊，保護關節</li><li>在安靜的角落，擺放睡窩（或運輸籠）、水碗與尿布墊，讓狗狗有能夠躲藏休息的區域</li></ul>`,
                 medCareTitle: "醫療與照顧",
                 vetFinderTitle: "🏥 獸醫院查詢",
+                optVetSelectCity: "選擇縣市",
+                optVetSelectDist: "全部區域",
+                phVetAddress: "選填：輸入詳細地址（預估距離）或院名關鍵字...",
+                btnSearchVet: "搜尋",
                 exerciseTitle: "活動量與休息時間",
                 exerciseSubnote: "依據狗狗的情況選擇適合他的活動方式🦮",
                 thType: "狗狗類型",
@@ -2157,8 +2098,9 @@
             if (typeof showFaqCategory === 'function') {
                 showFaqCategory(currentFaqCategory);
             }
-            if (typeof searchVets === 'function' && document.getElementById('vet-city') && document.getElementById('vet-city').value) {
-                searchVets();
+            if (typeof searchVets === 'function' && document.getElementById('vet-city')) {
+                const curDist = document.getElementById('vet-district').value;
+                updateVetDistricts(curDist);
             }
             requestAnimationFrame(updateFloatingBoneBg);
         }
@@ -2659,119 +2601,298 @@
             }).join('');
         }
 
-        const vetDistrictMap = {
-            "基隆市": ["仁愛區", "信義區", "中正區", "中山區", "安樂區", "暖暖區", "七堵區"],
-            "台北市": ["中正區", "大同區", "中山區", "松山區", "大安區", "萬華區", "信義區", "士林區", "北投區", "內湖區", "南港區", "文山區"],
-            "新北市": ["板橋區", "三重區", "中和區", "永和區", "新莊區", "新店區", "土城區", "蘆洲區", "樹林區", "汐止區", "淡水區", "林口區", "三峽區"],
-            "桃園市": ["桃園區", "中壢區", "平鎮區", "八德區", "楊梅區", "蘆竹區", "龜山區", "龍潭區", "大溪區"],
-            "新竹市": ["東區", "北區", "香山區"],
-            "新竹縣": ["竹北市", "竹東鎮", "新豐鄉", "湖口鄉"],
-            "苗栗縣": ["苗栗市", "頭份市", "竹南鎮", "苑裡鎮"],
-            "台中市": ["中區", "東區", "南區", "西區", "北區", "北屯區", "西屯區", "南屯區", "太平區", "大里區", "豐原區", "沙鹿區"],
-            "彰化縣": ["彰化市", "員林市", "和美鎮", "鹿港鎮"],
-            "南投縣": ["南投市", "草屯鎮", "埔里鎮"],
-            "雲林縣": ["斗六市", "虎尾鎮", "斗南鎮"],
-            "嘉義市": ["東區", "西區"],
-            "嘉義縣": ["太保市", "朴子市", "民雄鄉"],
-            "台南市": ["中西區", "東區", "南區", "北區", "安平區", "安南區", "永康區", "歸仁區", "新營區", "善化區"],
-            "高雄市": ["楠梓區", "左營區", "鼓山區", "三民區", "苓雅區", "新興區", "前金區", "前鎮區", "小港區", "鳳山區", "岡山區"],
-            "屏東縣": ["屏東市", "潮州鎮", "東港鎮"],
-            "宜蘭縣": ["宜蘭市", "羅東鎮", "蘇澳鎮"],
-            "花蓮縣": ["花蓮市", "吉安鄉", "玉里鎮"],
-            "台東縣": ["台東市", "成功鎮"],
-            "澎湖縣": ["馬公市"],
-            "金門縣": ["金城鎮", "金湖鎮"],
-            "連江縣": ["南竿鄉"]
-        };
+        let vetDisplayLimit = 15;
+        let geocodeTimer = null;
+        const geocodeCache = {};
+        let currentUserCoords = null;
+        let lastGeocodedQuery = '';
 
-        const vetDatabase = [
-            { city: "台北市", district: "大安區", name: "大安動物醫院", rating: 4.9, specialties: ["骨科", "心臟科", "一般內科"], hours: "09:30 - 21:30（週日休）", address: "台北市大安區復興南路二段", reviews: ["醫師講解非常仔細，狗狗看診完全不緊張！", "環境乾淨沒有異味，護理人員很溫柔。", "收費透明合理，會主動追蹤術後狀況。"] },
-            { city: "台北市", district: "大安區", name: "仁愛24小時動物急診中心", rating: 4.7, specialties: ["24H急診", "重症加護", "軟組織外科"], hours: "24 小時營業", address: "台北市大安區仁愛路四段", reviews: ["半夜狗狗誤食急診，醫師處理非常迅速專業。", "雖然急診人多但流程清楚，令人安心。", "設備齊全，有專門的住院觀察室。"] },
-            { city: "台北市", district: "大安區", name: "安和毛孩診所", rating: 4.5, specialties: ["皮膚科", "預防醫學"], hours: "10:00 - 20:00", address: "台北市大安區安和路一段", reviews: ["看皮膚過敏很有經驗，藥浴配方有效。", "預約制不用等太久。", "醫師很有耐心回答新手飼主的問題。"] },
-            { city: "台北市", district: "信義區", name: "信義康寧動物醫院", rating: 4.8, specialties: ["牙科", "超音波檢查"], hours: "10:00 - 21:00", address: "台北市信義區莊敬路", reviews: ["洗牙很仔細，麻醉前檢查很完整。", "態度親切，對老犬很有耐心。", "交通方便，附近好停車。"] },
-            { city: "台北市", district: "中山區", name: "中山慈愛動物醫院", rating: 4.6, specialties: ["眼科", "一般外科"], hours: "09:00 - 21:00", address: "台北市中山區民生東路二段", reviews: ["看眼睛很專業，檢查儀器很新。", "醫師會用模型解釋病因，很容易懂。", "價格公道，不會強迫推銷。"] },
-            { city: "新北市", district: "板橋區", name: "板橋亞東動物醫院", rating: 4.8, specialties: ["內科", "骨科", "健檢"], hours: "09:30 - 21:00", address: "新北市板橋區文化路一段", reviews: ["健檢項目很詳細，報告解說清楚。", "醫師對大型犬也很有辦法。", "診間寬敞明亮，推推！"] },
-            { city: "新北市", district: "中和區", name: "中和安心獸醫院", rating: 4.6, specialties: [], hours: "10:00 - 21:30", address: "新北市中和區景平路", reviews: ["家附近最信賴的醫院，打疫苗很快。", "護理師會幫忙安撫狗狗。", "營業到比較晚，下班帶去看很方便。"] },
-            { city: "桃園市", district: "桃園區", name: "桃園藝文動物醫院", rating: 4.9, specialties: ["心臟科", "影像診斷", "貓狗分流"], hours: "09:30 - 21:00", address: "桃園市桃園區中正路", reviews: ["新開的醫院設備超好，醫師很溫柔。", "候診區分開很貼心，狗狗不會太焦慮。", "檢查非常仔細，大推！"] },
-            { city: "台中市", district: "西區", name: "台中草悟道動物醫院", rating: 4.8, specialties: ["皮膚科", "腫瘤科", "中獸醫針灸"], hours: "10:00 - 20:30", address: "台中市西區公益路", reviews: ["老狗關節針灸後明顯改善很多！", "醫師非常有愛心，會蹲下來跟狗狗互動。", "環境很溫馨，像咖啡廳一樣放鬆。"] },
-            { city: "台南市", district: "東區", name: "台南成大動物醫院", rating: 4.7, specialties: ["一般內外科", "復健科"], hours: "09:30 - 21:00", address: "台南市東區長榮路二段", reviews: ["醫師經驗豐富，診斷很準確。", "復健設備齊全，對術後恢復很有幫助。", "收費實在，在地經營很久了。"] },
-            { city: "高雄市", district: "左營區", name: "左營巨蛋動物醫院", rating: 4.8, specialties: ["24H急診", "微創外科", "牙科"], hours: "24 小時營業", address: "高雄市左營區博愛二路", reviews: ["半夜急診救了毛孩一命，非常感謝！", "醫師團隊很專業，分工明確。", "住院照護很細心，每天都會回報狀況。"] }
-        ];
+        function haversineKm(lat1, lon1, lat2, lon2) {
+            const R = 6371;
+            const dLat = (lat2 - lat1) * Math.PI / 180;
+            const dLon = (lon2 - lon1) * Math.PI / 180;
+            const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+            return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        }
 
-        function updateVetDistricts() {
-            const city = document.getElementById('vet-city').value;
+        function detectSpecialties(name) {
+            const specs = [];
+            if (/24H|24小時|二十四小時|急診|重症/i.test(name)) specs.push('24H / 急診');
+            if (/貓/.test(name)) specs.push('貓友善／專科');
+            if (/中獸醫|針灸/.test(name)) specs.push('中獸醫');
+            if (/眼科/.test(name)) specs.push('眼科');
+            if (/心臟/.test(name)) specs.push('心臟科');
+            if (/外科|骨科/.test(name)) specs.push('外科／骨科');
+            if (/皮膚/.test(name)) specs.push('皮膚科');
+            if (/牙/.test(name)) specs.push('牙科');
+            if (/腫瘤/.test(name)) specs.push('腫瘤科');
+            if (/復健/.test(name)) specs.push('復健科');
+            if (/防疫所|動保處|大學附設|教學/.test(name)) specs.push('教學／公立機構');
+            return specs;
+        }
+
+        function extractRoadToken(addr) {
+            if (!addr) return '';
+            const norm = addr.replace(/臺/g, '台').replace(/巿/g, '市');
+            const m = norm.match(/([^\d縣市區鎮鄉村里]{2,5}(?:路|街|大道)(?:[一二三四五六七八九十1-9]+段)?)/);
+            return m ? m[1] : '';
+        }
+
+        function updateVetDistricts(preserveDist) {
+            const citySelect = document.getElementById('vet-city');
             const distSelect = document.getElementById('vet-district');
-            const districts = vetDistrictMap[city] || [];
-            distSelect.innerHTML = `<option value="">全部區域 / All</option>` +
-                districts.map(d => `<option value="${d}">${d}</option>`).join('');
+            if (!citySelect || !distSelect) return;
+            const city = citySelect.value;
+            const lang = localStorage.getItem('dogCareLang') || 'en';
+            const allLabel = lang === 'zh' ? '全部區域' : 'All Districts';
+            const distObj = (window.TW_DISTRICTS && window.TW_DISTRICTS[city]) ? window.TW_DISTRICTS[city] : {};
+            const districts = Object.keys(distObj);
+
+            const counts = {};
+            if (window.TW_VETS && city) {
+                window.TW_VETS.forEach(r => {
+                    if (r[0] === city) counts[r[1]] = (counts[r[1]] || 0) + 1;
+                });
+            }
+
+            distSelect.innerHTML = `<option value="">${allLabel}</option>` +
+                districts.map(d => {
+                    const c = counts[d] || 0;
+                    return `<option value="${d}">${d}${c ? ` (${c})` : ''}</option>`;
+                }).join('');
+
+            if (preserveDist && districts.includes(preserveDist)) {
+                distSelect.value = preserveDist;
+            }
+            vetDisplayLimit = 15;
             searchVets();
         }
 
-        function estimateDistanceKm(address, vet) {
-            if (!address) return null;
+        function resetAndSearchVets() {
+            vetDisplayLimit = 15;
+            triggerAddressGeocode();
+            searchVets();
+        }
+
+        function showMoreVets() {
+            vetDisplayLimit += 20;
+            searchVets();
+        }
+
+        function onVetAddressInput() {
+            vetDisplayLimit = 15;
+            searchVets();
+            clearTimeout(geocodeTimer);
+            geocodeTimer = setTimeout(triggerAddressGeocode, 650);
+        }
+
+        function triggerAddressGeocode() {
+            const city = document.getElementById('vet-city').value;
+            const district = document.getElementById('vet-district').value;
+            const addr = document.getElementById('vet-address').value.trim();
+            if (!city || !addr || addr.length < 2) {
+                currentUserCoords = null;
+                lastGeocodedQuery = '';
+                return;
+            }
+            // Only geocode if it looks like an address/place rather than just 1 char
+            const fullQuery = `${city}${district}${addr}`;
+            if (fullQuery === lastGeocodedQuery) return;
+            lastGeocodedQuery = fullQuery;
+            if (geocodeCache[fullQuery]) {
+                currentUserCoords = geocodeCache[fullQuery];
+                searchVets();
+                return;
+            }
+            fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=tw&q=${encodeURIComponent(fullQuery)}`)
+                .then(res => res.ok ? res.json() : [])
+                .then(arr => {
+                    if (arr && arr.length > 0) {
+                        const coords = [parseFloat(arr[0].lat), parseFloat(arr[0].lon)];
+                        geocodeCache[fullQuery] = coords;
+                        if (lastGeocodedQuery === fullQuery) {
+                            currentUserCoords = coords;
+                            searchVets();
+                        }
+                    }
+                })
+                .catch(() => {});
+        }
+
+        function computeClinicDistanceKm(city, distName, clinicName, clinicAddr, userAddrInput) {
+            if (!userAddrInput) return null;
+            const distMap = (window.TW_DISTRICTS && window.TW_DISTRICTS[city]) || {};
+            const clinicCenter = distMap[distName];
+            if (!clinicCenter) return null;
+
+            // Deterministic micro-offset (~0.4km radius) per clinic road/address so clinics in same district don't all show identical numbers
             let hash = 0;
-            const key = address + vet.name;
-            for (let i = 0; i < key.length; i++) {
-                hash = ((hash << 5) - hash) + key.charCodeAt(i);
+            for (let i = 0; i < clinicAddr.length; i++) {
+                hash = ((hash << 5) - hash) + clinicAddr.charCodeAt(i);
                 hash |= 0;
             }
-            return (Math.abs(hash % 45) + 3) / 10; // 0.3 km ~ 4.7 km
+            const dLat = ((hash % 100) / 100) * 0.006 - 0.003;
+            const dLng = (((hash >> 8) % 100) / 100) * 0.006 - 0.003;
+            const cLat = clinicCenter[0] + dLat;
+            const cLng = clinicCenter[1] + dLng;
+
+            let baseKm = null;
+            if (currentUserCoords) {
+                baseKm = haversineKm(currentUserCoords[0], currentUserCoords[1], cLat, cLng);
+            } else {
+                // Fallback before Nominatim returns: check if user selected a district or mentioned one in address
+                const selectedDist = document.getElementById('vet-district').value;
+                let refCenter = selectedDist && distMap[selectedDist] ? distMap[selectedDist] : null;
+                if (!refCenter) {
+                    for (const dKey of Object.keys(distMap)) {
+                        if (userAddrInput.includes(dKey)) {
+                            refCenter = distMap[dKey];
+                            break;
+                        }
+                    }
+                }
+                if (refCenter) {
+                    baseKm = haversineKm(refCenter[0], refCenter[1], cLat, cLng);
+                }
+            }
+
+            // Road match refinement: if user typed a road name that matches clinicAddr, it's very close!
+            const userRoad = extractRoadToken(userAddrInput);
+            if (userRoad && clinicAddr.replace(/臺/g, '台').includes(userRoad)) {
+                baseKm = baseKm !== null ? Math.min(baseKm, 0.3 + (Math.abs(hash % 6) / 10)) : (0.3 + (Math.abs(hash % 6) / 10));
+            }
+
+            if (baseKm === null) return null;
+            return Math.max(0.1, Math.round(baseKm * 10) / 10);
         }
 
         function searchVets() {
-            const city = document.getElementById('vet-city').value;
-            const district = document.getElementById('vet-district').value;
-            const address = document.getElementById('vet-address').value.trim();
+            const cityEl = document.getElementById('vet-city');
+            const distEl = document.getElementById('vet-district');
+            const addrEl = document.getElementById('vet-address');
             const container = document.getElementById('vet-results');
+            if (!cityEl || !container) return;
+
+            const city = cityEl.value;
+            const district = distEl ? distEl.value : '';
+            const rawInput = addrEl ? addrEl.value.trim() : '';
+            const normInput = rawInput.replace(/臺/g, '台');
+            const lang = localStorage.getItem('dogCareLang') || 'en';
+
             if (!city) {
-                container.innerHTML = `<div style="text-align:center; color:#999; font-size:0.9rem;">請先選擇縣市與區域以查看鄰近動物醫院。</div>`;
+                const emptyHint = lang === 'zh'
+                    ? '請先選擇縣市與區域（已收錄農業部開放資料全台 2,079 家合法登記獸醫院）。'
+                    : 'Select a city and district to browse 2,079 official registered veterinary clinics in Taiwan.';
+                container.innerHTML = `<div style="text-align:center; color:#999; font-size:0.9rem;">${emptyHint}</div>`;
                 return;
             }
 
-            let list = vetDatabase.filter(v => v.city === city && (!district || v.district === district));
-            if (list.length === 0 && district) {
-                list = vetDatabase.filter(v => v.city === city);
+            const allVets = window.TW_VETS || [];
+            let list = allVets
+                .filter(r => r[0] === city && (!district || r[1] === district))
+                .map(r => ({
+                    city: r[0],
+                    district: r[1],
+                    name: r[2],
+                    vet: r[3],
+                    tel: r[4],
+                    address: r[5]
+                }));
+
+            // Check if rawInput is a clinic/vet keyword filter (when it doesn't look purely like a street address with 路/街/號/巷/段)
+            const looksLikeAddress = /[路街巷弄號段樓里村]/.test(normInput);
+            if (normInput && !looksLikeAddress) {
+                const kwMatches = list.filter(v =>
+                    v.name.replace(/臺/g, '台').includes(normInput) ||
+                    v.vet.includes(normInput) ||
+                    v.address.replace(/臺/g, '台').includes(normInput)
+                );
+                if (kwMatches.length > 0) {
+                    list = kwMatches;
+                }
             }
-            const lang = localStorage.getItem('dogCareLang') || 'en';
+
             const mapLinkText = lang === 'zh' ? '在 Google 地圖查看' : 'View on Google Maps';
             const q = encodeURIComponent(`${city} ${district} 動物醫院`);
-            const mapSearchBanner = `<div style="text-align:center; margin-bottom:15px;"><a href="https://www.google.com/maps/search/${q}" target="_blank" style="color:#7a5a58; font-family:'Poppins', sans-serif; font-weight:400; font-size:0.9rem; text-decoration:none; border-bottom:1px solid rgba(122, 90, 88, 0.45); padding-bottom:1px;">${mapLinkText}</a></div>`;
+            const mapSearchBanner = `<div style="text-align:center; margin-bottom:12px;"><a href="https://www.google.com/maps/search/${q}" target="_blank" style="color:#7a5a58; font-family:'Poppins', sans-serif; font-weight:400; font-size:0.9rem; text-decoration:none; border-bottom:1px solid rgba(122, 90, 88, 0.45); padding-bottom:1px;">${mapLinkText}</a></div>`;
+
             if (list.length === 0) {
-                container.innerHTML = mapSearchBanner;
+                const noClinicMsg = lang === 'zh'
+                    ? `此區域目前無登記在案之獸醫診療機構，可切換「全部區域」查看${city}其他鄉鎮市區的獸醫院。`
+                    : `No registered clinics found in this district. Switch to "All Districts" to view clinics nearby in ${city}.`;
+                container.innerHTML = mapSearchBanner + `<div style="text-align:center; color:#7a5a58; font-size:0.88rem; padding:10px 0;">${noClinicMsg}</div>`;
                 return;
             }
 
-            list = list.map(v => ({ ...v, dist: estimateDistanceKm(address, v) }));
-            list.sort((a, b) => {
-                if (address && a.dist !== b.dist) return a.dist - b.dist;
-                return b.rating - a.rating;
-            });
+            const useDist = normInput.length > 0 && (looksLikeAddress || currentUserCoords !== null);
+            list = list.map(v => ({
+                ...v,
+                dist: useDist ? computeClinicDistanceKm(v.city, v.district, v.name, v.address, normInput) : null,
+                specs: detectSpecialties(v.name)
+            }));
 
-            container.innerHTML = mapSearchBanner + list.map(v => {
-                const specsHtml = (v.specialties && v.specialties.length > 0)
-                    ? `<div class="vet-specialties">${v.specialties.map(s => `<span class="vet-tag">${s}</span>`).join('')}</div>`
+            if (useDist) {
+                list.sort((a, b) => {
+                    if (a.dist !== null && b.dist !== null && a.dist !== b.dist) return a.dist - b.dist;
+                    if (a.dist !== null) return -1;
+                    if (b.dist !== null) return 1;
+                    return a.name.localeCompare(b.name, 'zh-Hant');
+                });
+            }
+
+            const totalCount = list.length;
+            const visibleList = list.slice(0, vetDisplayLimit);
+            const countSummary = lang === 'zh'
+                ? `<div style="text-align:center; font-size:0.82rem; color:#7a5a58; margin-bottom:14px;">共找到 <strong>${totalCount}</strong> 家合法登記獸醫院（資料來源：農業部政府資料開放平台）</div>`
+                : `<div style="text-align:center; font-size:0.82rem; color:#7a5a58; margin-bottom:14px;">Found <strong>${totalCount}</strong> official registered vet clinics (Source: Taiwan MOA Open Data)</div>`;
+
+            const cardsHtml = visibleList.map(v => {
+                const specsHtml = (v.specs && v.specs.length > 0)
+                    ? `<div class="vet-specialties">${v.specs.map(s => `<span class="vet-tag">${s}</span>`).join('')}</div>`
                     : '';
-                const distHtml = v.dist !== null ? `<span class="vet-dist">約 ${v.dist} km</span>` : '';
+                const distHtml = v.dist !== null
+                    ? `<span class="vet-dist">${lang === 'zh' ? `約 ${v.dist} km` : `~${v.dist} km`}</span>`
+                    : '';
                 const mapUrl = `https://www.google.com/maps/search/${encodeURIComponent(v.name + ' ' + v.address)}`;
+                const gmapBtnLabel = lang === 'zh' ? '查看 Google 評價與營業時間' : 'Google Reviews & Hours';
+                const cleanTel = v.tel ? v.tel.replace(/[^0-9+#*]/g, '') : '';
+                const telHtml = v.tel
+                    ? `<a href="tel:${cleanTel}" style="color:#5d688a; text-decoration:none; font-weight:600;"><i class="fa-solid fa-phone"></i> ${v.tel}</a>`
+                    : '';
+                const vetDocHtml = v.vet
+                    ? `<span><i class="fa-solid fa-user-doctor"></i> ${lang === 'zh' ? '負責獸醫：' : 'Vet: '}${v.vet}</span>`
+                    : '';
+
                 return `
                 <div class="vet-card">
                     <div class="vet-card-header">
-                        <div class="vet-name">${v.name}</div>
+                        <div class="vet-name">${v.name} <span style="font-size:0.8rem; font-weight:600; color:#7a5a58;">[${v.district}]</span></div>
                         <div class="vet-meta">
-                            <span>★ ${v.rating.toFixed(1)}</span>
                             ${distHtml}
-                            <a href="${mapUrl}" target="_blank" style="font-size:0.8rem; color:#5d688a; text-decoration:underline;">Google 地圖</a>
+                            <a href="${mapUrl}" target="_blank" style="font-size:0.8rem; color:#5d688a; background:white; border:1.5px solid #5d688a; padding:3px 10px; border-radius:999px; text-decoration:none; font-weight:700;"><i class="fa-brands fa-google"></i> ${gmapBtnLabel}</a>
                         </div>
                     </div>
-                    <div style="font-size:0.85rem; color:#7a5a58;"><i class="fa-regular fa-clock"></i> 營業時間：${v.hours} ｜ ${v.address}</div>
                     ${specsHtml}
-                    <div class="vet-reviews">
-                        <strong style="color:#7a5a58;">近期最新評價：</strong>
-                        ${v.reviews.slice(0, 3).map(r => `<div>• ${r}</div>`).join('')}
+                    <div style="font-size:0.86rem; color:#7a5a58; display:flex; flex-wrap:wrap; gap:12px; margin-top:4px;">
+                        <span><i class="fa-solid fa-location-dot"></i> ${v.address}</span>
+                        ${telHtml}
+                        ${vetDocHtml}
                     </div>
                 </div>
             `;
             }).join('');
+
+            const remaining = totalCount - visibleList.length;
+            const moreBtnText = lang === 'zh'
+                ? `顯示更多獸醫院（還有 ${remaining} 家）`
+                : `Show More Clinics (${remaining} remaining)`;
+            const moreBtnHtml = remaining > 0
+                ? `<div style="text-align:center; margin-top:12px;"><button type="button" class="btn-health btn-health-view" style="max-width:280px; margin:0 auto;" onclick="showMoreVets()">${moreBtnText}</button></div>`
+                : '';
+
+            container.innerHTML = mapSearchBanner + countSummary + cardsHtml + moreBtnHtml;
         }
 
         // 4. 全自動存檔邏輯 (TPM 精華)
