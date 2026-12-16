@@ -122,6 +122,42 @@
         }
         .health-history-item:last-child { border-bottom: none; }
         .health-history-time { font-size: 0.75rem; color: #999; margin-bottom: 4px; }
+        .video-section-title {
+            color: #7a5a58;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin: 30px 0 15px 0;
+            text-align: center;
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        .video-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 15px;
+            border: 1px solid #ffe5df;
+            text-decoration: none;
+            color: #5d688a;
+            font-weight: 700;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.06);
+        }
+        .video-card i {
+            color: #ef4444;
+            font-size: 1.5rem;
+        }
+        @media (max-width: 768px) {
+            .video-grid { grid-template-columns: 1fr; }
+        }
         .avatar-wrapper {
             position: relative;
             width: 120px;
@@ -386,6 +422,25 @@
             <div class="training-tile"><i class="fa-solid fa-hand"></i><h4 data-i18n="train2Title">Sit</h4><p data-i18n="train2Desc">Hold treat over nose. Move it back over head. Praise!</p></div>
             <div class="training-tile"><i class="fa-solid fa-anchor"></i><h4 data-i18n="train3Title">Stay</h4><p data-i18n="train3Desc">Use a flat palm. Start with 2 seconds, then reward.</p></div>
         </div>
+        <div class="video-section-title" data-i18n="videoSectionTitle">Recommended Training Videos</div>
+        <div class="video-grid">
+            <a href="https://youtu.be/-KPDLfotzmQ?si=MAol9kiWcGeqQ62m" target="_blank" class="video-card">
+                <i class="fa-brands fa-youtube"></i>
+                <span data-i18n="vidPotty">Potty Training</span>
+            </a>
+            <a href="https://youtu.be/YFXa4XTYkM0?si=DmKq-TTjtA_uVz4U" target="_blank" class="video-card">
+                <i class="fa-brands fa-youtube"></i>
+                <span data-i18n="vidSocial">Socialization Training</span>
+            </a>
+            <a href="https://youtu.be/acjalPtBfbc?si=7QE6cH87VFz8N9R2" target="_blank" class="video-card">
+                <i class="fa-brands fa-youtube"></i>
+                <span data-i18n="vidRecall">Recall Training</span>
+            </a>
+            <a href="https://youtu.be/n6OHIRHrbMQ?si=S-UYMhbY8udx2bS9" target="_blank" class="video-card">
+                <i class="fa-brands fa-youtube"></i>
+                <span data-i18n="vidCommand">Command Training</span>
+            </a>
+        </div>
     </div>
 
     <div class="section-box">
@@ -509,6 +564,11 @@
             train2Desc: "Hold treat over nose. Move it back over head. Praise!",
             train3Title: "Stay",
             train3Desc: "Use a flat palm. Start with 2 seconds, then reward.",
+            videoSectionTitle: "Recommended Training Videos",
+            vidPotty: "Potty Training",
+            vidSocial: "Socialization Training",
+            vidRecall: "Recall Training",
+            vidCommand: "Command Training",
             faqTitle: "Common Q&A",
             faq1Q: "Toxic Foods for Dogs?",
             faq1A: "Avoid Chocolate, Grapes, Onions, Garlic, and Xylitol. They are extremely dangerous!",
@@ -543,14 +603,14 @@
             lblWeight: "體重 (kg)",
             phWeight: "例如：5",
             checklistTitle: "必備清單",
-            chk1Title: "🍴 飲食與營養",
-            chk1Desc: "幼犬／成犬／高齡犬／哺乳犬飼料、不鏽鋼或陶瓷食碗與水碗。請勿使用滾珠式掛瓶飲水器。剛出生或是身體比較虛弱的狗狗，可以適當喝羊奶補充營養。",
+            chk1Title: "🍴 食物",
+            chk1Desc: "食碗與水碗各一，選擇不鏽鋼或陶瓷材質，底部具止滑設計。原本吃的同品牌飼料，前 3 至 5 天避免換糧，降低腸胃不適風險。挑選成分單純、易剝小塊的肉乾或凍乾當作訓練用小零食。",
             chk2Title: "😴 睡眠與安全感",
-            chk2Desc: "舒適的睡墊或寵物專用透氣行軍床。若狗狗較缺乏安全感，可使用圍欄或有頂蓋的籠舍。",
+            chk2Desc: "舒適的睡墊，尺寸以狗狗能完全伸展身體為準。準備圍片或航空運輸籠，用於初期限制活動範圍、建立安全感及就醫外出。",
             chk3Title: "🧼 清潔與衛生用品",
-            chk3Desc: "寵物尿布墊、撿便袋、寵物洗毛精、指甲剪與美容剪刀。",
+            chk3Desc: "尿布墊和帶網格的尿盆、寵物專用濕紙巾、寵物洗毛精、吸水毛巾、指甲剪與美容剪刀。",
             chk4Title: "🏥 醫療準備",
-            chk4Desc: "離家最近 24 小時獸醫院的電話與地址，以及堅固的寵物外出籠。",
+            chk4Desc: "查詢離家最近 24 小時獸醫院的電話與地址，以及堅固的寵物外出籠。適應 7～10 天後進行初次健檢項目（包含基礎理學檢查、糞便寄生蟲檢查，以及傳染病快篩），如果前任飼主有提供預防注射手冊、驅蟲紀錄或晶片資料，記得一併帶給獸醫師評估。植入晶片與寵物登記，記得每年施打狂犬病疫苗，評估後進行絕育。",
             exerciseTitle: "運動與休息指南",
             thType: "狗狗類型",
             thExercise: "運動時間",
@@ -580,6 +640,11 @@
             train2Desc: "將零食放在鼻前，慢慢往頭頂後方移動並給予稱讚！",
             train3Title: "等待",
             train3Desc: "伸平手掌示意，從等待 2 秒開始練習，成功後獎勵。",
+            videoSectionTitle: "推薦訓練影片",
+            vidPotty: "定點上廁所",
+            vidSocial: "社會化訓練",
+            vidRecall: "召回訓練",
+            vidCommand: "指令訓練",
             faqTitle: "常見問答 Q&A",
             faq1Q: "哪些食物對狗狗有毒？",
             faq1A: "請避免巧克力、葡萄、洋蔥、大蒜與木糖醇，這些對狗狗極度危險！",
