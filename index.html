@@ -385,12 +385,17 @@
             background: #5d688a;
             color: white;
         }
+        .logger-grid > div {
+            display: flex;
+            flex-direction: column;
+        }
         .log-split {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
             align-items: stretch;
             min-height: 135px;
+            flex: 1;
         }
         @media (max-width: 768px) {
             .log-split { grid-template-columns: 1fr; }
@@ -696,28 +701,13 @@
 
     <div class="section-box">
         <h2 data-i18n="faqTitle">Common Q&A</h2>
-        <details>
-            <summary data-i18n="faq1Q">Toxic Foods for Dogs?</summary>
-            <div class="faq-content" data-i18n="faq1A">Avoid Chocolate, Grapes, Onions, Garlic, and Xylitol. They are extremely dangerous!</div>
-        </details>
-        <details>
-            <summary data-i18n="faq2Q">How to stop puppy biting/nipping?</summary>
-            <div class="faq-content" data-i18n="faq2A">Redirect biting to appropriate chew toys. If they nip, let out a high-pitched "Ouch!" and stop playing.</div>
-        </details>
-        <details>
-            <summary data-i18n="faq3Q">How often should I bathe my dog?</summary>
-            <div class="faq-content" data-i18n="faq3A">Generally once every 2-4 weeks. Bathing too often can strip natural oils and cause skin irritation.</div>
-        </details>
-        <details>
-            <summary data-i18n="faq4Q">First vet visit check?</summary>
-            <div class="faq-content" data-i18n="faq4A">Discuss vaccination schedules, flea/tick prevention, and deworming.</div>
-        </details>
+        <p class="section-subnote" data-i18n="faqSubnote">First time raising a dog? Have lots of questions? Let's get to know dogs better! 🐶</p>
         <div class="faq-cat-tabs" id="faqCatTabs">
-            <button type="button" class="faq-cat-btn active" onclick="showFaqCategory('diet', this)">一、飲食與營養管理</button>
-            <button type="button" class="faq-cat-btn" onclick="showFaqCategory('home', this)">二、居家適應與生活常規</button>
-            <button type="button" class="faq-cat-btn" onclick="showFaqCategory('behavior', this)">三、行為訓練與社會化</button>
-            <button type="button" class="faq-cat-btn" onclick="showFaqCategory('grooming', this)">四、日常清潔與美容護理</button>
-            <button type="button" class="faq-cat-btn" onclick="showFaqCategory('medical', this)">五、醫療保健與外出安全</button>
+            <button type="button" class="faq-cat-btn active" onclick="showFaqCategory('diet', this)">飲食與營養</button>
+            <button type="button" class="faq-cat-btn" onclick="showFaqCategory('home', this)">居家、適應與生活</button>
+            <button type="button" class="faq-cat-btn" onclick="showFaqCategory('behavior', this)">行為訓練</button>
+            <button type="button" class="faq-cat-btn" onclick="showFaqCategory('grooming', this)">清潔與護理</button>
+            <button type="button" class="faq-cat-btn" onclick="showFaqCategory('medical', this)">醫療與外出</button>
         </div>
         <div id="faqCategoryContent"></div>
     </div>
@@ -928,6 +918,7 @@
             vidLooseLeash: "Loose Leash Walking",
             vidNoBiting: "Stop Puppy Biting",
             faqTitle: "Common Q&A",
+            faqSubnote: "First time raising a dog? Have lots of questions? Let's get to know dogs better! 🐶",
             faq1Q: "Toxic Foods for Dogs?",
             faq1A: "Avoid Chocolate, Grapes, Onions, Garlic, and Xylitol. They are extremely dangerous!",
             faq2Q: "How to stop puppy biting/nipping?",
@@ -1053,6 +1044,7 @@
             vidLooseLeash: "散步不爆衝",
             vidNoBiting: "不咬手",
             faqTitle: "常見問答 Q&A",
+            faqSubnote: "第一次養狗狗，你有很多疑問嗎？一起來更了解狗狗吧！🐶",
             faq1Q: "哪些食物對狗狗有毒？",
             faq1A: "請避免巧克力、葡萄、洋蔥、大蒜與木糖醇，這些對狗狗極度危險！",
             faq2Q: "如何改善幼犬愛咬手腳的問題？",
@@ -1415,7 +1407,7 @@
         const items = faqCategories[catKey] || [];
         container.innerHTML = items.map(item => `
             <details>
-                <summary>${item.q}</summary>
+                <summary>${item.q.replace(/^\d+\.\s*Q：/, '')}</summary>
                 <div class="faq-content">${item.a}</div>
             </details>
         `).join('');
