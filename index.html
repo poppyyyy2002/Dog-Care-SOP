@@ -316,31 +316,19 @@
                 padding: 20px;
             }
         }
-        .mode-tabs {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 10px;
-        }
-        .mode-tab {
-            flex: 1;
-            padding: 6px 10px;
-            border-radius: 999px;
-            border: 1.5px solid #5d688a;
-            background: white;
-            color: #5d688a;
-            font-family: 'Poppins', sans-serif;
-            font-size: 0.8rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-        .mode-tab.active {
-            background: #5d688a;
-            color: white;
-        }
         .structured-inputs {
             display: flex;
             flex-direction: column;
             gap: 8px;
+        }
+        .log-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            align-items: stretch;
+        }
+        @media (max-width: 768px) {
+            .log-split { grid-template-columns: 1fr; }
         }
         .structured-inputs input,
         .structured-inputs select {
@@ -442,7 +430,9 @@
                 <div class="info-field"><label data-i18n="lblName">Name</label><input type="text" id="p-name" class="auto-save" data-i18n-placeholder="phName" placeholder="Puppy's name"></div>
                 <div class="info-field"><label data-i18n="lblBreed">Breed</label><input type="text" id="p-breed" class="auto-save" data-i18n-placeholder="phBreed" placeholder="e.g. Golden Retriever"></div>
                 <div class="info-field"><label data-i18n="lblBirthday">Birthday</label><input type="text" id="p-birth" class="auto-save" data-i18n-placeholder="phBirthday" placeholder="YYYY/MM/DD"></div>
+                <div class="info-field"><label data-i18n="lblAge">Age</label><input type="text" id="p-age" class="auto-save" data-i18n-placeholder="phAge" placeholder="e.g. 2 years"></div>
                 <div class="info-field"><label data-i18n="lblWeight">Weight (kg)</label><input type="number" id="p-weight" class="auto-save" data-i18n-placeholder="phWeight" placeholder="e.g. 5" oninput="updateFoodCalc()"></div>
+                <div class="info-field"><label data-i18n="lblNotes">Notes</label><input type="text" id="p-notes" class="auto-save" data-i18n-placeholder="phNotes" placeholder="Allergies, habits..."></div>
             </div>
         </div>
     </div>
@@ -656,24 +646,22 @@
         <div class="logger-grid">
             <div>
                 <h4 style="color: #7a5a58; margin-bottom: 10px;"><i class="fa-solid fa-wallet"></i> <span data-i18n="expTitle">Expenses Tracker</span></h4>
-                <div class="mode-tabs">
-                    <button type="button" class="mode-tab active" onclick="switchLogMode('exp', 'structured', this)" data-i18n="modeStructured">Quick Form</button>
-                    <button type="button" class="mode-tab" onclick="switchLogMode('exp', 'free', this)" data-i18n="modeFree">Free Text</button>
+                <div class="log-split">
+                    <div id="exp-structured" class="structured-inputs">
+                        <input type="date" id="exp-date" class="auto-save">
+                        <select id="exp-cat" class="auto-save">
+                            <option value="飼料 / Kibble" data-i18n="expCatKibble">Kibble</option>
+                            <option value="零食 / Treats" data-i18n="expCatTreats">Treats</option>
+                            <option value="玩具 / Toys" data-i18n="expCatToys">Toys</option>
+                            <option value="醫療 / Medical" data-i18n="expCatMedical">Medical</option>
+                            <option value="美容 / Grooming" data-i18n="expCatGrooming">Grooming</option>
+                            <option value="日用品 / Supplies" data-i18n="expCatSupplies">Supplies</option>
+                            <option value="其他 / Other" data-i18n="expCatOther">Other</option>
+                        </select>
+                        <input type="number" id="exp-amount" class="auto-save" data-i18n-placeholder="phExpAmount" placeholder="Amount ($)">
+                    </div>
+                    <textarea id="log-exp" class="auto-save" style="height: 100%; min-height: 120px;" data-i18n-placeholder="phExp" placeholder="May 12: Kibble $50&#10;May 15: Toys $20..."></textarea>
                 </div>
-                <div id="exp-structured" class="structured-inputs">
-                    <input type="date" id="exp-date" class="auto-save">
-                    <select id="exp-cat" class="auto-save">
-                        <option value="飼料 / Kibble" data-i18n="expCatKibble">Kibble</option>
-                        <option value="零食 / Treats" data-i18n="expCatTreats">Treats</option>
-                        <option value="玩具 / Toys" data-i18n="expCatToys">Toys</option>
-                        <option value="醫療 / Medical" data-i18n="expCatMedical">Medical</option>
-                        <option value="美容 / Grooming" data-i18n="expCatGrooming">Grooming</option>
-                        <option value="日用品 / Supplies" data-i18n="expCatSupplies">Supplies</option>
-                        <option value="其他 / Other" data-i18n="expCatOther">Other</option>
-                    </select>
-                    <input type="number" id="exp-amount" class="auto-save" data-i18n-placeholder="phExpAmount" placeholder="Amount ($)">
-                </div>
-                <textarea id="log-exp" class="auto-save" style="display: none;" data-i18n-placeholder="phExp" placeholder="May 12: Kibble $50&#10;May 15: Toys $20..."></textarea>
                 <div class="health-actions" style="margin-top: 10px;">
                     <button type="button" class="btn-health btn-health-save" onclick="saveLogEntry('exp', this)"><i class="fa-solid fa-floppy-disk"></i> <span data-i18n="btnSave">Save</span></button>
                     <button type="button" class="btn-health btn-health-view" onclick="toggleLogHistory('expHistoryBox', 'exp')"><i class="fa-solid fa-clock-rotate-left"></i> <span data-i18n="btnViewHealth">View History</span></button>
@@ -682,15 +670,13 @@
             </div>
             <div>
                 <h4 style="color: #7a5a58; margin-bottom: 10px;"><i class="fa-solid fa-chart-line"></i> <span data-i18n="weightTrendTitle">Weight Trend</span></h4>
-                <div class="mode-tabs">
-                    <button type="button" class="mode-tab active" onclick="switchLogMode('weight', 'structured', this)" data-i18n="modeStructured">Quick Form</button>
-                    <button type="button" class="mode-tab" onclick="switchLogMode('weight', 'free', this)" data-i18n="modeFree">Free Text</button>
+                <div class="log-split">
+                    <div id="weight-structured" class="structured-inputs">
+                        <input type="date" id="weight-date" class="auto-save">
+                        <input type="number" step="0.1" id="weight-val" class="auto-save" data-i18n-placeholder="phWeightVal" placeholder="Weight (kg)">
+                    </div>
+                    <textarea id="log-weight" class="auto-save" style="height: 100%; min-height: 120px;" data-i18n-placeholder="phWeightTrend" placeholder="Week 1: 5.0kg&#10;Week 2: 5.2kg..."></textarea>
                 </div>
-                <div id="weight-structured" class="structured-inputs">
-                    <input type="date" id="weight-date" class="auto-save">
-                    <input type="number" step="0.1" id="weight-val" class="auto-save" data-i18n-placeholder="phWeightVal" placeholder="Weight (kg)">
-                </div>
-                <textarea id="log-weight" class="auto-save" style="display: none;" data-i18n-placeholder="phWeightTrend" placeholder="Week 1: 5.0kg&#10;Week 2: 5.2kg..."></textarea>
                 <div class="health-actions" style="margin-top: 10px;">
                     <button type="button" class="btn-health btn-health-save" onclick="saveLogEntry('weight', this)"><i class="fa-solid fa-floppy-disk"></i> <span data-i18n="btnSave">Save</span></button>
                     <button type="button" class="btn-health btn-health-view" onclick="toggleLogHistory('weightHistoryBox', 'weight')"><i class="fa-solid fa-clock-rotate-left"></i> <span data-i18n="btnViewHealth">View History</span></button>
@@ -756,8 +742,12 @@
             phBreed: "e.g. Golden Retriever",
             lblBirthday: "Birthday",
             phBirthday: "YYYY/MM/DD",
+            lblAge: "Age",
+            phAge: "e.g. 2 years",
             lblWeight: "Weight (kg)",
             phWeight: "e.g. 5",
+            lblNotes: "Notes",
+            phNotes: "Allergies, habits...",
             checklistTitle: "Checklist",
             checklistSubnote: "Check off what you have prepared! Your dog can't wait to meet you 🥰",
             chk1Title: "🍴 Diet & Nutrition",
@@ -874,8 +864,12 @@
             phBreed: "例如：黃金獵犬",
             lblBirthday: "生日",
             phBirthday: "YYYY/MM/DD",
+            lblAge: "年齡",
+            phAge: "例如：2 歲",
             lblWeight: "體重 (kg)",
             phWeight: "例如：5",
+            lblNotes: "備註",
+            phNotes: "過敏原、習慣等...",
             checklistTitle: "必備清單",
             checklistSubnote: "已經準備好的就打勾吧！狗狗等不及與你見面了🥰",
             chk1Title: "🍴 食物",
@@ -1090,38 +1084,27 @@
         }
     }
 
-    const logModes = { exp: 'structured', weight: 'structured' };
-
-    function switchLogMode(type, mode, btn) {
-        logModes[type] = mode;
-        btn.parentElement.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById(type + '-structured').style.display = mode === 'structured' ? 'flex' : 'none';
-        document.getElementById('log-' + type).style.display = mode === 'free' ? 'block' : 'none';
-    }
-
     function saveLogEntry(type, btn) {
-        let val = '';
-        if (logModes[type] === 'structured') {
-            if (type === 'exp') {
-                const d = document.getElementById('exp-date').value;
-                const catSelect = document.getElementById('exp-cat');
-                const cat = catSelect.options[catSelect.selectedIndex].text;
-                const amt = document.getElementById('exp-amount').value.trim();
-                if (!d && !amt) return;
-                val = `${d || '-'}｜${cat}｜$${amt || '0'}`;
-            } else {
-                const d = document.getElementById('weight-date').value;
-                const w = document.getElementById('weight-val').value.trim();
-                if (!d && !w) return;
-                val = `${d || '-'}｜${w || '0'} kg`;
-            }
+        const parts = [];
+        if (type === 'exp') {
+            const d = document.getElementById('exp-date').value;
+            const catSelect = document.getElementById('exp-cat');
+            const cat = catSelect.options[catSelect.selectedIndex].text;
+            const amt = document.getElementById('exp-amount').value.trim();
+            if (d || amt) parts.push(`${d || '-'}｜${cat}｜$${amt || '0'}`);
         } else {
-            const el = document.getElementById('log-' + type);
-            val = el ? el.value.trim() : '';
-            if (!val) return;
+            const d = document.getElementById('weight-date').value;
+            const w = document.getElementById('weight-val').value.trim();
+            if (d || w) parts.push(`${d || '-'}｜${w || '0'} kg`);
+        }
+        const el = document.getElementById('log-' + type);
+        const freeVal = el ? el.value.trim() : '';
+        if (freeVal) {
+            parts.push(freeVal);
             localStorage.setItem('dogData_log-' + type, el.value);
         }
+        if (parts.length === 0) return;
+        const val = parts.join('\n');
         const key = 'dogData_' + type + 'History';
         const history = JSON.parse(localStorage.getItem(key) || '[]');
         const now = new Date();
