@@ -526,6 +526,7 @@
                 </tbody>
             </table>
         </div>
+        <p style="text-align: center; margin-top: 15px; font-size: 0.9rem; color: #7a5a58;" data-i18n-html="dewormLegend"></p>
     </div>
 
     <div class="section-box">
@@ -690,6 +691,7 @@
             dtColHW: "Heartworm",
             dtColWorm: "Intestinal",
             dtColTape: "Tapeworm",
+            dewormLegend: `<span class="status-icon icon-check"></span> = Effective, <span class="status-icon icon-cross"></span> = Ineffective, <span class="status-icon icon-warn"></span> = Partially Effective / Conditional`,
             trainingTitle: "Training Tips",
             train1Title: "Potty",
             train1Desc: "Go out every 2 hours & after meals. Reward success!",
@@ -786,6 +788,7 @@
             dtColHW: "心絲蟲",
             dtColWorm: "腸道線蟲",
             dtColTape: "絛蟲",
+            dewormLegend: `<span class="status-icon icon-check"></span>＝有效防護、<span class="status-icon icon-cross"></span>＝無效、<span class="status-icon icon-warn"></span>＝部分有效或有條件限制`,
             trainingTitle: "基礎訓練小技巧",
             train1Title: "定點如廁",
             train1Desc: "每 2 小時及飯後帶去上廁所，成功後立即給予獎勵！",
@@ -839,6 +842,43 @@
         });
         document.querySelectorAll('.activity-input').forEach(el => {
             el.placeholder = dict.phActivity;
+        });
+        const dewormCatMap = {
+            "體內外全效型": "All-in-One",
+            "純體外驅蟲型": "External Only",
+            "純體內／心絲蟲": "Internal / Heartworm"
+        };
+        const dewormFormMap = {
+            "口服咀嚼錠": "Oral Chew",
+            "外用滴劑": "Spot-on",
+            "防蚤項圈": "Collar",
+            "皮下針劑": "Injection",
+            "口服牛肉塊": "Oral Chew (Beef)",
+            "口服錠": "Oral Tablet"
+        };
+        const dewormFreqMap = {
+            "（每月1次）": "(Monthly)",
+            "（每12週1次）": "(Every 12 wks)",
+            "（7～8個月）": "(7–8 mos)",
+            "（5～6個月）": "(5–6 mos)",
+            "（6個月）": "(6 mos)",
+            "（每年1次）": "(Yearly)"
+        };
+        document.querySelectorAll('.deworm-table tbody tr').forEach(tr => {
+            const catTd = tr.children[0];
+            const formTd = tr.children[2];
+            if (!catTd.dataset.zh) catTd.dataset.zh = catTd.textContent;
+            if (!formTd.dataset.zh) formTd.dataset.zh = formTd.innerHTML;
+            if (lang === 'en') {
+                catTd.textContent = dewormCatMap[catTd.dataset.zh] || catTd.dataset.zh;
+                let enForm = formTd.dataset.zh;
+                Object.keys(dewormFormMap).forEach(k => { enForm = enForm.replace(k, dewormFormMap[k]); });
+                Object.keys(dewormFreqMap).forEach(k => { enForm = enForm.replace(k, dewormFreqMap[k]); });
+                formTd.innerHTML = enForm;
+            } else {
+                catTd.textContent = catTd.dataset.zh;
+                formTd.innerHTML = formTd.dataset.zh;
+            }
         });
         updateFoodCalc();
         renderHealthHistory();
