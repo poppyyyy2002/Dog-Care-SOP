@@ -240,33 +240,26 @@
             left: 16px;
             top: 50%;
             transform: translateY(-50%);
-            background: rgba(255, 255, 255, 0.72);
+            background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(6px);
             -webkit-backdrop-filter: blur(6px);
             border: 2px solid rgba(255, 229, 223, 0.9);
-            border-radius: 36px;
-            padding: 28px 14px;
+            border-radius: 22px;
+            padding: 14px 12px;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
             z-index: 100;
             display: flex;
             flex-direction: column;
             gap: 5px;
         }
-
-        .floating-nav::before,
-        .floating-nav::after {
-            content: "";
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 116px;
-            height: 36px;
-            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 116 36'%3E%3Ccircle cx='34' cy='18' r='17' fill='rgba(255,255,255,0.72)' stroke='rgba(255,229,223,0.9)' stroke-width='2'/%3E%3Ccircle cx='82' cy='18' r='17' fill='rgba(255,255,255,0.72)' stroke='rgba(255,229,223,0.9)' stroke-width='2'/%3E%3C/svg%3E") no-repeat center / contain;
-            pointer-events: none;
-            z-index: -1;
+        .floating-nav-dog {
+            width: 72px;
+            height: 72px;
+            object-fit: contain;
+            margin: 0 auto 6px auto;
+            mix-blend-mode: multiply;
+            display: block;
         }
-        .floating-nav::before { top: -20px; }
-        .floating-nav::after { bottom: -20px; }
         .floating-nav a {
             text-decoration: none;
             color: #7a5a58;
@@ -969,6 +962,7 @@
 <body>
 
     <nav class="floating-nav" aria-label="Quick Navigation">
+        <img src="S__172408850_0.jpg" alt="Dog" class="floating-nav-dog">
         <a href="#sec-profile"><i class="fa-solid fa-dog"></i> <span data-i18n="profileTitle">狗狗檔案</span></a>
         <a href="#sec-checklist"><i class="fa-solid fa-list-check"></i> <span data-i18n="checklistTitle">必備清單</span></a>
         <a href="#sec-medical"><i class="fa-solid fa-kit-medical"></i> <span data-i18n="medCareTitle">醫療與照顧</span></a>
@@ -1828,9 +1822,9 @@
                 phActivity: "Type here..."
             },
             zh: {
-                btnPrint: "匯出照護指南",
+                btnPrint: "匯出照顧指南",
                 btnEmergency: "尋找 24 小時急診獸醫",
-                mainTitle: "🐾 狗狗照護 SOP",
+                mainTitle: "🐾 狗狗照顧 SOP",
                 author: "made by Poppy H.",
                 introText: "歡迎來到狗狗照護手冊！希望能幫助新手飼主快速上手，祝您與毛孩共度美好時光！",
                 profileTitle: "狗狗檔案",
