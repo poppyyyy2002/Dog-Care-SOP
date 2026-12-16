@@ -306,6 +306,20 @@
             .admin-controls, .lang-switcher, .subtitle-note, input[type="checkbox"] { display: none !important; }
             body { background: white; padding: 0; }
             .section-box { box-shadow: none; border: 1px solid #eee; page-break-inside: avoid; }
+            body.print-routine-only .section-box:not(#routineSection),
+            body.print-routine-only h1,
+            body.print-routine-only .author,
+            body.print-routine-only .intro-text { display: none !important; }
+        }
+        .section-subnote {
+            text-align: center;
+            margin: -10px 0 20px 0;
+            font-size: 0.9rem;
+            color: #7a5a58;
+        }
+        .exercise-table th:nth-child(4),
+        .exercise-table td:nth-child(4) {
+            white-space: nowrap;
         }
         .top-actions {
             position: relative;
@@ -394,6 +408,7 @@
 
     <div class="section-box">
         <h2 data-i18n="checklistTitle">Checklist</h2>
+        <p class="section-subnote" data-i18n="checklistSubnote">Check off what you have prepared! Your dog can't wait to meet you 🥰</p>
         <div class="checklist-item">
             <div class="checklist-text">
                 <strong><input type="checkbox" id="c-1" class="auto-save"> <span data-i18n="chk1Title">🍴 Diet & Nutrition</span></strong>
@@ -440,7 +455,8 @@
 
     <div class="section-box">
         <h2 data-i18n="exerciseTitle">Exercise & Rest Guide</h2>
-        <table>
+        <p class="section-subnote" data-i18n="exerciseSubnote">Choose activities suited to your dog's needs 🦮</p>
+        <table class="exercise-table">
             <thead>
                 <tr><th data-i18n="thType">Dog Type</th><th data-i18n="thExercise">Exercise</th><th data-i18n="thTips">Tips</th><th data-i18n="thSleep">Sleep</th><th data-i18n="thFocus">Focus</th></tr>
             </thead>
@@ -456,11 +472,13 @@
 
     <div class="logger-grid">
         <div class="section-box">
-            <h2 style="font-size: 2rem;" data-i18n="kibbleTitle">Kibble Calculator</h2>
+            <h2 style="font-size: 2rem;" data-i18n="kibbleTitle">Diet Calculator</h2>
             <div class="calc-box">
                 <p style="font-size: 0.9rem;" data-i18n="kibbleDesc">Based on weight entered in Profile</p>
                 <div class="calc-display" id="foodResult">Daily Intake: 0g</div>
                 <small style="color: #7a5a58;" data-i18n="kibbleNote">(Est. 12g per 1kg body weight)</small>
+                <div class="calc-display" id="waterResult" style="margin-top: 12px; background: #5d688a;">Daily Water: 0ml</div>
+                <small style="color: #7a5a58;" data-i18n="waterNote">(Est. 55ml per 1kg body weight)</small>
             </div>
         </div>
         <div class="section-box">
@@ -598,27 +616,33 @@
                 <h4 style="color: #7a5a58; margin-bottom: 10px;"><i class="fa-solid fa-wallet"></i> <span data-i18n="expTitle">Expenses Tracker</span></h4>
                 <textarea id="log-exp" class="auto-save" data-i18n-placeholder="phExp" placeholder="May 12: Kibble $50&#10;May 15: Toys $20..."></textarea>
                 <div class="health-actions" style="margin-top: 10px;">
-                    <button type="button" class="btn-health btn-health-save" onclick="saveFieldWithFeedback('log-exp', this)"><i class="fa-solid fa-floppy-disk"></i> <span data-i18n="btnSave">Save</span></button>
+                    <button type="button" class="btn-health btn-health-save" onclick="saveLogHistory('exp', 'log-exp', this)"><i class="fa-solid fa-floppy-disk"></i> <span data-i18n="btnSave">Save</span></button>
+                    <button type="button" class="btn-health btn-health-view" onclick="toggleLogHistory('expHistoryBox', 'exp')"><i class="fa-solid fa-clock-rotate-left"></i> <span data-i18n="btnViewHealth">View History</span></button>
                 </div>
+                <div id="expHistoryBox" class="health-history-box"></div>
             </div>
             <div>
                 <h4 style="color: #7a5a58; margin-bottom: 10px;"><i class="fa-solid fa-chart-line"></i> <span data-i18n="weightTrendTitle">Weight Trend</span></h4>
                 <textarea id="log-weight" class="auto-save" data-i18n-placeholder="phWeightTrend" placeholder="Week 1: 5.0kg&#10;Week 2: 5.2kg..."></textarea>
                 <div class="health-actions" style="margin-top: 10px;">
-                    <button type="button" class="btn-health btn-health-save" onclick="saveFieldWithFeedback('log-weight', this)"><i class="fa-solid fa-floppy-disk"></i> <span data-i18n="btnSave">Save</span></button>
+                    <button type="button" class="btn-health btn-health-save" onclick="saveLogHistory('weight', 'log-weight', this)"><i class="fa-solid fa-floppy-disk"></i> <span data-i18n="btnSave">Save</span></button>
+                    <button type="button" class="btn-health btn-health-view" onclick="toggleLogHistory('weightHistoryBox', 'weight')"><i class="fa-solid fa-clock-rotate-left"></i> <span data-i18n="btnViewHealth">View History</span></button>
                 </div>
+                <div id="weightHistoryBox" class="health-history-box"></div>
             </div>
         </div>
     </div>
 
-    <div class="section-box">
+    <div class="section-box" id="routineSection">
         <h2 data-i18n="routineTitle">Daily Routine</h2>
-        <span class="subtitle-note" style="font-size: 0.9rem; font-weight: 400; color: #7a5a58;" data-i18n="routineNote">Try planning a daily routine with your fur baby!😊</span>
+        <span class="subtitle-note" style="font-size: 0.9rem; font-weight: 400; color: #7a5a58;" data-i18n="routineNote">Try planning a daily routine for your fur baby! 📝</span>
         <div class="routine-grid" id="routineGrid"></div>
-        <div class="health-actions admin-controls" style="margin-top: 20px; max-width: 400px; margin-left: auto; margin-right: auto;">
+        <div class="health-actions admin-controls" style="margin-top: 20px; max-width: 520px; margin-left: auto; margin-right: auto;">
             <button type="button" class="btn-health btn-health-save" onclick="saveRoutineWithFeedback(this)"><i class="fa-solid fa-floppy-disk"></i> <span data-i18n="btnSave">Save</span></button>
-            <button type="button" class="btn-health btn-health-view" onclick="window.print()"><i class="fa-solid fa-print"></i> <span data-i18n="btnPrintSimple">Print</span></button>
+            <button type="button" class="btn-health btn-health-view" onclick="toggleLogHistory('routineHistoryBox', 'routine')"><i class="fa-solid fa-clock-rotate-left"></i> <span data-i18n="btnViewHealth">View History</span></button>
+            <button type="button" class="btn-health btn-health-view" onclick="printRoutineOnly()"><i class="fa-solid fa-print"></i> <span data-i18n="btnPrintSimple">Print</span></button>
         </div>
+        <div id="routineHistoryBox" class="health-history-box" style="max-width: 520px; margin-left: auto; margin-right: auto;"></div>
     </div>
 </div>
 
@@ -638,13 +662,16 @@
         grid.appendChild(div);
     }
 
-    // 2. 新功能：餵食計算
+    // 2. 新功能：餵食與飲水計算
     function updateFoodCalc() {
         const weight = document.getElementById('p-weight').value;
         const result = weight ? Math.round(weight * 12) : 0;
+        const water = weight ? Math.round(weight * 55) : 0;
         const lang = localStorage.getItem('dogCareLang') || 'en';
         const prefix = lang === 'zh' ? '每日建議餵食量：' : 'Daily Intake: ';
+        const waterPrefix = lang === 'zh' ? '每日建議飲水量：' : 'Daily Water: ';
         document.getElementById('foodResult').innerText = `${prefix}${result}g`;
+        document.getElementById('waterResult').innerText = `${waterPrefix}${water}ml`;
     }
 
     // 3. 多語系切換 (EN / 繁中)
@@ -665,6 +692,7 @@
             lblWeight: "Weight (kg)",
             phWeight: "e.g. 5",
             checklistTitle: "Checklist",
+            checklistSubnote: "Check off what you have prepared! Your dog can't wait to meet you 🥰",
             chk1Title: "🍴 Diet & Nutrition",
             chk1Desc: `<ul class="checklist-list"><li>One food bowl and one water bowl (stainless steel or ceramic with a non-slip base).</li><li>Keep the same kibble brand for the first 3–5 days to avoid stomach upset.</li><li>Choose simple-ingredient, easy-to-break jerky or freeze-dried treats for training.</li></ul>`,
             chk2Title: "😴 Sleep & Security",
@@ -678,6 +706,7 @@
             chk6Title: "🏠 Home Safety Check",
             chk6Desc: `<ul class="checklist-list"><li>Store hazards away: keep electrical cords, cleaners, medications, plastic bags, and toxic foods (chocolate, onions, grapes, xylitol) in cabinets or high places.</li><li>Slip & fall prevention: secure balcony and window gaps.</li><li>Place non-slip mats on smooth tile floors in play areas to protect joints.</li><li>Set up a quiet corner with a bed (or crate), water bowl, and pee pad so your dog has a safe retreat.</li></ul>`,
             exerciseTitle: "Exercise & Rest Guide",
+            exerciseSubnote: "Choose activities suited to your dog's needs 🦮",
             thType: "Dog Type",
             thExercise: "Exercise",
             thTips: "Tips",
@@ -688,9 +717,10 @@
             trLowc1: "Low Energy / Small", trLowc2: "20 - 40 Mins", trLowc3: `<ul class="checklist-list"><li>Light walks, treasure hunt games, gentle interactive toys.</li><li>Avoid intense running or chasing.</li></ul>`, trLowc4: "12-14 Hours", trLowc5: `<ul class="checklist-list"><li>Flat-faced breeds overheat easily—avoid hot weather walks to prevent heatstroke.</li><li>Small breeds lose heat easily—keep their resting area warm.</li></ul>`,
             tr3c1: "Puppy", tr3c2: "Short bursts", tr3c3: `<ul class="checklist-list"><li>Socialization: expose to different sounds, textures, people, and vaccinated dogs.</li><li>Crate training, potty training, bite inhibition.</li></ul>`, tr3c4: "18-20 Hours", tr3c5: `<ul class="checklist-list"><li>Bones are still growing—avoid stairs, jumping off sofas, or long-distance running.</li><li>Growth hormones are released during sleep—do not wake them unnecessarily.</li></ul>`,
             tr4c1: "Senior", tr4c2: "30 - 45 Mins", tr4c3: `<ul class="checklist-list"><li>Slow walks, sniffing exploration for mental stimulation, daily muscle massage, gentle joint stretching.</li></ul>`, tr4c4: "16-18 Hours", tr4c5: `<ul class="checklist-list"><li>Choose a supportive orthopedic bed to relieve joint pressure.</li><li>Place non-slip mats on floors and elevate food/water bowls to reduce neck strain.</li></ul>`,
-            kibbleTitle: "Kibble Calculator",
+            kibbleTitle: "Diet Calculator",
             kibbleDesc: "Based on weight entered in Profile",
             kibbleNote: "(Est. 12g per 1kg body weight)",
+            waterNote: "(Est. 55ml per 1kg body weight)",
             healthTitle: "Health Log",
             lblLastVaccine: "Last Vaccine / Deworming",
             phLastVaccine: "Date and type...",
@@ -749,7 +779,7 @@
             weightTrendTitle: "Weight Trend",
             phWeightTrend: "Week 1: 5.0kg\nWeek 2: 5.2kg...",
             routineTitle: "Daily Routine",
-            routineNote: "Try planning a daily routine with your fur baby!😊",
+            routineNote: "Try planning a daily routine for your fur baby! 📝",
             phActivity: "Plan activity..."
         },
         zh: {
@@ -768,6 +798,7 @@
             lblWeight: "體重 (kg)",
             phWeight: "例如：5",
             checklistTitle: "必備清單",
+            checklistSubnote: "已經準備好的就打勾吧！狗狗等不及與你見面了🥰",
             chk1Title: "🍴 食物",
             chk1Desc: `<ul class="checklist-list"><li>食碗與水碗各一（選擇不鏽鋼或陶瓷材質，底部有止滑）</li><li>原本吃的同品牌飼料，前 3 至 5 天避免換糧，降低腸胃不適</li><li>挑選成分單純、易剝小塊的肉乾或凍乾當作訓練用小零食</li></ul>`,
             chk2Title: "😴 睡眠與安全感",
@@ -781,6 +812,7 @@
             chk6Title: "🏠 環境安全檢查",
             chk6Desc: `<ul class="checklist-list"><li>將電線、清潔劑、藥物、塑膠袋，以及對狗有毒的食物（如巧克力、洋蔥、葡萄、木糖醇）收進櫃子或高處，避免誤食或觸電</li><li>防滑與防墜：確認陽台與窗戶縫隙安全</li><li>磁磚等光滑地板，在活動區鋪設防滑墊，保護關節</li><li>在安靜的角落，擺放睡窩（或運輸籠）、水碗與尿布墊，讓狗狗有能夠躲藏休息的區域</li></ul>`,
             exerciseTitle: "運動與休息指南",
+            exerciseSubnote: "依據狗狗的情況選擇適合他的活動方式🦮",
             thType: "狗狗類型",
             thExercise: "運動時間",
             thTips: "建議方式",
@@ -791,9 +823,10 @@
             trLowc1: "低能量／小型犬", trLowc2: "20 - 40 分鐘", trLowc3: `<ul class="checklist-list"><li>輕鬆散步、尋寶遊戲、輕量互動玩具</li><li>避免高強度奔跑或追逐</li></ul>`, trLowc4: "12-14 小時", trLowc5: `<ul class="checklist-list"><li>短吻犬散熱能力比較差，不要在炎熱天氣外出，避免中暑與呼吸急促</li><li>體型小易失溫，休息區域需注意保暖</li></ul>`,
             tr3c1: "幼犬", tr3c2: "短時間多次", tr3c3: `<ul class="checklist-list"><li>社會化訓練：接觸不同聲音、材質、人類與已打完疫苗的狗狗</li><li>籠內訓練、定點如廁、咬合力控制</li></ul>`, tr3c4: "18-20 小時", tr3c5: `<ul class="checklist-list"><li>骨骼還在生長，避免爬樓梯、跳沙發或長距離跑步</li><li>睡眠時會分泌生長激素，睡覺時不要隨意吵醒</li></ul>`,
             tr4c1: "高齡犬", tr4c2: "30 - 45 分鐘", tr4c3: `<ul class="checklist-list"><li>慢慢散步、嗅聞探索維持大腦活絡、每日肌肉按摩、關節被動伸展</li></ul>`, tr4c4: "16-18 小時", tr4c5: `<ul class="checklist-list"><li>選擇具備支撐力的床墊，減輕關節壓迫</li><li>地板鋪設防滑墊，食碗與水碗可適當墊高減少頸椎負擔</li></ul>`,
-            kibbleTitle: "飼料計算機",
+            kibbleTitle: "飲食計算機",
             kibbleDesc: "依據狗狗檔案填寫的體重計算",
             kibbleNote: "（預估每 1 公斤體重約需 12 克）",
+            waterNote: "（預估每 1 公斤體重約需 55 ml 飲水）",
             healthTitle: "健康紀錄",
             lblLastVaccine: "上次疫苗／驅蟲",
             phLastVaccine: "日期與項目...",
@@ -827,7 +860,7 @@
             dewormLegend: `<span class="status-icon icon-check"></span>＝有效防護、<span class="status-icon icon-cross"></span>＝無效、<span class="status-icon icon-warn"></span>＝部分有效或有條件限制`,
             trainingTitle: "基礎訓練小技巧",
             train1Title: "定點上廁所",
-            train1Desc: `<ul class="checklist-list"><li>每 2 小時、剛睡醒、吃飽 15 分鐘後、玩耍後帶去上廁所。</li><li>繞圈嗅聞時，引導牠到尿布墊。</li><li>成功在正確位置上廁所給予獎勵！不小心尿在外面，不要打罵（會讓牠以為排泄是錯的，躲起來偷尿）。</li></ul>`,
+            train1Desc: `<ul class="checklist-list"><li>每 2 小時、剛睡醒、吃飽 15 分鐘後、玩耍後帶去上廁所。</li><li>繞圈嗅聞時，引導牠到尿布墊。</li><li>成功在正確位置上廁所給予獎勵！不小心尿在外面，不要打罵（會讓牠以為排泄是錯的）。</li></ul>`,
             train2Title: "坐下",
             train2Desc: `<ul class="checklist-list"><li>將零食放在鼻前，慢慢往頭頂後方移動並給予稱讚！</li><li>屁股一碰到地板，立刻說「好棒」並餵食零食。</li><li>重複練習到牠每次都會跟著坐下，在動作開始前加入「坐下」口令。</li></ul>`,
             train3Title: "等待",
@@ -852,7 +885,7 @@
             weightTrendTitle: "體重變化",
             phWeightTrend: "第 1 週：5.0kg\n第 2 週：5.2kg...",
             routineTitle: "每日作息表",
-            routineNote: "試著為你的毛寶貝規劃每日作息吧！😊",
+            routineNote: "試著規劃適合寶貝的每日作息吧！📝",
             phActivity: "規劃活動..."
         }
     };
@@ -966,9 +999,18 @@
         }
     }
 
-    function saveFieldWithFeedback(fieldId, btn) {
+    function saveLogHistory(type, fieldId, btn) {
         const el = document.getElementById(fieldId);
-        if (el) localStorage.setItem('dogData_' + fieldId, el.value);
+        const val = el ? el.value.trim() : '';
+        if (!val) return;
+        localStorage.setItem('dogData_' + fieldId, el.value);
+        const key = 'dogData_' + type + 'History';
+        const history = JSON.parse(localStorage.getItem(key) || '[]');
+        const now = new Date();
+        const timeStr = `${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        history.unshift({ time: timeStr, text: val });
+        localStorage.setItem(key, JSON.stringify(history));
+        renderLogHistory(type + 'HistoryBox', type);
         const lang = localStorage.getItem('dogCareLang') || 'en';
         const span = btn.querySelector('span');
         span.textContent = translations[lang].healthSavedMsg;
@@ -979,9 +1021,22 @@
     }
 
     function saveRoutineWithFeedback(btn) {
+        const entries = [];
         document.querySelectorAll('.activity-input').forEach(el => {
             localStorage.setItem('dogData_' + el.id, el.value);
+            if (el.value.trim()) {
+                const label = el.previousElementSibling ? el.previousElementSibling.textContent : el.id;
+                entries.push(`${label} ${el.value.trim()}`);
+            }
         });
+        if (entries.length > 0) {
+            const history = JSON.parse(localStorage.getItem('dogData_routineHistory') || '[]');
+            const now = new Date();
+            const timeStr = `${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+            history.unshift({ time: timeStr, text: entries.join(' / ') });
+            localStorage.setItem('dogData_routineHistory', JSON.stringify(history));
+            renderLogHistory('routineHistoryBox', 'routine');
+        }
         const lang = localStorage.getItem('dogCareLang') || 'en';
         const span = btn.querySelector('span');
         span.textContent = translations[lang].healthSavedMsg;
@@ -989,6 +1044,37 @@
             const currentLang = localStorage.getItem('dogCareLang') || 'en';
             span.textContent = translations[currentLang].btnSave;
         }, 1200);
+    }
+
+    function toggleLogHistory(boxId, type) {
+        const box = document.getElementById(boxId);
+        const isVisible = box.style.display === 'block';
+        box.style.display = isVisible ? 'none' : 'block';
+        if (!isVisible) renderLogHistory(boxId, type);
+    }
+
+    function renderLogHistory(boxId, type) {
+        const box = document.getElementById(boxId);
+        if (!box) return;
+        const lang = localStorage.getItem('dogCareLang') || 'en';
+        const dict = translations[lang];
+        const history = JSON.parse(localStorage.getItem('dogData_' + type + 'History') || '[]');
+        if (history.length === 0) {
+            box.innerHTML = `<div style="color:#999; text-align:center; font-size:0.85rem;">${dict.healthEmptyMsg}</div>`;
+            return;
+        }
+        box.innerHTML = history.map(item => `
+            <div class="health-history-item">
+                <div class="health-history-time">${item.time}</div>
+                <div style="white-space: pre-wrap;">${item.text}</div>
+            </div>
+        `).join('');
+    }
+
+    function printRoutineOnly() {
+        document.body.classList.add('print-routine-only');
+        window.print();
+        setTimeout(() => document.body.classList.remove('print-routine-only'), 500);
     }
 
     function saveHealthRecord() {
