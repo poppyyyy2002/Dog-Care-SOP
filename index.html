@@ -2468,29 +2468,38 @@
             const ctx = canvas.getContext('2d');
             const img = new Image();
             img.onload = () => {
-                canvas.width = img.width;
-                canvas.height = img.height;
-                ctx.drawImage(img, 0, 0);
-                const w = canvas.width, h = canvas.height;
+                const w = 220, h = 220;
+                canvas.width = w;
+                canvas.height = h;
+                ctx.drawImage(img, 0, 0, w, h);
                 const imgData = ctx.getImageData(0, 0, w, h);
                 const d = imgData.data;
                 const visited = new Uint8Array(w * h);
-                const stack = [];
-                for (let x = 0; x < w; x++) { stack.push(x, 0, x, h - 1); }
-                for (let y = 0; y < h; y++) { stack.push(0, y, w - 1, y); }
-                while (stack.length > 0) {
-                    const y = stack.pop();
-                    const x = stack.pop();
+                const q = new Int32Array(w * h * 2);
+                let head = 0, tail = 0;
+                for (let x = 0; x < w; x++) {
+                    q[tail++] = x; q[tail++] = 0;
+                    q[tail++] = x; q[tail++] = h - 1;
+                }
+                for (let y = 0; y < h; y++) {
+                    q[tail++] = 0; q[tail++] = y;
+                    q[tail++] = w - 1; q[tail++] = y;
+                }
+                while (head < tail) {
+                    const x = q[head++];
+                    const y = q[head++];
                     if (x < 0 || x >= w || y < 0 || y >= h) continue;
                     const idx = y * w + x;
                     if (visited[idx]) continue;
                     visited[idx] = 1;
                     const p = idx * 4;
                     const r = d[p], g = d[p + 1], b = d[p + 2];
-                    const maxC = Math.max(r, g, b), minC = Math.min(r, g, b);
-                    if (r > 195 && g > 195 && b > 195 && (maxC - minC) < 30) {
+                    if (r > 200 && g > 200 && b > 200 && (Math.max(r, g, b) - Math.min(r, g, b)) < 30) {
                         d[p + 3] = 0;
-                        stack.push(x + 1, y, x - 1, y, x, y + 1, x, y - 1);
+                        q[tail++] = x + 1; q[tail++] = y;
+                        q[tail++] = x - 1; q[tail++] = y;
+                        q[tail++] = x; q[tail++] = y + 1;
+                        q[tail++] = x; q[tail++] = y - 1;
                     }
                 }
                 ctx.putImageData(imgData, 0, 0);
