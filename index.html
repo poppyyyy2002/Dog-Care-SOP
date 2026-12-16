@@ -139,6 +139,8 @@
         .video-card {
             display: flex;
             align-items: center;
+            justify-content: center;
+            text-align: center;
             gap: 12px;
             background: white;
             padding: 15px 20px;
@@ -160,6 +162,18 @@
         .deworm-table th, .deworm-table td {
             white-space: nowrap;
             vertical-align: middle;
+        }
+        .deworm-table th, .exercise-table th {
+            text-align: center;
+            white-space: nowrap;
+        }
+        .deworm-table tr.deworm-selected td {
+            background-color: #ffe5df !important;
+            font-weight: 700;
+        }
+        .deworm-table tr.deworm-selected {
+            outline: 2.5px solid #5d688a;
+            outline-offset: -2px;
         }
         .deworm-table .brand-en {
             display: block;
@@ -497,7 +511,7 @@
                 <input type="file" id="p-photo-input" accept="image/*" style="display: none;" onchange="handlePhotoUpload(event)">
             </div>
             <div class="profile-info">
-                <div class="info-field"><label data-i18n="lblName">Name</label><input type="text" id="p-name" class="auto-save" data-i18n-placeholder="phName" placeholder="Puppy's name"></div>
+                <div class="info-field"><label data-i18n="lblName">Name</label><input type="text" id="p-name" class="auto-save" data-i18n-placeholder="phName" placeholder="Puppy's name" oninput="updateRoutineTitle()"></div>
                 <div class="info-field"><label data-i18n="lblBreed">Breed</label><input type="text" id="p-breed" class="auto-save" data-i18n-placeholder="phBreed" placeholder="e.g. Golden Retriever"></div>
                 <div class="info-field"><label data-i18n="lblBirthday">Birthday</label><input type="text" id="p-birth" class="auto-save" data-i18n-placeholder="phBirthday" placeholder="YYYY/MM/DD"></div>
                 <div class="info-field"><label data-i18n="lblAge">Age</label><input type="text" id="p-age" class="auto-save" data-i18n-placeholder="phAge" placeholder="e.g. 2 years"></div>
@@ -554,8 +568,15 @@
         </div>
     </div>
 
+    <div class="section-box" style="text-align: center;">
+        <h2 data-i18n="medCareTitle">Medical & Care</h2>
+        <div style="display: flex; justify-content: center;">
+            <a href="https://www.google.com/maps/search/24hr+veterinary+hospital+near+me" target="_blank" class="btn-tool btn-emergency"><i class="fa-solid fa-truck-medical"></i> <span data-i18n="btnEmergency">Emergency Vet Finder</span></a>
+        </div>
+    </div>
+
     <div class="section-box">
-        <h2 data-i18n="exerciseTitle">Exercise & Rest Guide</h2>
+        <h2 data-i18n="exerciseTitle">Activity & Rest Time</h2>
         <p class="section-subnote" data-i18n="exerciseSubnote">Choose activities suited to your dog's needs 🦮</p>
         <table class="exercise-table">
             <thead>
@@ -578,7 +599,7 @@
                 <p style="font-size: 0.9rem;" data-i18n="kibbleDesc">Based on weight entered in Profile</p>
                 <div class="calc-display" id="foodResult">Daily Intake: 0g</div>
                 <small style="color: #7a5a58;" data-i18n="kibbleNote">(Est. 12g per 1kg body weight)</small>
-                <div class="calc-display" id="waterResult" style="margin-top: 12px; background: #5d688a;">Daily Water: 0ml</div>
+                <div class="calc-display" id="waterResult" style="margin-top: 12px;">Daily Water: 0ml</div>
                 <small style="color: #7a5a58;" data-i18n="waterNote">(Est. 55ml per 1kg body weight)</small>
             </div>
         </div>
@@ -602,14 +623,24 @@
                             <option value="form:collar" data-i18n="optCollar">防蚤項圈 (Collar)</option>
                         </optgroup>
                     </select>
-                    <select id="h-deworm-brand" class="auto-save">
+                    <select id="h-deworm-brand" class="auto-save" onchange="highlightDewormRow()">
                         <option value="" data-i18n="optSelectBrand">Select Brand...</option>
                     </select>
                 </div>
             </div>
+            <div class="deworm-row" style="margin-bottom: 10px;">
+                <div class="info-field">
+                    <label data-i18n="lblVisitDate">This Vet Visit</label>
+                    <input type="date" id="h-visit-date" class="auto-save">
+                </div>
+                <div class="info-field">
+                    <label data-i18n="lblNextVet">Next Vet Appointment</label>
+                    <input type="date" id="h-next" class="auto-save">
+                </div>
+            </div>
             <div class="info-field">
-                <label data-i18n="lblNextVet">Next Vet Appointment</label>
-                <input type="date" id="h-next" class="auto-save">
+                <label data-i18n="lblVetNotes">Vet Notes / Instructions</label>
+                <textarea id="h-notes" class="auto-save" style="height: 70px;" data-i18n-placeholder="phVetNotes" placeholder="Doctor's instructions..."></textarea>
             </div>
             <div class="health-actions">
                 <button type="button" class="btn-health btn-health-save" onclick="saveHealthRecord()"><i class="fa-solid fa-floppy-disk"></i> <span data-i18n="btnSaveHealth">Save</span></button>
@@ -758,8 +789,9 @@
         </div>
     </div>
 
-    <div class="section-box" id="routineSection">
-        <h2 data-i18n="routineTitle">Daily Routine</h2>
+    <div class="section-box" id="routineSection" style="position: relative;">
+        <input type="date" id="routine-date" class="auto-save" style="position: absolute; top: 30px; right: 30px; border: 1px solid #ffe5df; padding: 8px 12px; border-radius: 10px; font-family: 'Poppins', sans-serif; color: #7a5a58; background: white;">
+        <h2 id="routineHeading" data-i18n="routineTitle">Daily Routine</h2>
         <span class="subtitle-note" style="font-size: 0.9rem; font-weight: 400; color: #7a5a58;" data-i18n="routineNote">Try planning a daily routine for your fur baby! 📝</span>
         <div class="routine-grid" id="routineGrid"></div>
         <div class="health-actions admin-controls" style="margin-top: 20px; max-width: 520px; margin-left: auto; margin-right: auto;">
@@ -855,7 +887,8 @@
             chk5Desc: `<ul class="checklist-list"><li>Escape-proof harness and a collar with an ID tag.</li><li>Fixed-length leash around 1.5 to 2 meters.</li><li>Poop bags and a safety light.</li></ul>`,
             chk6Title: "🏠 Home Safety Check",
             chk6Desc: `<ul class="checklist-list"><li>Store hazards away: keep electrical cords, cleaners, medications, plastic bags, and toxic foods (chocolate, onions, grapes, xylitol) in cabinets or high places.</li><li>Slip & fall prevention: secure balcony and window gaps.</li><li>Place non-slip mats on smooth tile floors in play areas to protect joints.</li><li>Set up a quiet corner with a bed (or crate), water bowl, and pee pad so your dog has a safe retreat.</li></ul>`,
-            exerciseTitle: "Exercise & Rest Guide",
+            medCareTitle: "Medical & Care",
+            exerciseTitle: "Activity & Rest Time",
             exerciseSubnote: "Choose activities suited to your dog's needs 🦮",
             thType: "Dog Type",
             thExercise: "Exercise",
@@ -871,7 +904,10 @@
             kibbleDesc: "Based on weight entered in Profile",
             kibbleNote: "(Est. 12g per 1kg body weight)",
             waterNote: "(Est. 55ml per 1kg body weight)",
-            healthTitle: "Health Log",
+            healthTitle: "Deworming / Vet Log",
+            lblVisitDate: "This Vet Visit",
+            lblVetNotes: "Vet Notes / Instructions",
+            phVetNotes: "Doctor's instructions...",
             lblLastVaccine: "Last Vaccine / Deworming",
             phLastVaccine: "Date and type...",
             lblNextVet: "Next Vet Appointment",
@@ -946,7 +982,7 @@
             phWeightTrend: "Week 1: 5.0kg\nWeek 2: 5.2kg...",
             routineTitle: "Daily Routine",
             routineNote: "Try planning a daily routine for your fur baby! 📝",
-            phActivity: "Plan activity..."
+            phActivity: "Type here..."
         },
         zh: {
             btnPrint: "匯出照護指南",
@@ -981,7 +1017,8 @@
             chk5Desc: `<ul class="checklist-list"><li>外出使用防掙脫胸背帶與掛名牌的項圈</li><li>約 1.5 至 2 公尺的固定長度牽繩</li><li>撿便袋以及警示燈</li></ul>`,
             chk6Title: "🏠 環境安全檢查",
             chk6Desc: `<ul class="checklist-list"><li>將電線、清潔劑、藥物、塑膠袋，以及對狗有毒的食物（如巧克力、洋蔥、葡萄、木糖醇）收進櫃子或高處，避免誤食或觸電</li><li>防滑與防墜：確認陽台與窗戶縫隙安全</li><li>磁磚等光滑地板，在活動區鋪設防滑墊，保護關節</li><li>在安靜的角落，擺放睡窩（或運輸籠）、水碗與尿布墊，讓狗狗有能夠躲藏休息的區域</li></ul>`,
-            exerciseTitle: "運動與休息指南",
+            medCareTitle: "醫療與照顧",
+            exerciseTitle: "活動量與休息時間",
             exerciseSubnote: "依據狗狗的情況選擇適合他的活動方式🦮",
             thType: "狗狗類型",
             thExercise: "運動時間",
@@ -997,7 +1034,10 @@
             kibbleDesc: "依據狗狗檔案填寫的體重計算",
             kibbleNote: "（預估每 1 公斤體重約需 12 克）",
             waterNote: "（預估每 1 公斤體重約需 55 ml 飲水）",
-            healthTitle: "健康紀錄",
+            healthTitle: "驅蟲 / 看診紀錄",
+            lblVisitDate: "這次看診日期",
+            lblVetNotes: "醫囑備註",
+            phVetNotes: "輸入醫師叮嚀...",
             lblLastVaccine: "上次疫苗／驅蟲",
             phLastVaccine: "日期與項目...",
             lblNextVet: "下次看診預約",
@@ -1072,7 +1112,7 @@
             phWeightTrend: "第 1 週：5.0kg\n第 2 週：5.2kg...",
             routineTitle: "每日作息表",
             routineNote: "試著規劃適合寶貝的每日作息吧！📝",
-            phActivity: "規劃活動..."
+            phActivity: "打字輸入"
         }
     };
 
@@ -1136,7 +1176,36 @@
             }
         });
         updateFoodCalc();
+        updateRoutineTitle();
         renderHealthHistory();
+        highlightDewormRow();
+    }
+
+    function updateRoutineTitle() {
+        const nameInput = document.getElementById('p-name');
+        const heading = document.getElementById('routineHeading');
+        if (!heading) return;
+        const name = nameInput ? nameInput.value.trim() : '';
+        const lang = localStorage.getItem('dogCareLang') || 'en';
+        if (name) {
+            heading.textContent = lang === 'zh' ? `${name} 的每日作息表` : `${name}'s Daily Routine`;
+        } else {
+            heading.textContent = translations[lang].routineTitle;
+        }
+    }
+
+    function highlightDewormRow() {
+        const brandVal = document.getElementById('h-deworm-brand').value;
+        document.querySelectorAll('.deworm-table tbody tr').forEach(tr => {
+            tr.classList.remove('deworm-selected');
+            if (brandVal) {
+                const brandText = tr.children[1].textContent;
+                const shortName = brandVal.split(' (')[0];
+                if (brandText.includes(shortName)) {
+                    tr.classList.add('deworm-selected');
+                }
+            }
+        });
     }
 
     const dewormBrands = [
@@ -1282,13 +1351,15 @@
     function saveHealthRecord() {
         const lastVal = document.getElementById('h-last').value.trim();
         const brandVal = document.getElementById('h-deworm-brand').value.trim();
+        const visitVal = document.getElementById('h-visit-date').value.trim();
         const nextVal = document.getElementById('h-next').value.trim();
-        if (!lastVal && !brandVal && !nextVal) return;
+        const notesVal = document.getElementById('h-notes').value.trim();
+        if (!lastVal && !brandVal && !visitVal && !nextVal && !notesVal) return;
 
         const history = JSON.parse(localStorage.getItem('dogData_healthHistory') || '[]');
         const now = new Date();
         const timeStr = `${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
-        history.unshift({ time: timeStr, last: lastVal || '-', brand: brandVal || '-', next: nextVal || '-' });
+        history.unshift({ time: timeStr, last: lastVal || '-', brand: brandVal || '-', visit: visitVal || '-', next: nextVal || '-', notes: notesVal || '-' });
         localStorage.setItem('dogData_healthHistory', JSON.stringify(history));
 
         renderHealthHistory();
@@ -1323,7 +1394,9 @@
                 <div class="health-history-time">${item.time}</div>
                 <div><strong>${dict.lblLastVaccine}:</strong> ${item.last}</div>
                 <div><strong>${dict.lblDewormBrand}:</strong> ${item.brand || '-'}</div>
+                <div><strong>${dict.lblVisitDate}:</strong> ${item.visit || '-'}</div>
                 <div><strong>${dict.lblNextVet}:</strong> ${item.next}</div>
+                <div><strong>${dict.lblVetNotes}:</strong> ${item.notes || '-'}</div>
             </div>
         `).join('');
     }
