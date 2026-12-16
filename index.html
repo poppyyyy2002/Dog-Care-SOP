@@ -157,6 +157,42 @@
             color: #ef4444;
             font-size: 1.5rem;
         }
+        .deworm-table th, .deworm-table td {
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+        .deworm-table .brand-en {
+            display: block;
+            font-size: 0.8em;
+            color: #7a5a58;
+            font-weight: 400;
+        }
+        .deworm-table .form-freq {
+            display: block;
+            font-size: 0.8em;
+            color: #7a5a58;
+        }
+        .status-icon {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            vertical-align: middle;
+        }
+        .icon-check {
+            background-color: #22c55e;
+            -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1.2 14.5l-4.2-4.2 1.4-1.4 2.8 2.8 5.6-5.6 1.4 1.4-7 7z'/%3E%3C/svg%3E") no-repeat center / contain;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1.2 14.5l-4.2-4.2 1.4-1.4 2.8 2.8 5.6-5.6 1.4 1.4-7 7z'/%3E%3C/svg%3E") no-repeat center / contain;
+        }
+        .icon-warn {
+            background-color: #f59e0b;
+            -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z'/%3E%3C/svg%3E") no-repeat center / contain;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z'/%3E%3C/svg%3E") no-repeat center / contain;
+        }
+        .icon-cross {
+            background-color: #ef4444;
+            -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z'/%3E%3C/svg%3E") no-repeat center / contain;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z'/%3E%3C/svg%3E") no-repeat center / contain;
+        }
         @media (max-width: 768px) {
             .video-grid { grid-template-columns: 1fr; }
         }
@@ -453,7 +489,7 @@
     <div class="section-box">
         <h2 data-i18n="dewormTableTitle">Deworming Medication Reference</h2>
         <div style="overflow-x: auto;">
-            <table>
+            <table class="deworm-table">
                 <thead>
                     <tr>
                         <th data-i18n="dtColCat">Category</th>
@@ -468,25 +504,25 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr><td>體內外全效型</td><td>全能狗S (NexGard Spectra)</td><td>口服咀嚼錠（每月1次）</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td></tr>
-                    <tr><td>體內外全效型</td><td>寵愛食剋 3D (Simparica Trio)</td><td>口服咀嚼錠（每月1次）</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td></tr>
-                    <tr><td>體內外全效型</td><td>多重奏S (Credelio Plus)</td><td>口服咀嚼錠（每月1次）</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td></tr>
-                    <tr><td>體內外全效型</td><td>寵愛滴劑 (Revolution)</td><td>外用滴劑（每月1次）</td><td>✅</td><td>⚠️</td><td>✅</td><td>✅</td><td>⚠️</td><td>❌</td></tr>
-                    <tr><td>體內外全效型</td><td>心疥爽 (Advocate)</td><td>外用滴劑（每月1次）</td><td>✅</td><td>❌</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td></tr>
-                    <tr><td>純體外驅蟲型</td><td>一錠除 (Bravecto)</td><td>口服咀嚼錠（每12週1次）</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td></tr>
-                    <tr><td>純體外驅蟲型</td><td>全能狗 (NexGard)</td><td>口服咀嚼錠（每月1次）</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td></tr>
-                    <tr><td>純體外驅蟲型</td><td>寵愛食剋 (Simparica)</td><td>口服咀嚼錠（每月1次）</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td></tr>
-                    <tr><td>純體外驅蟲型</td><td>多重奏 (Credelio)</td><td>口服咀嚼錠（每月1次）</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td></tr>
-                    <tr><td>純體外驅蟲型</td><td>蚤不到／全效 (Frontline / Plus)</td><td>外用滴劑（每月1次）</td><td>✅</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td></tr>
-                    <tr><td>純體外驅蟲型</td><td>易撲蚤 (Effipro)</td><td>外用滴劑（每月1次）</td><td>✅</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td></tr>
-                    <tr><td>純體外驅蟲型</td><td>益百分 (Advantix)</td><td>外用滴劑（每月1次）</td><td>✅</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td></tr>
-                    <tr><td>純體外驅蟲型</td><td>必剋蝨 (Effitix)</td><td>外用滴劑（每月1次）</td><td>✅</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td></tr>
-                    <tr><td>純體外驅蟲型</td><td>免蚤項圈 (Seresto)</td><td>防蚤項圈（7～8個月）</td><td>✅</td><td>✅</td><td>⚠️</td><td>❌</td><td>❌</td><td>❌</td></tr>
-                    <tr><td>純體外驅蟲型</td><td>吉樂帶 (Kiltix)</td><td>防蚤項圈（5～6個月）</td><td>✅</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td></tr>
-                    <tr><td>純體外驅蟲型</td><td>必除蝨項圈 (Scalibor)</td><td>防蚤項圈（6個月）</td><td>❌</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td></tr>
-                    <tr><td>純體內／心絲蟲</td><td>寵愛心思 (ProHeart SR-12)</td><td>皮下針劑（每年1次）</td><td>❌</td><td>❌</td><td>❌</td><td>✅</td><td>⚠️</td><td>❌</td></tr>
-                    <tr><td>純體內／心絲蟲</td><td>犬心寶 (Heartgard Plus)</td><td>口服牛肉塊（每月1次）</td><td>❌</td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>❌</td></tr>
-                    <tr><td>純體內／心絲蟲</td><td>倍脈心 (Interceptor)</td><td>口服錠（每月1次）</td><td>❌</td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>❌</td></tr>
+                    <tr><td>體內外全效型</td><td>全能狗S<span class="brand-en">NexGard Spectra</span></td><td>口服咀嚼錠<span class="form-freq">（每月1次）</span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-cross"></span></td></tr>
+                    <tr><td>體內外全效型</td><td>寵愛食剋 3D<span class="brand-en">Simparica Trio</span></td><td>口服咀嚼錠<span class="form-freq">（每月1次）</span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-cross"></span></td></tr>
+                    <tr><td>體內外全效型</td><td>多重奏S<span class="brand-en">Credelio Plus</span></td><td>口服咀嚼錠<span class="form-freq">（每月1次）</span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-cross"></span></td></tr>
+                    <tr><td>體內外全效型</td><td>寵愛滴劑<span class="brand-en">Revolution</span></td><td>外用滴劑<span class="form-freq">（每月1次）</span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-warn"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-warn"></span></td><td><span class="status-icon icon-cross"></span></td></tr>
+                    <tr><td>體內外全效型</td><td>心疥爽<span class="brand-en">Advocate</span></td><td>外用滴劑<span class="form-freq">（每月1次）</span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-cross"></span></td></tr>
+                    <tr><td>純體外驅蟲型</td><td>一錠除<span class="brand-en">Bravecto</span></td><td>口服咀嚼錠<span class="form-freq">（每12週1次）</span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-cross"></span></td></tr>
+                    <tr><td>純體外驅蟲型</td><td>全能狗<span class="brand-en">NexGard</span></td><td>口服咀嚼錠<span class="form-freq">（每月1次）</span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-cross"></span></td></tr>
+                    <tr><td>純體外驅蟲型</td><td>寵愛食剋<span class="brand-en">Simparica</span></td><td>口服咀嚼錠<span class="form-freq">（每月1次）</span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-cross"></span></td></tr>
+                    <tr><td>純體外驅蟲型</td><td>多重奏<span class="brand-en">Credelio</span></td><td>口服咀嚼錠<span class="form-freq">（每月1次）</span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-cross"></span></td></tr>
+                    <tr><td>純體外驅蟲型</td><td>蚤不到／全效<span class="brand-en">Frontline / Plus</span></td><td>外用滴劑<span class="form-freq">（每月1次）</span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-cross"></span></td></tr>
+                    <tr><td>純體外驅蟲型</td><td>易撲蚤<span class="brand-en">Effipro</span></td><td>外用滴劑<span class="form-freq">（每月1次）</span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-cross"></span></td></tr>
+                    <tr><td>純體外驅蟲型</td><td>益百分<span class="brand-en">Advantix</span></td><td>外用滴劑<span class="form-freq">（每月1次）</span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-cross"></span></td></tr>
+                    <tr><td>純體外驅蟲型</td><td>必剋蝨<span class="brand-en">Effitix</span></td><td>外用滴劑<span class="form-freq">（每月1次）</span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-cross"></span></td></tr>
+                    <tr><td>純體外驅蟲型</td><td>免蚤項圈<span class="brand-en">Seresto</span></td><td>防蚤項圈<span class="form-freq">（7～8個月）</span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-warn"></span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-cross"></span></td></tr>
+                    <tr><td>純體外驅蟲型</td><td>吉樂帶<span class="brand-en">Kiltix</span></td><td>防蚤項圈<span class="form-freq">（5～6個月）</span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-cross"></span></td></tr>
+                    <tr><td>純體外驅蟲型</td><td>必除蝨項圈<span class="brand-en">Scalibor</span></td><td>防蚤項圈<span class="form-freq">（6個月）</span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-cross"></span></td></tr>
+                    <tr><td>純體內／心絲蟲</td><td>寵愛心思<span class="brand-en">ProHeart SR-12</span></td><td>皮下針劑<span class="form-freq">（每年1次）</span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-warn"></span></td><td><span class="status-icon icon-cross"></span></td></tr>
+                    <tr><td>純體內／心絲蟲</td><td>犬心寶<span class="brand-en">Heartgard Plus</span></td><td>口服牛肉塊<span class="form-freq">（每月1次）</span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-cross"></span></td></tr>
+                    <tr><td>純體內／心絲蟲</td><td>倍脈心<span class="brand-en">Interceptor</span></td><td>口服錠<span class="form-freq">（每月1次）</span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-cross"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-check"></span></td><td><span class="status-icon icon-cross"></span></td></tr>
                 </tbody>
             </table>
         </div>
@@ -740,7 +776,7 @@
             btnViewHealth: "查看紀錄",
             healthSavedMsg: "已儲存！",
             healthEmptyMsg: "目前尚無已儲存的紀錄。",
-            dewormTableTitle: "狗狗驅蟲藥全品牌對照總表",
+            dewormTableTitle: "狗狗驅蟲藥",
             dtColCat: "分類",
             dtColBrand: "品牌名稱",
             dtColForm: "劑型與頻率",
