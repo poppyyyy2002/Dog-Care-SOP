@@ -86,6 +86,42 @@
         }
         .info-field label { display: block; font-size: 0.8rem; color: #7a5a58; font-weight: 700; }
         .info-field input { width: 100%; box-sizing: border-box; border: 1px solid #ffe5df; padding: 10px; border-radius: 10px; font-family: 'Poppins'; }
+        .health-actions { display: flex; gap: 10px; margin-top: 12px; }
+        .btn-health {
+            flex: 1;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: opacity 0.2s ease;
+        }
+        .btn-health:hover { opacity: 0.9; }
+        .btn-health-save { background: #5d688a; color: white; }
+        .btn-health-view { background: white; color: #5d688a; border: 2px solid #5d688a; }
+        .health-history-box {
+            display: none;
+            margin-top: 15px;
+            background: white;
+            border: 1px solid #ffe5df;
+            border-radius: 15px;
+            padding: 15px;
+            max-height: 220px;
+            overflow-y: auto;
+        }
+        .health-history-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #ffe5df;
+            font-size: 0.85rem;
+        }
+        .health-history-item:last-child { border-bottom: none; }
+        .health-history-time { font-size: 0.75rem; color: #999; margin-bottom: 4px; }
         .avatar-wrapper {
             position: relative;
             width: 120px;
@@ -274,7 +310,7 @@
         <div class="checklist-item">
             <div class="checklist-text">
                 <strong><input type="checkbox" id="c-1" class="auto-save"> <span data-i18n="chk1Title">🍴 Diet & Nutrition</span></strong>
-                <span data-i18n="chk1Desc">Puppy/Adult kibble, stainless steel or ceramic food and water bowls. Please do not use gravity ball-style water bottles.</span>
+                <span data-i18n="chk1Desc">Puppy/Adult/Senior/Lactating kibble, stainless steel or ceramic food and water bowls. Please do not use gravity ball-style water bottles. For newborn or weak dogs, goat milk can be given appropriately for extra nutrition.</span>
             </div>
             <img src="diet.jpg" alt="Diet" class="checklist-image">
         </div>
@@ -335,6 +371,11 @@
                 <label data-i18n="lblNextVet">Next Vet Appointment</label>
                 <input type="text" id="h-next" class="auto-save" data-i18n-placeholder="phNextVet" placeholder="Date and purpose...">
             </div>
+            <div class="health-actions">
+                <button type="button" class="btn-health btn-health-save" onclick="saveHealthRecord()"><i class="fa-solid fa-floppy-disk"></i> <span data-i18n="btnSaveHealth">Save</span></button>
+                <button type="button" class="btn-health btn-health-view" onclick="toggleHealthHistory()"><i class="fa-solid fa-clock-rotate-left"></i> <span data-i18n="btnViewHealth">View History</span></button>
+            </div>
+            <div id="healthHistoryBox" class="health-history-box"></div>
         </div>
     </div>
 
@@ -432,7 +473,7 @@
             phWeight: "e.g. 5",
             checklistTitle: "Checklist",
             chk1Title: "🍴 Diet & Nutrition",
-            chk1Desc: "Puppy/Adult kibble, stainless steel or ceramic food and water bowls. Please do not use gravity ball-style water bottles.",
+            chk1Desc: "Puppy/Adult/Senior/Lactating kibble, stainless steel or ceramic food and water bowls. Please do not use gravity ball-style water bottles. For newborn or weak dogs, goat milk can be given appropriately for extra nutrition.",
             chk2Title: "😴 Sleep & Security",
             chk2Desc: "A comfortable bed or a pet-specific breathable cot. For dogs lacking security, use a playpen or a roofed kennel.",
             chk3Title: "🧼 Hygiene Essentials",
@@ -457,6 +498,10 @@
             phLastVaccine: "Date and type...",
             lblNextVet: "Next Vet Appointment",
             phNextVet: "Date and purpose...",
+            btnSaveHealth: "Save",
+            btnViewHealth: "View History",
+            healthSavedMsg: "Saved!",
+            healthEmptyMsg: "No saved records yet.",
             trainingTitle: "Training Tips",
             train1Title: "Potty",
             train1Desc: "Go out every 2 hours & after meals. Reward success!",
@@ -499,7 +544,7 @@
             phWeight: "例如：5",
             checklistTitle: "必備清單",
             chk1Title: "🍴 飲食與營養",
-            chk1Desc: "幼犬／成犬飼料、不鏽鋼或陶瓷食碗與水碗。請勿使用滾珠式掛瓶飲水器。",
+            chk1Desc: "幼犬／成犬／高齡犬／哺乳犬飼料、不鏽鋼或陶瓷食碗與水碗。請勿使用滾珠式掛瓶飲水器。剛出生或是身體比較虛弱的狗狗，可以適當喝羊奶補充營養。",
             chk2Title: "😴 睡眠與安全感",
             chk2Desc: "舒適的睡墊或寵物專用透氣行軍床。若狗狗較缺乏安全感，可使用圍欄或有頂蓋的籠舍。",
             chk3Title: "🧼 清潔與衛生用品",
@@ -524,6 +569,10 @@
             phLastVaccine: "日期與項目...",
             lblNextVet: "下次看診預約",
             phNextVet: "日期與目的...",
+            btnSaveHealth: "儲存",
+            btnViewHealth: "查看紀錄",
+            healthSavedMsg: "已儲存！",
+            healthEmptyMsg: "目前尚無已儲存的紀錄。",
             trainingTitle: "基礎訓練小技巧",
             train1Title: "定點如廁",
             train1Desc: "每 2 小時及飯後帶去上廁所，成功後立即給予獎勵！",
@@ -570,6 +619,54 @@
             el.placeholder = dict.phActivity;
         });
         updateFoodCalc();
+        renderHealthHistory();
+    }
+
+    function saveHealthRecord() {
+        const lastVal = document.getElementById('h-last').value.trim();
+        const nextVal = document.getElementById('h-next').value.trim();
+        if (!lastVal && !nextVal) return;
+
+        const history = JSON.parse(localStorage.getItem('dogData_healthHistory') || '[]');
+        const now = new Date();
+        const timeStr = `${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        history.unshift({ time: timeStr, last: lastVal || '-', next: nextVal || '-' });
+        localStorage.setItem('dogData_healthHistory', JSON.stringify(history));
+
+        renderHealthHistory();
+        const lang = localStorage.getItem('dogCareLang') || 'en';
+        const saveBtnSpan = document.querySelector('[data-i18n="btnSaveHealth"]');
+        saveBtnSpan.textContent = translations[lang].healthSavedMsg;
+        setTimeout(() => {
+            const currentLang = localStorage.getItem('dogCareLang') || 'en';
+            saveBtnSpan.textContent = translations[currentLang].btnSaveHealth;
+        }, 1200);
+    }
+
+    function toggleHealthHistory() {
+        const box = document.getElementById('healthHistoryBox');
+        const isVisible = box.style.display === 'block';
+        box.style.display = isVisible ? 'none' : 'block';
+        if (!isVisible) renderHealthHistory();
+    }
+
+    function renderHealthHistory() {
+        const box = document.getElementById('healthHistoryBox');
+        if (!box) return;
+        const lang = localStorage.getItem('dogCareLang') || 'en';
+        const dict = translations[lang];
+        const history = JSON.parse(localStorage.getItem('dogData_healthHistory') || '[]');
+        if (history.length === 0) {
+            box.innerHTML = `<div style="color:#999; text-align:center; font-size:0.85rem;">${dict.healthEmptyMsg}</div>`;
+            return;
+        }
+        box.innerHTML = history.map(item => `
+            <div class="health-history-item">
+                <div class="health-history-time">${item.time}</div>
+                <div><strong>${dict.lblLastVaccine}:</strong> ${item.last}</div>
+                <div><strong>${dict.lblNextVet}:</strong> ${item.next}</div>
+            </div>
+        `).join('');
     }
 
     function setAvatarImage(dataUrl) {
