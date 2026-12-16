@@ -2143,6 +2143,9 @@
             updateRoutineTitle();
             renderHealthHistory();
             highlightDewormRow();
+            if (typeof searchVets === 'function' && document.getElementById('vet-city') && document.getElementById('vet-city').value) {
+                searchVets();
+            }
             requestAnimationFrame(updateFloatingBoneBg);
         }
 
@@ -2557,8 +2560,10 @@
             if (list.length === 0 && district) {
                 list = vetDatabase.filter(v => v.city === city);
             }
+            const lang = localStorage.getItem('dogCareLang') || 'en';
+            const mapLinkText = lang === 'zh' ? '在 Google 地圖查看' : 'View on Google Maps';
             const q = encodeURIComponent(`${city} ${district} 動物醫院`);
-            const mapSearchBanner = `<div style="text-align:center; margin-bottom:15px;"><a href="https://www.google.com/maps/search/${q}" target="_blank" style="color:#5d688a; font-weight:700; font-size:0.9rem;">📍 在 Google 地圖查看「${city}${district}」所有動物醫院 →</a></div>`;
+            const mapSearchBanner = `<div style="text-align:center; margin-bottom:15px;"><a href="https://www.google.com/maps/search/${q}" target="_blank" style="color:#7a5a58; font-family:'Poppins', sans-serif; font-weight:400; font-size:0.9rem; text-decoration:none; border-bottom:1px solid rgba(122, 90, 88, 0.45); padding-bottom:1px;">${mapLinkText}</a></div>`;
             if (list.length === 0) {
                 container.innerHTML = mapSearchBanner;
                 return;
