@@ -85,7 +85,9 @@
             flex-grow: 1;
         }
         .info-field label { display: block; font-size: 0.8rem; color: #7a5a58; font-weight: 700; }
-        .info-field input { width: 100%; box-sizing: border-box; border: 1px solid #ffe5df; padding: 10px; border-radius: 10px; font-family: 'Poppins'; }
+        .info-field input, .info-field select { width: 100%; box-sizing: border-box; border: 1px solid #ffe5df; padding: 10px; border-radius: 10px; font-family: 'Poppins'; background: white; }
+        .deworm-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+        @media (max-width: 768px) { .deworm-row { grid-template-columns: 1fr; } }
         .health-actions { display: flex; gap: 10px; margin-top: 12px; }
         .btn-health {
             flex: 1;
@@ -415,11 +417,30 @@
             <h2 style="font-size: 2rem;" data-i18n="healthTitle">Health Log</h2>
             <div class="info-field" style="margin-bottom:10px;">
                 <label data-i18n="lblLastVaccine">Last Vaccine / Deworming</label>
-                <input type="text" id="h-last" class="auto-save" data-i18n-placeholder="phLastVaccine" placeholder="Date and type...">
+                <input type="date" id="h-last" class="auto-save">
+                <div class="deworm-row">
+                    <select id="h-deworm-filter" class="auto-save" onchange="updateDewormBrands()">
+                        <option value="" data-i18n="optSelectFilter">Select Type / Form...</option>
+                        <optgroup label="依功能分類 / By Type" data-i18n-label="grpType">
+                            <option value="type:all-in-one" data-i18n="optAllInOne">體內外全效型 (All-in-One)</option>
+                            <option value="type:external" data-i18n="optExternal">純體外驅蟲型 (External Only)</option>
+                            <option value="type:internal" data-i18n="optInternal">純體內／心絲蟲預防型 (Internal / Heartworm)</option>
+                        </optgroup>
+                        <optgroup label="依劑型分類 / By Form" data-i18n-label="grpForm">
+                            <option value="form:injection" data-i18n="optInjection">針劑 (Injection)</option>
+                            <option value="form:oral" data-i18n="optOral">口服 (Oral)</option>
+                            <option value="form:spot-on" data-i18n="optSpotOn">滴劑 (Spot-on)</option>
+                            <option value="form:collar" data-i18n="optCollar">防蚤項圈 (Collar)</option>
+                        </optgroup>
+                    </select>
+                    <select id="h-deworm-brand" class="auto-save">
+                        <option value="" data-i18n="optSelectBrand">Select Brand...</option>
+                    </select>
+                </div>
             </div>
             <div class="info-field">
                 <label data-i18n="lblNextVet">Next Vet Appointment</label>
-                <input type="text" id="h-next" class="auto-save" data-i18n-placeholder="phNextVet" placeholder="Date and purpose...">
+                <input type="date" id="h-next" class="auto-save">
             </div>
             <div class="health-actions">
                 <button type="button" class="btn-health btn-health-save" onclick="saveHealthRecord()"><i class="fa-solid fa-floppy-disk"></i> <span data-i18n="btnSaveHealth">Save</span></button>
@@ -542,24 +563,24 @@
             phWeight: "e.g. 5",
             checklistTitle: "Checklist",
             chk1Title: "🍴 Diet & Nutrition",
-            chk1Desc: `<ul class="checklist-list"><li>Puppy/Adult/Senior/Lactating kibble, stainless steel or ceramic food and water bowls.</li><li>Please do not use gravity ball-style water bottles.</li><li>For newborn or weak dogs, goat milk can be given appropriately for extra nutrition.</li></ul>`,
+            chk1Desc: `<ul class="checklist-list"><li>One food bowl and one water bowl (stainless steel or ceramic with a non-slip base).</li><li>Keep the same kibble brand for the first 3–5 days to avoid stomach upset.</li><li>Choose simple-ingredient, easy-to-break jerky or freeze-dried treats for training.</li></ul>`,
             chk2Title: "😴 Sleep & Security",
-            chk2Desc: `<ul class="checklist-list"><li>A comfortable bed or a pet-specific breathable cot.</li><li>For dogs lacking security, use a playpen or a roofed kennel.</li></ul>`,
+            chk2Desc: `<ul class="checklist-list"><li>A comfortable bed sized so your dog can stretch out completely.</li><li>Prepare a pet carrier, gate, or playpen to limit roaming and build a sense of security.</li></ul>`,
             chk3Title: "🧼 Hygiene Essentials",
-            chk3Desc: `<ul class="checklist-list"><li>Pet pee pads, poop bags, dog shampoo, nail clippers, and grooming scissors.</li></ul>`,
+            chk3Desc: `<ul class="checklist-list"><li>Pee pads and a grated pee tray (prevents puppies from chewing pads).</li><li>Pet-safe wet wipes, dog shampoo, and absorbent towels.</li><li>Enzymatic odor-eliminating cleaner (prevents repeat marking).</li><li>Nail clippers with safety guard and grooming comb/scissors (pin or wide-tooth comb based on coat length).</li></ul>`,
             chk4Title: "🏥 Medical Readiness",
-            chk4Desc: `<ul class="checklist-list"><li>Phone number and address of the nearest 24HR veterinary clinic, and a sturdy pet carrier.</li></ul>`,
+            chk4Desc: `<ul class="checklist-list"><li>Save the phone number and address of the nearest 24HR vet clinic, and prepare a sturdy pet carrier.</li><li>Schedule a first health checkup after 7–10 days (physical exam, fecal parasite test, infectious disease rapid test).</li><li>Bring any previous vaccination records, deworming logs, or microchip info for the vet.</li><li>Microchipping & pet registration, annual rabies vaccine, and spay/neuter evaluation if over 6 months old.</li></ul>`,
             exerciseTitle: "Exercise & Rest Guide",
             thType: "Dog Type",
             thExercise: "Exercise",
             thTips: "Tips",
             thSleep: "Sleep",
             thFocus: "Focus",
-            tr1c1: "High Energy", tr1c2: "1.5 - 2+ Hours", tr1c3: "Jogging, agility.", tr1c4: "12-14 Hours", tr1c5: "Quiet space.",
-            tr2c1: "Mid Energy", tr2c2: "45 - 60 Mins", tr2c3: "Leisurely walks.", tr2c4: "12-14 Hours", tr2c5: "Quiet environment.",
-            trLowc1: "Low Energy / Small", trLowc2: "20 - 40 Mins", trLowc3: "Light walks, treasure hunt, gentle toys.", trLowc4: "12-14 Hours", trLowc5: "Avoid heat for flat-faced breeds; keep warm.",
-            tr3c1: "Puppy", tr3c2: "Short bursts", tr3c3: "Socialization.", tr3c4: "18-20 Hours", tr3c5: "Growth stability.",
-            tr4c1: "Senior", tr4c2: "30 - 45 Mins", tr4c3: "Gentle massage.", tr4c4: "16-18 Hours", tr4c5: "Joint support.",
+            tr1c1: "High Energy", tr1c2: "1.5 - 2+ Hours", tr1c3: `<ul class="checklist-list"><li>Jogging, frisbee, fetch, swimming, agility, obedience, nosework/snuffle games.</li></ul>`, tr1c4: "12-14 Hours", tr1c5: `<ul class="checklist-list"><li>Provide a quiet, undisturbed rest space to prevent overexcitement.</li><li>Hydrate after exercise and check paw pads for wear.</li></ul>`,
+            tr2c1: "Mid Energy", tr2c2: "45 - 60 Mins", tr2c3: `<ul class="checklist-list"><li>Walks, brisk walking, sniffing, tug toys, puzzle feeders, basic potty & recall training.</li></ul>`, tr2c4: "12-14 Hours", tr2c5: `<ul class="checklist-list"><li>For short-legged breeds, reduce stairs and jumping to protect spine and joints.</li></ul>`,
+            trLowc1: "Low Energy / Small", trLowc2: "20 - 40 Mins", trLowc3: `<ul class="checklist-list"><li>Light walks, treasure hunt games, gentle interactive toys; avoid intense running or chasing.</li></ul>`, trLowc4: "12-14 Hours", trLowc5: `<ul class="checklist-list"><li>Flat-faced breeds overheat easily—avoid hot weather walks to prevent heatstroke.</li><li>Small breeds lose heat easily—keep their resting area warm.</li></ul>`,
+            tr3c1: "Puppy", tr3c2: "Short bursts", tr3c3: `<ul class="checklist-list"><li>Socialization: expose to different sounds, textures, people, and vaccinated dogs.</li><li>Crate training, potty training, bite inhibition.</li></ul>`, tr3c4: "18-20 Hours", tr3c5: `<ul class="checklist-list"><li>Bones are still growing—avoid stairs, jumping off sofas, or long-distance running.</li><li>Growth hormones are released during sleep—do not wake them unnecessarily.</li></ul>`,
+            tr4c1: "Senior", tr4c2: "30 - 45 Mins", tr4c3: `<ul class="checklist-list"><li>Slow walks, sniffing exploration for mental stimulation, daily muscle massage, gentle joint stretching.</li></ul>`, tr4c4: "16-18 Hours", tr4c5: `<ul class="checklist-list"><li>Choose a supportive orthopedic bed to relieve joint pressure.</li><li>Place non-slip mats on floors and elevate food/water bowls to reduce neck strain.</li></ul>`,
             kibbleTitle: "Kibble Calculator",
             kibbleDesc: "Based on weight entered in Profile",
             kibbleNote: "(Est. 12g per 1kg body weight)",
@@ -567,7 +588,16 @@
             lblLastVaccine: "Last Vaccine / Deworming",
             phLastVaccine: "Date and type...",
             lblNextVet: "Next Vet Appointment",
-            phNextVet: "Date and purpose...",
+            optSelectFilter: "Select Type / Form...",
+            optAllInOne: "All-in-One (Internal + External)",
+            optExternal: "External Only",
+            optInternal: "Internal / Heartworm",
+            optInjection: "Injection",
+            optOral: "Oral",
+            optSpotOn: "Spot-on",
+            optCollar: "Collar",
+            optSelectBrand: "Select Brand...",
+            lblDewormBrand: "Deworming Med",
             btnSaveHealth: "Save",
             btnViewHealth: "View History",
             healthSavedMsg: "Saved!",
@@ -644,7 +674,16 @@
             lblLastVaccine: "上次疫苗／驅蟲",
             phLastVaccine: "日期與項目...",
             lblNextVet: "下次看診預約",
-            phNextVet: "日期與目的...",
+            optSelectFilter: "選擇分類或劑型...",
+            optAllInOne: "體內外全效型",
+            optExternal: "純體外驅蟲型",
+            optInternal: "純體內驅蟲／心絲蟲預防型",
+            optInjection: "針劑",
+            optOral: "口服",
+            optSpotOn: "滴劑",
+            optCollar: "防蚤項圈",
+            optSelectBrand: "選擇品牌名稱...",
+            lblDewormBrand: "驅蟲藥品牌",
             btnSaveHealth: "儲存",
             btnViewHealth: "查看紀錄",
             healthSavedMsg: "已儲存！",
@@ -707,15 +746,62 @@
         renderHealthHistory();
     }
 
+    const dewormBrands = [
+        { name: "全能狗S (NexGard Spectra)", type: "all-in-one", form: "oral" },
+        { name: "寵愛食剋 3D (Simparica Trio)", type: "all-in-one", form: "oral" },
+        { name: "多重奏S (Credelio Plus)", type: "all-in-one", form: "oral" },
+        { name: "寵愛滴劑 (Revolution)", type: "all-in-one", form: "spot-on" },
+        { name: "心疥爽 (Advocate)", type: "all-in-one", form: "spot-on" },
+        { name: "一錠除 (Bravecto)", type: "external", form: "oral" },
+        { name: "全能狗 (NexGard)", type: "external", form: "oral" },
+        { name: "寵愛食剋 (Simparica)", type: "external", form: "oral" },
+        { name: "多重奏 (Credelio)", type: "external", form: "oral" },
+        { name: "蚤不到／全效 (Frontline / Plus)", type: "external", form: "spot-on" },
+        { name: "易撲蚤 (Effipro)", type: "external", form: "spot-on" },
+        { name: "益百分 (Advantix)", type: "external", form: "spot-on" },
+        { name: "必剋蝨 (Effitix)", type: "external", form: "spot-on" },
+        { name: "免蚤項圈 (Seresto)", type: "external", form: "collar" },
+        { name: "吉樂帶 (Kiltix)", type: "external", form: "collar" },
+        { name: "必除蝨項圈 (Scalibor)", type: "external", form: "collar" },
+        { name: "寵愛心思 (ProHeart SR-12)", type: "internal", form: "injection" },
+        { name: "犬心寶 (Heartgard Plus)", type: "internal", form: "oral" },
+        { name: "倍脈心 (Interceptor)", type: "internal", form: "oral" }
+    ];
+
+    function updateDewormBrands(preserveValue) {
+        const filterVal = document.getElementById('h-deworm-filter').value;
+        const brandSelect = document.getElementById('h-deworm-brand');
+        const currentBrand = preserveValue !== undefined ? preserveValue : brandSelect.value;
+        const lang = localStorage.getItem('dogCareLang') || 'en';
+        const defaultText = translations[lang].optSelectBrand;
+
+        let filtered = dewormBrands;
+        if (filterVal.startsWith('type:')) {
+            const t = filterVal.split(':')[1];
+            filtered = dewormBrands.filter(b => b.type === t);
+        } else if (filterVal.startsWith('form:')) {
+            const f = filterVal.split(':')[1];
+            filtered = dewormBrands.filter(b => b.form === f);
+        }
+
+        brandSelect.innerHTML = `<option value="">${defaultText}</option>` +
+            filtered.map(b => `<option value="${b.name}">${b.name}</option>`).join('');
+
+        if (currentBrand && filtered.some(b => b.name === currentBrand)) {
+            brandSelect.value = currentBrand;
+        }
+    }
+
     function saveHealthRecord() {
         const lastVal = document.getElementById('h-last').value.trim();
+        const brandVal = document.getElementById('h-deworm-brand').value.trim();
         const nextVal = document.getElementById('h-next').value.trim();
-        if (!lastVal && !nextVal) return;
+        if (!lastVal && !brandVal && !nextVal) return;
 
         const history = JSON.parse(localStorage.getItem('dogData_healthHistory') || '[]');
         const now = new Date();
         const timeStr = `${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
-        history.unshift({ time: timeStr, last: lastVal || '-', next: nextVal || '-' });
+        history.unshift({ time: timeStr, last: lastVal || '-', brand: brandVal || '-', next: nextVal || '-' });
         localStorage.setItem('dogData_healthHistory', JSON.stringify(history));
 
         renderHealthHistory();
@@ -749,6 +835,7 @@
             <div class="health-history-item">
                 <div class="health-history-time">${item.time}</div>
                 <div><strong>${dict.lblLastVaccine}:</strong> ${item.last}</div>
+                <div><strong>${dict.lblDewormBrand}:</strong> ${item.brand || '-'}</div>
                 <div><strong>${dict.lblNextVet}:</strong> ${item.next}</div>
             </div>
         `).join('');
@@ -801,6 +888,7 @@
         });
         const savedLang = localStorage.getItem('dogCareLang') || 'en';
         setLanguage(savedLang);
+        updateDewormBrands(localStorage.getItem('dogData_h-deworm-brand') || '');
     };
 
     window.addEventListener('DOMContentLoaded', initStorage);
