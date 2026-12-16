@@ -292,7 +292,7 @@
 
         .title-hero-row {
             text-align: center;
-            margin-top: 48px;
+            margin-top: 86px;
         }
 
         .title-hero-wrap {
@@ -304,25 +304,24 @@
             position: absolute;
             left: calc(100% + 4px);
             bottom: 14px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            display: inline-block;
             pointer-events: none;
         }
 
         .dog-speech-bubble {
-            position: relative;
+            position: absolute;
+            bottom: calc(100% - 14px);
+            left: 66%;
             background: white;
-            color: #5d688a;
+            color: #7a5a58;
             font-family: 'Fredoka', 'Poppins', sans-serif;
             font-weight: 700;
             font-size: 1rem;
             line-height: 1.2;
             padding: 6px 14px;
             border-radius: 18px;
-            border: 2.5px solid #5d688a;
-            box-shadow: 0 4px 12px rgba(93, 104, 138, 0.12);
-            margin-bottom: 8px;
+            border: 2.5px solid #7a5a58;
+            box-shadow: 0 4px 12px rgba(122, 90, 88, 0.14);
             white-space: nowrap;
         }
 
@@ -330,20 +329,20 @@
             content: "";
             position: absolute;
             bottom: -9px;
-            left: 50%;
-            transform: translateX(-50%);
-            border-width: 9px 7px 0 7px;
+            left: 16px;
+            transform: skewX(-18deg);
+            border-width: 9px 7px 0 5px;
             border-style: solid;
-            border-color: #5d688a transparent transparent transparent;
+            border-color: #7a5a58 transparent transparent transparent;
         }
 
         .dog-speech-bubble::after {
             content: "";
             position: absolute;
             bottom: -5.5px;
-            left: 50%;
-            transform: translateX(-50%);
-            border-width: 7px 5.5px 0 5.5px;
+            left: 17.5px;
+            transform: skewX(-18deg);
+            border-width: 7px 5.5px 0 4px;
             border-style: solid;
             border-color: white transparent transparent transparent;
         }
@@ -1056,15 +1055,16 @@
             .dog-speech-bubble {
                 font-size: 0.85rem;
                 padding: 4px 10px;
-                margin-bottom: 6px;
+                left: 42%;
+                bottom: calc(100% - 10px);
             }
             .dog-mascot-badge {
                 left: auto;
-                right: -10px;
-                bottom: calc(100% - 10px);
+                right: 12px;
+                bottom: calc(100% - 8px);
             }
             .title-hero-row {
-                margin-top: 90px;
+                margin-top: 112px;
             }
         }
 
