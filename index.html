@@ -133,9 +133,38 @@
         textarea.auto-save { width: 100%; box-sizing: border-box; height: 120px; border: 1px solid #ffe5df; border-radius: 15px; padding: 15px; font-family: 'Poppins'; resize: none; }
 
         @media print {
-            .admin-controls, .subtitle-note, input[type="checkbox"] { display: none !important; }
+            .admin-controls, .lang-switcher, .subtitle-note, input[type="checkbox"] { display: none !important; }
             body { background: white; padding: 0; }
             .section-box { box-shadow: none; border: 1px solid #eee; page-break-inside: avoid; }
+        }
+        .top-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+        .lang-switcher {
+            display: flex;
+            gap: 10px;
+            margin-left: auto;
+        }
+        .lang-btn {
+            padding: 8px 22px;
+            border-radius: 999px;
+            border: 2.5px solid #5d688a;
+            background: white;
+            color: #5d688a;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .lang-btn.active {
+            background: #5d688a;
+            color: white;
         }
         @media (max-width: 768px) {
             h1 { font-size: 3.5rem; }
@@ -146,20 +175,26 @@
 <body>
 
 <div class="container">
-    <div class="admin-controls">
-        <button onclick="window.print()" class="btn-tool btn-print"><i class="fa-solid fa-file-pdf"></i> Export Caretaker Guide</button>
-        <a href="https://www.google.com/maps/search/24hr+veterinary+hospital+near+me" target="_blank" class="btn-tool btn-emergency"><i class="fa-solid fa-truck-medical"></i> Emergency Vet Finder</a>
+    <div class="top-actions">
+        <div class="admin-controls">
+            <button onclick="window.print()" class="btn-tool btn-print"><i class="fa-solid fa-file-pdf"></i> <span data-i18n="btnPrint">Export Caretaker Guide</span></button>
+            <a href="https://www.google.com/maps/search/24hr+veterinary+hospital+near+me" target="_blank" class="btn-tool btn-emergency"><i class="fa-solid fa-truck-medical"></i> <span data-i18n="btnEmergency">Emergency Vet Finder</span></a>
+        </div>
+        <div class="lang-switcher">
+            <button id="lang-en" class="lang-btn active" onclick="setLanguage('en')">EN</button>
+            <button id="lang-zh" class="lang-btn" onclick="setLanguage('zh')">繁中</button>
+        </div>
     </div>
 
-    <h1>🐾 Dog Care SOP</h1>
-    <span class="author">made by Poppy H.</span>
+    <h1 data-i18n="mainTitle">🐾 Dog Care SOP</h1>
+    <span class="author" data-i18n="author">made by Poppy H.</span>
 
-    <div class="intro-text">
+    <div class="intro-text" data-i18n="introText">
         Welcome to the Dog Care Manual! We hope this helps first-time dog owners get started quickly. Wishing you and your dog a wonderful time together!
     </div>
 
     <div class="section-box">
-        <h2>Dog Profile</h2>
+        <h2 data-i18n="profileTitle">Dog Profile</h2>
         <div class="profile-card">
             <div style="text-align: center; min-width: 150px;">
                 <div style="width:120px; height:120px; background:#f8f8f8; border-radius:50%; margin:0 auto; display:flex; align-items:center; justify-content:center; border: 4px solid white;">
@@ -167,129 +202,129 @@
                 </div>
             </div>
             <div class="profile-info">
-                <div class="info-field"><label>Name</label><input type="text" id="p-name" class="auto-save" placeholder="Puppy's name"></div>
-                <div class="info-field"><label>Breed</label><input type="text" id="p-breed" class="auto-save" placeholder="e.g. Golden Retriever"></div>
-                <div class="info-field"><label>Birthday</label><input type="text" id="p-birth" class="auto-save" placeholder="YYYY/MM/DD"></div>
-                <div class="info-field"><label>Weight (kg)</label><input type="number" id="p-weight" class="auto-save" placeholder="e.g. 5" oninput="updateFoodCalc()"></div>
+                <div class="info-field"><label data-i18n="lblName">Name</label><input type="text" id="p-name" class="auto-save" data-i18n-placeholder="phName" placeholder="Puppy's name"></div>
+                <div class="info-field"><label data-i18n="lblBreed">Breed</label><input type="text" id="p-breed" class="auto-save" data-i18n-placeholder="phBreed" placeholder="e.g. Golden Retriever"></div>
+                <div class="info-field"><label data-i18n="lblBirthday">Birthday</label><input type="text" id="p-birth" class="auto-save" data-i18n-placeholder="phBirthday" placeholder="YYYY/MM/DD"></div>
+                <div class="info-field"><label data-i18n="lblWeight">Weight (kg)</label><input type="number" id="p-weight" class="auto-save" data-i18n-placeholder="phWeight" placeholder="e.g. 5" oninput="updateFoodCalc()"></div>
             </div>
         </div>
     </div>
 
     <div class="section-box">
-        <h2>Checklist</h2>
+        <h2 data-i18n="checklistTitle">Checklist</h2>
         <div class="checklist-item">
             <div class="checklist-text">
-                <strong><input type="checkbox" id="c-1" class="auto-save"> 🍴 Diet & Nutrition</strong>
-                Puppy/Adult kibble, stainless steel or ceramic food and water bowls. Please do not use gravity ball-style water bottles.
+                <strong><input type="checkbox" id="c-1" class="auto-save"> <span data-i18n="chk1Title">🍴 Diet & Nutrition</span></strong>
+                <span data-i18n="chk1Desc">Puppy/Adult kibble, stainless steel or ceramic food and water bowls. Please do not use gravity ball-style water bottles.</span>
             </div>
             <img src="diet.jpg" alt="Diet" class="checklist-image">
         </div>
         <div class="checklist-item">
             <div class="checklist-text">
-                <strong><input type="checkbox" id="c-2" class="auto-save"> 😴 Sleep & Security</strong>
-                A comfortable bed or a pet-specific breathable cot. For dogs lacking security, use a playpen or a roofed kennel.
+                <strong><input type="checkbox" id="c-2" class="auto-save"> <span data-i18n="chk2Title">😴 Sleep & Security</span></strong>
+                <span data-i18n="chk2Desc">A comfortable bed or a pet-specific breathable cot. For dogs lacking security, use a playpen or a roofed kennel.</span>
             </div>
             <img src="sleep.jpg" alt="Sleep" class="checklist-image">
         </div>
         <div class="checklist-item">
             <div class="checklist-text">
-                <strong><input type="checkbox" id="c-3" class="auto-save"> 🧼 Hygiene Essentials</strong>
-                Pet pee pads, poop bags, dog shampoo, nail clippers, and grooming scissors.
+                <strong><input type="checkbox" id="c-3" class="auto-save"> <span data-i18n="chk3Title">🧼 Hygiene Essentials</span></strong>
+                <span data-i18n="chk3Desc">Pet pee pads, poop bags, dog shampoo, nail clippers, and grooming scissors.</span>
             </div>
             <img src="hygiene.jpg" alt="Hygiene" class="checklist-image">
         </div>
         <div class="checklist-item">
             <div class="checklist-text">
-                <strong><input type="checkbox" id="c-4" class="auto-save"> 🏥 Medical Readiness</strong>
-                Phone number and address of the nearest 24HR veterinary clinic, and a sturdy pet carrier.
+                <strong><input type="checkbox" id="c-4" class="auto-save"> <span data-i18n="chk4Title">🏥 Medical Readiness</span></strong>
+                <span data-i18n="chk4Desc">Phone number and address of the nearest 24HR veterinary clinic, and a sturdy pet carrier.</span>
             </div>
             <img src="medical.jpg" alt="Medical" class="checklist-image">
         </div>
     </div>
 
     <div class="section-box">
-        <h2>Exercise & Rest Guide</h2>
+        <h2 data-i18n="exerciseTitle">Exercise & Rest Guide</h2>
         <table>
             <thead>
-                <tr><th>Dog Type</th><th>Exercise</th><th>Tips</th><th>Sleep</th><th>Focus</th></tr>
+                <tr><th data-i18n="thType">Dog Type</th><th data-i18n="thExercise">Exercise</th><th data-i18n="thTips">Tips</th><th data-i18n="thSleep">Sleep</th><th data-i18n="thFocus">Focus</th></tr>
             </thead>
             <tbody>
-                <tr><td>High Energy</td><td>1.5 - 2+ Hours</td><td>Jogging, agility.</td><td>12-14 Hours</td><td>Quiet space.</td></tr>
-                <tr><td>Mid Energy</td><td>45 - 60 Mins</td><td>Leisurely walks.</td><td>12-14 Hours</td><td>Quiet environment.</td></tr>
-                <tr><td>Puppy</td><td>Short bursts</td><td>Socialization.</td><td>18-20 Hours</td><td>Growth stability.</td></tr>
-                <tr><td>Senior</td><td>30 - 45 Mins</td><td>Gentle massage.</td><td>16-18 Hours</td><td>Joint support.</td></tr>
+                <tr><td data-i18n="tr1c1">High Energy</td><td data-i18n="tr1c2">1.5 - 2+ Hours</td><td data-i18n="tr1c3">Jogging, agility.</td><td data-i18n="tr1c4">12-14 Hours</td><td data-i18n="tr1c5">Quiet space.</td></tr>
+                <tr><td data-i18n="tr2c1">Mid Energy</td><td data-i18n="tr2c2">45 - 60 Mins</td><td data-i18n="tr2c3">Leisurely walks.</td><td data-i18n="tr2c4">12-14 Hours</td><td data-i18n="tr2c5">Quiet environment.</td></tr>
+                <tr><td data-i18n="tr3c1">Puppy</td><td data-i18n="tr3c2">Short bursts</td><td data-i18n="tr3c3">Socialization.</td><td data-i18n="tr3c4">18-20 Hours</td><td data-i18n="tr3c5">Growth stability.</td></tr>
+                <tr><td data-i18n="tr4c1">Senior</td><td data-i18n="tr4c2">30 - 45 Mins</td><td data-i18n="tr4c3">Gentle massage.</td><td data-i18n="tr4c4">16-18 Hours</td><td data-i18n="tr4c5">Joint support.</td></tr>
             </tbody>
         </table>
     </div>
 
     <div class="logger-grid">
         <div class="section-box">
-            <h2 style="font-size: 2rem;">Kibble Calculator</h2>
+            <h2 style="font-size: 2rem;" data-i18n="kibbleTitle">Kibble Calculator</h2>
             <div class="calc-box">
-                <p style="font-size: 0.9rem;">Based on weight entered in Profile</p>
+                <p style="font-size: 0.9rem;" data-i18n="kibbleDesc">Based on weight entered in Profile</p>
                 <div class="calc-display" id="foodResult">Daily Intake: 0g</div>
-                <small style="color: #7a5a58;">(Est. 12g per 1kg body weight)</small>
+                <small style="color: #7a5a58;" data-i18n="kibbleNote">(Est. 12g per 1kg body weight)</small>
             </div>
         </div>
         <div class="section-box">
-            <h2 style="font-size: 2rem;">Health Log</h2>
+            <h2 style="font-size: 2rem;" data-i18n="healthTitle">Health Log</h2>
             <div class="info-field" style="margin-bottom:10px;">
-                <label>Last Vaccine / Deworming</label>
-                <input type="text" id="h-last" class="auto-save" placeholder="Date and type...">
+                <label data-i18n="lblLastVaccine">Last Vaccine / Deworming</label>
+                <input type="text" id="h-last" class="auto-save" data-i18n-placeholder="phLastVaccine" placeholder="Date and type...">
             </div>
             <div class="info-field">
-                <label>Next Vet Appointment</label>
-                <input type="text" id="h-next" class="auto-save" placeholder="Date and purpose...">
+                <label data-i18n="lblNextVet">Next Vet Appointment</label>
+                <input type="text" id="h-next" class="auto-save" data-i18n-placeholder="phNextVet" placeholder="Date and purpose...">
             </div>
         </div>
     </div>
 
     <div class="section-box">
-        <h2>Training Tips</h2>
+        <h2 data-i18n="trainingTitle">Training Tips</h2>
         <div class="training-grid">
-            <div class="training-tile"><i class="fa-solid fa-toilet"></i><h4>Potty</h4><p>Go out every 2 hours & after meals. Reward success!</p></div>
-            <div class="training-tile"><i class="fa-solid fa-hand"></i><h4>Sit</h4><p>Hold treat over nose. Move it back over head. Praise!</p></div>
-            <div class="training-tile"><i class="fa-solid fa-anchor"></i><h4>Stay</h4><p>Use a flat palm. Start with 2 seconds, then reward.</p></div>
+            <div class="training-tile"><i class="fa-solid fa-toilet"></i><h4 data-i18n="train1Title">Potty</h4><p data-i18n="train1Desc">Go out every 2 hours & after meals. Reward success!</p></div>
+            <div class="training-tile"><i class="fa-solid fa-hand"></i><h4 data-i18n="train2Title">Sit</h4><p data-i18n="train2Desc">Hold treat over nose. Move it back over head. Praise!</p></div>
+            <div class="training-tile"><i class="fa-solid fa-anchor"></i><h4 data-i18n="train3Title">Stay</h4><p data-i18n="train3Desc">Use a flat palm. Start with 2 seconds, then reward.</p></div>
         </div>
     </div>
 
     <div class="section-box">
-        <h2>Common Q&A</h2>
+        <h2 data-i18n="faqTitle">Common Q&A</h2>
         <details>
-            <summary>Toxic Foods for Dogs?</summary>
-            <div class="faq-content">Avoid Chocolate, Grapes, Onions, Garlic, and Xylitol. They are extremely dangerous!</div>
+            <summary data-i18n="faq1Q">Toxic Foods for Dogs?</summary>
+            <div class="faq-content" data-i18n="faq1A">Avoid Chocolate, Grapes, Onions, Garlic, and Xylitol. They are extremely dangerous!</div>
         </details>
         <details>
-            <summary>How to stop puppy biting/nipping?</summary>
-            <div class="faq-content">Redirect biting to appropriate chew toys. If they nip, let out a high-pitched "Ouch!" and stop playing.</div>
+            <summary data-i18n="faq2Q">How to stop puppy biting/nipping?</summary>
+            <div class="faq-content" data-i18n="faq2A">Redirect biting to appropriate chew toys. If they nip, let out a high-pitched "Ouch!" and stop playing.</div>
         </details>
         <details>
-            <summary>How often should I bathe my dog?</summary>
-            <div class="faq-content">Generally once every 2-4 weeks. Bathing too often can strip natural oils and cause skin irritation.</div>
+            <summary data-i18n="faq3Q">How often should I bathe my dog?</summary>
+            <div class="faq-content" data-i18n="faq3A">Generally once every 2-4 weeks. Bathing too often can strip natural oils and cause skin irritation.</div>
         </details>
         <details>
-            <summary>First vet visit check?</summary>
-            <div class="faq-content">Discuss vaccination schedules, flea/tick prevention, and deworming.</div>
+            <summary data-i18n="faq4Q">First vet visit check?</summary>
+            <div class="faq-content" data-i18n="faq4A">Discuss vaccination schedules, flea/tick prevention, and deworming.</div>
         </details>
     </div>
 
     <div class="section-box">
-        <h2>Management Logs</h2>
+        <h2 data-i18n="logsTitle">Management Logs</h2>
         <div class="logger-grid">
             <div>
-                <h4 style="color: #7a5a58; margin-bottom: 10px;"><i class="fa-solid fa-wallet"></i> Expenses Tracker</h4>
-                <textarea id="log-exp" class="auto-save" placeholder="May 12: Kibble $50&#10;May 15: Toys $20..."></textarea>
+                <h4 style="color: #7a5a58; margin-bottom: 10px;"><i class="fa-solid fa-wallet"></i> <span data-i18n="expTitle">Expenses Tracker</span></h4>
+                <textarea id="log-exp" class="auto-save" data-i18n-placeholder="phExp" placeholder="May 12: Kibble $50&#10;May 15: Toys $20..."></textarea>
             </div>
             <div>
-                <h4 style="color: #7a5a58; margin-bottom: 10px;"><i class="fa-solid fa-chart-line"></i> Weight Trend</h4>
-                <textarea id="log-weight" class="auto-save" placeholder="Week 1: 5.0kg&#10;Week 2: 5.2kg..."></textarea>
+                <h4 style="color: #7a5a58; margin-bottom: 10px;"><i class="fa-solid fa-chart-line"></i> <span data-i18n="weightTrendTitle">Weight Trend</span></h4>
+                <textarea id="log-weight" class="auto-save" data-i18n-placeholder="phWeightTrend" placeholder="Week 1: 5.0kg&#10;Week 2: 5.2kg..."></textarea>
             </div>
         </div>
     </div>
 
     <div class="section-box">
-        <h2>Daily Routine</h2>
-        <span class="subtitle-note">Try planning a daily routine with your fur baby!😊</span>
+        <h2 data-i18n="routineTitle">Daily Routine</h2>
+        <span class="subtitle-note" data-i18n="routineNote">Try planning a daily routine with your fur baby!😊</span>
         <div class="routine-grid" id="routineGrid"></div>
     </div>
 </div>
@@ -314,10 +349,171 @@
     function updateFoodCalc() {
         const weight = document.getElementById('p-weight').value;
         const result = weight ? Math.round(weight * 12) : 0;
-        document.getElementById('foodResult').innerText = `Daily Intake: ${result}g`;
+        const lang = localStorage.getItem('dogCareLang') || 'en';
+        const prefix = lang === 'zh' ? '每日建議餵食量：' : 'Daily Intake: ';
+        document.getElementById('foodResult').innerText = `${prefix}${result}g`;
     }
 
-    // 3. 新功能：全自動存檔邏輯 (TPM 精華)
+    // 3. 多語系切換 (EN / 繁中)
+    const translations = {
+        en: {
+            btnPrint: "Export Caretaker Guide",
+            btnEmergency: "Emergency Vet Finder",
+            mainTitle: "🐾 Dog Care SOP",
+            author: "made by Poppy H.",
+            introText: "Welcome to the Dog Care Manual! We hope this helps first-time dog owners get started quickly. Wishing you and your dog a wonderful time together!",
+            profileTitle: "Dog Profile",
+            lblName: "Name",
+            phName: "Puppy's name",
+            lblBreed: "Breed",
+            phBreed: "e.g. Golden Retriever",
+            lblBirthday: "Birthday",
+            phBirthday: "YYYY/MM/DD",
+            lblWeight: "Weight (kg)",
+            phWeight: "e.g. 5",
+            checklistTitle: "Checklist",
+            chk1Title: "🍴 Diet & Nutrition",
+            chk1Desc: "Puppy/Adult kibble, stainless steel or ceramic food and water bowls. Please do not use gravity ball-style water bottles.",
+            chk2Title: "😴 Sleep & Security",
+            chk2Desc: "A comfortable bed or a pet-specific breathable cot. For dogs lacking security, use a playpen or a roofed kennel.",
+            chk3Title: "🧼 Hygiene Essentials",
+            chk3Desc: "Pet pee pads, poop bags, dog shampoo, nail clippers, and grooming scissors.",
+            chk4Title: "🏥 Medical Readiness",
+            chk4Desc: "Phone number and address of the nearest 24HR veterinary clinic, and a sturdy pet carrier.",
+            exerciseTitle: "Exercise & Rest Guide",
+            thType: "Dog Type",
+            thExercise: "Exercise",
+            thTips: "Tips",
+            thSleep: "Sleep",
+            thFocus: "Focus",
+            tr1c1: "High Energy", tr1c2: "1.5 - 2+ Hours", tr1c3: "Jogging, agility.", tr1c4: "12-14 Hours", tr1c5: "Quiet space.",
+            tr2c1: "Mid Energy", tr2c2: "45 - 60 Mins", tr2c3: "Leisurely walks.", tr2c4: "12-14 Hours", tr2c5: "Quiet environment.",
+            tr3c1: "Puppy", tr3c2: "Short bursts", tr3c3: "Socialization.", tr3c4: "18-20 Hours", tr3c5: "Growth stability.",
+            tr4c1: "Senior", tr4c2: "30 - 45 Mins", tr4c3: "Gentle massage.", tr4c4: "16-18 Hours", tr4c5: "Joint support.",
+            kibbleTitle: "Kibble Calculator",
+            kibbleDesc: "Based on weight entered in Profile",
+            kibbleNote: "(Est. 12g per 1kg body weight)",
+            healthTitle: "Health Log",
+            lblLastVaccine: "Last Vaccine / Deworming",
+            phLastVaccine: "Date and type...",
+            lblNextVet: "Next Vet Appointment",
+            phNextVet: "Date and purpose...",
+            trainingTitle: "Training Tips",
+            train1Title: "Potty",
+            train1Desc: "Go out every 2 hours & after meals. Reward success!",
+            train2Title: "Sit",
+            train2Desc: "Hold treat over nose. Move it back over head. Praise!",
+            train3Title: "Stay",
+            train3Desc: "Use a flat palm. Start with 2 seconds, then reward.",
+            faqTitle: "Common Q&A",
+            faq1Q: "Toxic Foods for Dogs?",
+            faq1A: "Avoid Chocolate, Grapes, Onions, Garlic, and Xylitol. They are extremely dangerous!",
+            faq2Q: "How to stop puppy biting/nipping?",
+            faq2A: "Redirect biting to appropriate chew toys. If they nip, let out a high-pitched \"Ouch!\" and stop playing.",
+            faq3Q: "How often should I bathe my dog?",
+            faq3A: "Generally once every 2-4 weeks. Bathing too often can strip natural oils and cause skin irritation.",
+            faq4Q: "First vet visit check?",
+            faq4A: "Discuss vaccination schedules, flea/tick prevention, and deworming.",
+            logsTitle: "Management Logs",
+            expTitle: "Expenses Tracker",
+            phExp: "May 12: Kibble $50\nMay 15: Toys $20...",
+            weightTrendTitle: "Weight Trend",
+            phWeightTrend: "Week 1: 5.0kg\nWeek 2: 5.2kg...",
+            routineTitle: "Daily Routine",
+            routineNote: "Try planning a daily routine with your fur baby!😊",
+            phActivity: "Plan activity..."
+        },
+        zh: {
+            btnPrint: "匯出照護指南",
+            btnEmergency: "尋找 24 小時急診獸醫",
+            mainTitle: "🐾 狗狗照護 SOP",
+            author: "made by Poppy H.",
+            introText: "歡迎來到狗狗照護手冊！希望能幫助新手飼主快速上手，祝您與毛孩共度美好時光！",
+            profileTitle: "狗狗檔案",
+            lblName: "名字",
+            phName: "狗狗的名字",
+            lblBreed: "品種",
+            phBreed: "例如：黃金獵犬",
+            lblBirthday: "生日",
+            phBirthday: "YYYY/MM/DD",
+            lblWeight: "體重 (kg)",
+            phWeight: "例如：5",
+            checklistTitle: "必備清單",
+            chk1Title: "🍴 飲食與營養",
+            chk1Desc: "幼犬／成犬飼料、不鏽鋼或陶瓷食碗與水碗。請勿使用滾珠式掛瓶飲水器。",
+            chk2Title: "😴 睡眠與安全感",
+            chk2Desc: "舒適的睡墊或寵物專用透氣行軍床。若狗狗較缺乏安全感，可使用圍欄或有頂蓋的籠舍。",
+            chk3Title: "🧼 清潔與衛生用品",
+            chk3Desc: "寵物尿布墊、撿便袋、寵物洗毛精、指甲剪與美容剪刀。",
+            chk4Title: "🏥 醫療準備",
+            chk4Desc: "離家最近 24 小時獸醫院的電話與地址，以及堅固的寵物外出籠。",
+            exerciseTitle: "運動與休息指南",
+            thType: "狗狗類型",
+            thExercise: "運動時間",
+            thTips: "建議方式",
+            thSleep: "睡眠時間",
+            thFocus: "照護重點",
+            tr1c1: "高能量犬種", tr1c2: "1.5 - 2 小時以上", tr1c3: "慢跑、敏捷訓練。", tr1c4: "12-14 小時", tr1c5: "安靜的休息空間。",
+            tr2c1: "中能量犬種", tr2c2: "45 - 60 分鐘", tr2c3: "悠閒散步。", tr2c4: "12-14 小時", tr2c5: "安靜的環境。",
+            tr3c1: "幼犬", tr3c2: "短時間多次", tr3c3: "社會化訓練。", tr3c4: "18-20 小時", tr3c5: "穩定成長發育。",
+            tr4c1: "高齡犬", tr4c2: "30 - 45 分鐘", tr4c3: "溫和按摩。", tr4c4: "16-18 小時", tr4c5: "關節保養與支撐。",
+            kibbleTitle: "飼料計算機",
+            kibbleDesc: "依據狗狗檔案填寫的體重計算",
+            kibbleNote: "（預估每 1 公斤體重約需 12 克）",
+            healthTitle: "健康紀錄",
+            lblLastVaccine: "上次疫苗／驅蟲",
+            phLastVaccine: "日期與項目...",
+            lblNextVet: "下次看診預約",
+            phNextVet: "日期與目的...",
+            trainingTitle: "基礎訓練小技巧",
+            train1Title: "定點如廁",
+            train1Desc: "每 2 小時及飯後帶去上廁所，成功後立即給予獎勵！",
+            train2Title: "坐下",
+            train2Desc: "將零食放在鼻前，慢慢往頭頂後方移動並給予稱讚！",
+            train3Title: "等待",
+            train3Desc: "伸平手掌示意，從等待 2 秒開始練習，成功後獎勵。",
+            faqTitle: "常見問答 Q&A",
+            faq1Q: "哪些食物對狗狗有毒？",
+            faq1A: "請避免巧克力、葡萄、洋蔥、大蒜與木糖醇，這些對狗狗極度危險！",
+            faq2Q: "如何改善幼犬愛咬手腳的問題？",
+            faq2A: "將咬的行為轉移到合適的耐咬玩具上。若咬到人，請發出高音的「好痛！」並立即停止互動。",
+            faq3Q: "多久該幫狗狗洗一次澡？",
+            faq3A: "一般建議每 2 到 4 週洗一次。過度頻繁洗澡會破壞皮膚天然油脂，導致皮膚敏感。",
+            faq4Q: "第一次看獸醫要檢查什麼？",
+            faq4A: "與獸醫討論疫苗接種時程、跳蚤／壁蝨預防以及體內外驅蟲計畫。",
+            logsTitle: "日常管理紀錄",
+            expTitle: "花費紀錄",
+            phExp: "5/12：飼料 $1500\n5/15：玩具 $600...",
+            weightTrendTitle: "體重變化",
+            phWeightTrend: "第 1 週：5.0kg\n第 2 週：5.2kg...",
+            routineTitle: "每日作息表",
+            routineNote: "試著為你的毛寶貝規劃每日作息吧！😊",
+            phActivity: "規劃活動..."
+        }
+    };
+
+    function setLanguage(lang) {
+        localStorage.setItem('dogCareLang', lang);
+        document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en';
+        document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+        document.getElementById('lang-zh').classList.toggle('active', lang === 'zh');
+
+        const dict = translations[lang];
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (dict[key] !== undefined) el.textContent = dict[key];
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+            const key = el.getAttribute('data-i18n-placeholder');
+            if (dict[key] !== undefined) el.placeholder = dict[key];
+        });
+        document.querySelectorAll('.activity-input').forEach(el => {
+            el.placeholder = dict.phActivity;
+        });
+        updateFoodCalc();
+    }
+
+    // 4. 全自動存檔邏輯 (TPM 精華)
     const initStorage = () => {
         const fields = document.querySelectorAll('.auto-save');
         fields.forEach(field => {
@@ -334,7 +530,8 @@
                 localStorage.setItem('dogData_' + field.id, value);
             });
         });
-        updateFoodCalc(); // 初始計算一次
+        const savedLang = localStorage.getItem('dogCareLang') || 'en';
+        setLanguage(savedLang);
     };
 
     window.addEventListener('DOMContentLoaded', initStorage);
