@@ -1229,8 +1229,7 @@
                         data-i18n="btnEmergency">Emergency Vet Finder</span></a>
             </div>
             <div class="vet-finder-box">
-                <h4 style="color: #7a5a58; margin: 0 0 15px 0; text-align: center;" data-i18n="vetFinderTitle">🏥
-                    動物醫院查詢（依地區／距離／星等排序）</h4>
+                <h4 style="color: #7a5a58; margin: 0 0 15px 0; text-align: center;" data-i18n="vetFinderTitle">🏥 獸醫院查詢</h4>
                 <div class="vet-controls">
                     <select id="vet-city" onchange="updateVetDistricts()">
                         <option value="">選擇縣市</option>
@@ -1671,11 +1670,11 @@
             <p class="section-subnote" data-i18n="faqSubnote">First time raising a dog? Have lots of questions? Let's
                 get to know dogs better! 🐶</p>
             <div class="faq-cat-tabs" id="faqCatTabs">
-                <button type="button" class="faq-cat-btn active" onclick="showFaqCategory('diet', this)">飲食與營養</button>
-                <button type="button" class="faq-cat-btn" onclick="showFaqCategory('home', this)">居家、適應與生活</button>
-                <button type="button" class="faq-cat-btn" onclick="showFaqCategory('behavior', this)">行為訓練</button>
-                <button type="button" class="faq-cat-btn" onclick="showFaqCategory('grooming', this)">清潔與護理</button>
-                <button type="button" class="faq-cat-btn" onclick="showFaqCategory('medical', this)">醫療與外出</button>
+                <button type="button" class="faq-cat-btn active" data-i18n="faqCatDiet" onclick="showFaqCategory('diet', this)">飲食與營養</button>
+                <button type="button" class="faq-cat-btn" data-i18n="faqCatHome" onclick="showFaqCategory('home', this)">居家、適應與生活</button>
+                <button type="button" class="faq-cat-btn" data-i18n="faqCatBehavior" onclick="showFaqCategory('behavior', this)">行為訓練</button>
+                <button type="button" class="faq-cat-btn" data-i18n="faqCatGrooming" onclick="showFaqCategory('grooming', this)">清潔與護理</button>
+                <button type="button" class="faq-cat-btn" data-i18n="faqCatMedical" onclick="showFaqCategory('medical', this)">醫療與外出</button>
             </div>
             <div id="faqCategoryContent"></div>
         </div>
@@ -1852,6 +1851,7 @@
                 chk6Title: "🏠 Home Safety Check",
                 chk6Desc: `<ul class="checklist-list"><li>Store hazards away: keep electrical cords, cleaners, medications, plastic bags, and toxic foods (chocolate, onions, grapes, xylitol) in cabinets or high places.</li><li>Slip & fall prevention: secure balcony and window gaps.</li><li>Place non-slip mats on smooth tile floors in play areas to protect joints.</li><li>Set up a quiet corner with a bed (or crate), water bowl, and pee pad so your dog has a safe retreat.</li></ul>`,
                 medCareTitle: "Medical & Care",
+                vetFinderTitle: "🏥 Vet Clinic Finder",
                 exerciseTitle: "Activity & Rest Time",
                 exerciseSubnote: "Choose activities suited to your dog's needs 🦮",
                 thType: "Dog Type",
@@ -1919,6 +1919,11 @@
                 vidNoBiting: "Stop Puppy Biting",
                 faqTitle: "Common Q&A",
                 faqSubnote: "First time raising a dog? Have lots of questions? Let's get to know dogs better! 🐶",
+                faqCatDiet: "Diet & Nutrition",
+                faqCatHome: "Home & Adaptation",
+                faqCatBehavior: "Behavior & Training",
+                faqCatGrooming: "Cleaning & Grooming",
+                faqCatMedical: "Medical & Outing",
                 faq1Q: "Toxic Foods for Dogs?",
                 faq1A: "Avoid Chocolate, Grapes, Onions, Garlic, and Xylitol. They are extremely dangerous!",
                 faq2Q: "How to stop puppy biting/nipping?",
@@ -1982,6 +1987,7 @@
                 chk6Title: "🏠 環境安全檢查",
                 chk6Desc: `<ul class="checklist-list"><li>將電線、清潔劑、藥物、塑膠袋，以及對狗有毒的食物（如巧克力、洋蔥、葡萄、木糖醇）收進櫃子或高處，避免誤食或觸電</li><li>防滑與防墜：確認陽台與窗戶縫隙安全</li><li>磁磚等光滑地板，在活動區鋪設防滑墊，保護關節</li><li>在安靜的角落，擺放睡窩（或運輸籠）、水碗與尿布墊，讓狗狗有能夠躲藏休息的區域</li></ul>`,
                 medCareTitle: "醫療與照顧",
+                vetFinderTitle: "🏥 獸醫院查詢",
                 exerciseTitle: "活動量與休息時間",
                 exerciseSubnote: "依據狗狗的情況選擇適合他的活動方式🦮",
                 thType: "狗狗類型",
@@ -2049,6 +2055,11 @@
                 vidNoBiting: "不咬手",
                 faqTitle: "常見問答 Q&A",
                 faqSubnote: "第一次養狗狗，你有很多疑問嗎？一起來更了解狗狗吧！🐶",
+                faqCatDiet: "飲食與營養",
+                faqCatHome: "居家、適應與生活",
+                faqCatBehavior: "行為訓練",
+                faqCatGrooming: "清潔與護理",
+                faqCatMedical: "醫療與外出",
                 faq1Q: "哪些食物對狗狗有毒？",
                 faq1A: "請避免巧克力、葡萄、洋蔥、大蒜與木糖醇，這些對狗狗極度危險！",
                 faq2Q: "如何改善幼犬愛咬手腳的問題？",
@@ -2143,6 +2154,9 @@
             updateRoutineTitle();
             renderHealthHistory();
             highlightDewormRow();
+            if (typeof showFaqCategory === 'function') {
+                showFaqCategory(currentFaqCategory);
+            }
             if (typeof searchVets === 'function' && document.getElementById('vet-city') && document.getElementById('vet-city').value) {
                 searchVets();
             }
@@ -2428,63 +2442,221 @@
             reader.readAsDataURL(file);
         }
 
+        let currentFaqCategory = 'diet';
+
         const faqCategories = {
             diet: [
-                { q: "1. Q：狗狗剛到家都不吃飯、不喝水怎麼辦？", a: "剛來到陌生環境，狗狗難免會因為緊張而沒胃口，前 24 小時吃得比較少是很正常的。建議把碗放在安靜的角落，15～20 分鐘沒有吃就先收起來，下一餐再給，並維持牠原本習慣的飼料品牌。如果超過 24～48 小時仍然不吃不喝，或伴隨嘔吐、沒精神，再帶去請獸醫檢查。" },
-                { q: "2. Q：狗狗每天應該餵幾餐？餵食量怎麼抓？", a: "餐數會因為年齡慢慢調整：3 個月以下的幼犬建議一天分 3～4 餐；3～6 個月調整為 3 餐；6 個月以上就可以改為早晚各 1 餐（一天 2 餐）。份量先參考飼料袋背面的體重建議表，再觀察便便狀態調整——便便成形代表剛剛好，太軟可能是吃太多了。" },
-                { q: "3. Q：想幫狗狗換新飼料，可以直接全部換掉嗎？", a: "一下子全換容易讓腸胃不適或拉肚子，建議第 1～2 天用 75% 舊飼料混 25% 新飼料；第 3～4 天各半（50%：50%）；第 5～6 天改為 25% 舊飼料混 75% 新飼料；第 7 天再完全換成新飼料。" },
-                { q: "4. Q：人類吃的食物有哪些對狗狗有毒、需要特別避開？", a: "常見對狗狗有毒的食物有巧克力、可可、咖啡因飲品、洋蔥、蔥蒜類、葡萄、夏威夷豆、含木糖醇的食物，以及酒精。另外，煮熟的細骨頭會刺傷腸胃，重油重鹹的人類料理也會造成腎臟與胰臟負擔，不可以餵食！" },
-                { q: "5. Q：狗狗吃飯速度超級快、幾乎用吞的怎麼辦？", a: "吃太快會消化不良、嗆到咳嗽或嘔吐，大型深胸犬會增加胃扭轉風險。可以換成慢食碗或益智漏食玩具，拉長進食時間；如果家裡不只一隻狗狗，分開餵食也能減少牠們因為怕被搶食而狼吞虎嚥。" },
-                { q: "6. Q：狗狗總是挑食、只吃零食不吃正餐該如何改善？", a: "挑食是因為狗狗發現只要不吃飼料，就會有更好吃的零食或鮮食出現。確認狗狗活動正常、沒有生病，先暫停所有零食與配料，採定時定量制：放飯 15～20 分鐘後無論有沒有吃完都先收走，直到下一餐時間再提供，堅定地幫牠建立好好吃飯的習慣。" }
+                {
+                    q: "1. Q：狗狗剛到家都不吃飯、不喝水怎麼辦？",
+                    a: "剛來到陌生環境，狗狗難免會因為緊張而沒胃口，前 24 小時吃得比較少是很正常的。建議把碗放在安靜的角落，15～20 分鐘沒有吃就先收起來，下一餐再給，並維持牠原本習慣的飼料品牌。如果超過 24～48 小時仍然不吃不喝，或伴隨嘔吐、沒精神，再帶去請獸醫檢查。",
+                    qEn: "What should I do if my new dog won't eat or drink after arriving home?",
+                    aEn: "It's normal for a dog to have a low appetite due to nervousness during the first 24 hours in a new environment. Place the bowl in a quiet corner; if untouched after 15–20 minutes, put it away until the next meal and stick to their previous kibble brand. If they still refuse food and water after 24–48 hours, or show vomiting or lethargy, consult a vet."
+                },
+                {
+                    q: "2. Q：狗狗每天應該餵幾餐？餵食量怎麼抓？",
+                    a: "餐數會因為年齡慢慢調整：3 個月以下的幼犬建議一天分 3～4 餐；3～6 個月調整為 3 餐；6 個月以上就可以改為早晚各 1 餐（一天 2 餐）。份量先參考飼料袋背面的體重建議表，再觀察便便狀態調整——便便成形代表剛剛好，太軟可能是吃太多了。",
+                    qEn: "How many meals a day should I feed my dog, and how much?",
+                    aEn: "Adjust meals by age: puppies under 3 months need 3–4 meals/day; 3–6 months need 3 meals/day; over 6 months can eat twice a day (morning and evening). Start with the weight chart on the kibble bag, then fine-tune by stool quality—firm, well-formed stool means just right, while overly soft stool often means overfeeding."
+                },
+                {
+                    q: "3. Q：想幫狗狗換新飼料，可以直接全部換掉嗎？",
+                    a: "一下子全換容易讓腸胃不適或拉肚子，建議第 1～2 天用 75% 舊飼料混 25% 新飼料；第 3～4 天各半（50%：50%）；第 5～6 天改為 25% 舊飼料混 75% 新飼料；第 7 天再完全換成新飼料。",
+                    qEn: "Can I switch my dog's kibble to a new brand all at once?",
+                    aEn: "Switching abruptly can cause stomach upset or diarrhea. Transition gradually over 7 days: Days 1–2: 75% old + 25% new; Days 3–4: 50% old + 50% new; Days 5–6: 25% old + 75% new; Day 7: 100% new kibble."
+                },
+                {
+                    q: "4. Q：人類吃的食物有哪些對狗狗有毒、需要特別避開？",
+                    a: "常見對狗狗有毒的食物有巧克力、可可、咖啡因飲品、洋蔥、蔥蒜類、葡萄、夏威夷豆、含木糖醇的食物，以及酒精。另外，煮熟的細骨頭會刺傷腸胃，重油重鹹的人類料理也會造成腎臟與胰臟負擔，不可以餵食！",
+                    qEn: "Which human foods are toxic to dogs and must be avoided?",
+                    aEn: "Common toxic foods include chocolate, cocoa, caffeinated drinks, onions, garlic/scallions, grapes/raisins, macadamia nuts, xylitol-sweetened foods, and alcohol. Cooked small bones can splinter and pierce the digestive tract, and greasy or salty human dishes strain the kidneys and pancreas—never feed them!"
+                },
+                {
+                    q: "5. Q：狗狗吃飯速度超級快、幾乎用吞的怎麼辦？",
+                    a: "吃太快會消化不良、嗆到咳嗽或嘔吐，大型深胸犬會增加胃扭轉風險。可以換成慢食碗或益智漏食玩具，拉長進食時間；如果家裡不只一隻狗狗，分開餵食也能減少牠們因為怕被搶食而狼吞虎嚥。",
+                    qEn: "What if my dog eats way too fast and gulps down food?",
+                    aEn: "Eating too fast causes indigestion, gagging, or vomiting, and increases bloat (GDV) risk in large deep-chested breeds. Use a slow-feeder bowl or puzzle dispenser to extend mealtime. In multi-dog homes, feed dogs separately so they don't rush out of fear of competition."
+                },
+                {
+                    q: "6. Q：狗狗總是挑食、只吃零食不吃正餐該如何改善？",
+                    a: "挑食是因為狗狗發現只要不吃飼料，就會有更好吃的零食或鮮食出現。確認狗狗活動正常、沒有生病，先暫停所有零食與配料，採定時定量制：放飯 15～20 分鐘後無論有沒有吃完都先收走，直到下一餐時間再提供，堅定地幫牠建立好好吃飯的習慣。",
+                    qEn: "How do I fix picky eating when my dog only wants treats?",
+                    aEn: "Dogs become picky when skipping kibble earns them tastier treats or toppers. Once you confirm your dog is healthy, pause all treats and toppers and feed on a strict schedule: remove the bowl after 15–20 minutes regardless of how much was eaten, and offer nothing until the next mealtime."
+                }
             ],
             home: [
-                { q: "7. Q：晚上睡覺關籠或待在柵欄裡時，狗狗一直叫、哭哭怎麼辦？", a: "剛離開原本環境的小狗，晚上獨處容易感到孤單和不安。這時候先不要一叫就立刻開門抱牠，牠會以為大叫就能把主人叫來。先確認牠不是想上廁所或肚子餓，把睡窩放在看得到你的地方增加安全感，等牠安靜下來時，給予讚美或小零食鼓勵。" },
-                { q: "8. Q：狗狗總是亂尿尿、不肯在尿布墊上廁所怎麼辦？", a: "亂尿通常是因為還沒建立氣味連結或活動空間太大。建議初期先縮小活動範圍，在牠剛睡醒、吃飽喝足後 15 分鐘或玩耍後，引導牠到尿布墊上；只要在正確位置排泄，1～2 秒內立刻給零食稱讚。如果不小心尿在外面，別責罵牠，安靜擦拭並用寵物專用清潔劑徹底除臭就好。" },
-                { q: "9. Q：只要出門上班或離開視線，狗狗就焦慮狂叫甚至拆家怎麼辦？", a: "這可能是分離焦慮或精力沒地方發洩。平時可以練習「出門動作減敏」（拿起鑰匙、穿鞋後不一定要出門，坐回沙發休息），出門前 10 分鐘與回家後 5 分鐘保持平靜，減少道別的離情依依；出門前留一個塞滿食物的耐咬玩具陪伴牠，並從離開幾分鐘開始慢慢拉長獨處時間。" },
-                { q: "10. Q：狗狗需要睡在床上嗎？還是睡自己的狗窩比較好？", a: "建議一開始先讓狗狗睡在自己的狗窩或圍片區，幫牠建立獨立安心的休息習慣。過早讓牠上床睡覺，容易讓部分狗狗產生護床行為，幼犬或小型犬半夜翻身跌落床下也有受傷風險；等生活規矩都穩定後，再依照你的生活習慣決定是否讓牠上床一起睡。" },
-                { q: "11. Q：家裡地板很滑，對狗狗的關節有影響嗎？", a: "磁磚或光滑木地板摩擦力不足，狗狗跑跳或起身時腳掌容易打滑，長期下來容易造成髖關節、膝關節異位與脊椎負擔。建議在牠最常走動與起臥的地方鋪設寵物防滑地墊或巧拼，並定期修剪腳底毛，讓肉墊能穩穩踩在地上。" },
-                { q: "12. Q：狗狗一天大概要睡幾個小時？睡覺時可以吵牠嗎？", a: "成犬每天平均需要 12～14 小時睡眠，幼犬與高齡犬更需要 16～20 小時（包含白天多次小睡）。充足的睡眠對幼犬發育和免疫力非常重要，當狗狗在窩裡熟睡時，盡量不要隨意摸醒牠或強行抱起，讓牠好好睡個安穩覺。" }
+                {
+                    q: "7. Q：晚上睡覺關籠或待在柵欄裡時，狗狗一直叫、哭哭怎麼辦？",
+                    a: "剛離開原本環境的小狗，晚上獨處容易感到孤單和不安。這時候先不要一叫就立刻開門抱牠，牠會以為大叫就能把主人叫來。先確認牠不是想上廁所或肚子餓，把睡窩放在看得到你的地方增加安全感，等牠安靜下來時，給予讚美或小零食鼓勵。",
+                    qEn: "What should I do if my puppy whines or barks in the crate/playpen at night?",
+                    aEn: "Puppies often feel lonely in a new home at night. Avoid opening the door immediately when they cry, or they'll learn barking summons you. Make sure they don't need potty or food, place the crate where they can see you for reassurance, and praise or treat them once they settle quietly."
+                },
+                {
+                    q: "8. Q：狗狗總是亂尿尿、不肯在尿布墊上廁所怎麼辦？",
+                    a: "亂尿通常是因為還沒建立氣味連結或活動空間太大。建議初期先縮小活動範圍，在牠剛睡醒、吃飽喝足後 15 分鐘或玩耍後，引導牠到尿布墊上；只要在正確位置排泄，1～2 秒內立刻給零食稱讚。如果不小心尿在外面，別責罵牠，安靜擦拭並用寵物專用清潔劑徹底除臭就好。",
+                    qEn: "What if my dog keeps peeing everywhere instead of on the pee pad?",
+                    aEn: "Accidents usually happen when the roaming area is too large or scent association isn't built yet. Limit their space initially and guide them to the pad right after waking, 15 minutes after meals, and after play. Reward within 1–2 seconds of success. Never scold accidents—quietly clean up with an enzymatic odor remover."
+                },
+                {
+                    q: "9. Q：只要出門上班或離開視線，狗狗就焦慮狂叫甚至拆家怎麼辦？",
+                    a: "這可能是分離焦慮或精力沒地方發洩。平時可以練習「出門動作減敏」（拿起鑰匙、穿鞋後不一定要出門，坐回沙發休息），出門前 10 分鐘與回家後 5 分鐘保持平靜，減少道別的離情依依；出門前留一個塞滿食物的耐咬玩具陪伴牠，並從離開幾分鐘開始慢慢拉長獨處時間。",
+                    qEn: "What if my dog barks anxiously or destroys things whenever I leave?",
+                    aEn: "This may be separation anxiety or pent-up energy. Desensitize departure cues (pick up keys or put on shoes, then sit back down), stay calm 10 minutes before leaving and 5 minutes after returning, leave a stuffed chew toy before heading out, and gradually build alone time starting from just a few minutes."
+                },
+                {
+                    q: "10. Q：狗狗需要睡在床上嗎？還是睡自己的狗窩比較好？",
+                    a: "建議一開始先讓狗狗睡在自己的狗窩或圍片區，幫牠建立獨立安心的休息習慣。過早讓牠上床睡覺，容易讓部分狗狗產生護床行為，幼犬或小型犬半夜翻身跌落床下也有受傷風險；等生活規矩都穩定後，再依照你的生活習慣決定是否讓牠上床一起睡。",
+                    qEn: "Should my dog sleep on my bed or in their own dog bed?",
+                    aEn: "Start by having your dog sleep in their own bed or playpen to build independent, secure resting habits. Letting them on the bed too early can trigger bed-guarding in some dogs and poses a fall risk for puppies or small breeds. Once house rules are solid, you can decide based on your lifestyle."
+                },
+                {
+                    q: "11. Q：家裡地板很滑，對狗狗的關節有影響嗎？",
+                    a: "磁磚或光滑木地板摩擦力不足，狗狗跑跳或起身時腳掌容易打滑，長期下來容易造成髖關節、膝關節異位與脊椎負擔。建議在牠最常走動與起臥的地方鋪設寵物防滑地墊或巧拼，並定期修剪腳底毛，讓肉墊能穩穩踩在地上。",
+                    qEn: "Do slippery floors at home hurt my dog's joints?",
+                    aEn: "Smooth tile or hardwood floors lack traction, causing paws to slip when running or standing up, which strains hips, kneecaps (patellar luxation), and the spine over time. Lay non-slip pet mats in high-traffic areas and trim paw-pad fur regularly so their pads grip the floor."
+                },
+                {
+                    q: "12. Q：狗狗一天大概要睡幾個小時？睡覺時可以吵牠嗎？",
+                    a: "成犬每天平均需要 12～14 小時睡眠，幼犬與高齡犬更需要 16～20 小時（包含白天多次小睡）。充足的睡眠對幼犬發育和免疫力非常重要，當狗狗在窩裡熟睡時，盡量不要隨意摸醒牠或強行抱起，讓牠好好睡個安穩覺。",
+                    qEn: "How many hours do dogs sleep a day? Is it okay to wake them?",
+                    aEn: "Adult dogs need 12–14 hours of sleep daily, while puppies and seniors need 16–20 hours (including daytime naps). Quality sleep is vital for growth and immunity—avoid waking or picking up a deeply sleeping dog so they can rest peacefully."
+                }
             ],
             behavior: [
-                { q: "13. Q：幼犬很愛咬手、咬褲管或啃家具該如何改善？", a: "幼犬在 3～6 個月換牙期牙齦會發癢，也習慣用嘴巴探索世界。當牠咬到你的手或衣服時，立刻停止動作、把手抽開並轉身不理牠 10～15 秒，讓牠明白「咬人就會失去好玩的互動」；等牠冷靜下來，再遞上耐咬玩具或磨牙潔牙骨，引導牠去咬正確的東西。" },
-                { q: "14. Q：出門散步時狗狗一直暴衝、拉著人跑怎麼辦？", a: "暴衝通常是因為剛出門太興奮、急著想去探索。散步時建議使用約 1.5～2 公尺的固定長度牽繩，只要牽繩一拉緊、狗狗往前衝，你就原地停下來變成「木頭人」，等牠回頭看你或牽繩放鬆後再繼續往前走，慢慢讓牠學會「不拉扯才能前進」。" },
-                { q: "15. Q：狗狗在門外有聲音或看到陌生人時一直叫，該如何制止？", a: "對著狗狗大喊「不要叫」往往會讓牠以為你也在跟著一起叫。你可以先拉上窗簾阻隔視線刺激，再用「坐下」或「找零食」等指令溫柔轉移牠的注意力；只要牠停下來把目光轉回你身上，就立刻給牠一個獎勵。" },
-                { q: "16. Q：狗狗出門散步時喜歡亂撿地上的東西吃，怎麼辦？", a: "戶外隨意撿食容易誤吞異物或毒物。散步時多留意前方路面，平時也可以在家練習「交換／吐出」遊戲：當狗狗嘴裡咬著玩具時，拿一塊更香的零食放在牠鼻前，等牠鬆口張嘴的瞬間說「放開」並給零食。千萬別伸手硬扳牠的嘴巴，以免讓牠緊張吞下去或誤傷手指。" },
-                { q: "17. Q：狗狗有「護食」行為（靠近食碗就低吼），該怎麼訓練？", a: "護食是因為害怕食物被搶走，千萬不要在牠吃飯時故意把碗拿走測試，這樣反而會加深牠的焦慮。溫和的做法是在牠吃飯經過旁邊時，順手往碗裡丟幾塊更好吃的肉乾或零食，讓牠把「主人靠近＝有額外加菜」連結起來，慢慢放下戒心。" },
-                { q: "18. Q：狗狗散步時遇到其他狗會過度興奮撲過去或害怕躲起來，怎麼辦？", a: "每隻狗狗的個性不同，不是每隻都喜歡近距離社交。遇到其他狗狗時，先幫牠拉開舒適的安全距離（例如過馬路或退到路旁）；只要牠能冷靜看著對方不吠叫也不撲跳，就立刻給零食鼓勵。不要強行把兩隻狗拉到面對面打招呼，尊重牠的步調才不會造成心理陰影。" }
+                {
+                    q: "13. Q：幼犬很愛咬手、咬褲管或啃家具該如何改善？",
+                    a: "幼犬在 3～6 個月換牙期牙齦會發癢，也習慣用嘴巴探索世界。當牠咬到你的手或衣服時，立刻停止動作、把手抽開並轉身不理牠 10～15 秒，讓牠明白「咬人就會失去好玩的互動」；等牠冷靜下來，再遞上耐咬玩具或磨牙潔牙骨，引導牠去咬正確的東西。",
+                    qEn: "How do I stop my puppy from biting hands, pant legs, or furniture?",
+                    aEn: "Puppies aged 3–6 months have itchy gums from teething and explore with their mouths. When they nip your hand or clothes, freeze, withdraw your hand, and turn away for 10–15 seconds so they learn biting ends fun interaction. Once calm, redirect them to an appropriate chew toy."
+                },
+                {
+                    q: "14. Q：出門散步時狗狗一直暴衝、拉著人跑怎麼辦？",
+                    a: "暴衝通常是因為剛出門太興奮、急著想去探索。散步時建議使用約 1.5～2 公尺的固定長度牽繩，只要牽繩一拉緊、狗狗往前衝，你就原地停下來變成「木頭人」，等牠回頭看你或牽繩放鬆後再繼續往前走，慢慢讓牠學會「不拉扯才能前進」。",
+                    qEn: "What if my dog pulls hard and lunges ahead on walks?",
+                    aEn: "Pulling usually comes from excitement to explore. Use a 1.5–2m fixed-length leash; the moment the leash goes tight, stop completely like a statue. Only resume walking once your dog looks back or slackens the leash, teaching them that loose leash equals forward movement."
+                },
+                {
+                    q: "15. Q：狗狗在門外有聲音或看到陌生人時一直叫，該如何制止？",
+                    a: "對著狗狗大喊「不要叫」往往會讓牠以為你也在跟著一起叫。你可以先拉上窗簾阻隔視線刺激，再用「坐下」或「找零食」等指令溫柔轉移牠的注意力；只要牠停下來把目光轉回你身上，就立刻給牠一個獎勵。",
+                    qEn: "How do I stop my dog from barking at noises outside or strangers?",
+                    aEn: "Yelling \"No barking!\" often sounds like you're barking along with them. Close curtains to reduce visual triggers, then calmly redirect their focus with a \"Sit\" or \"Find treats\" cue. Reward immediately the moment they stop and look back at you."
+                },
+                {
+                    q: "16. Q：狗狗出門散步時喜歡亂撿地上的東西吃，怎麼辦？",
+                    a: "戶外隨意撿食容易誤吞異物或毒物。散步時多留意前方路面，平時也可以在家練習「交換／吐出」遊戲：當狗狗嘴裡咬著玩具時，拿一塊更香的零食放在牠鼻前，等牠鬆口張嘴的瞬間說「放開」並給零食。千萬別伸手硬扳牠的嘴巴，以免讓牠緊張吞下去或誤傷手指。",
+                    qEn: "How do I prevent my dog from eating random things off the ground on walks?",
+                    aEn: "Scavenging outdoors risks foreign-body ingestion or poisoning. Scan the path ahead and practice the \"Trade / Drop it\" game at home: offer a high-value treat at their nose while they hold a toy, say \"Drop it\" as they release, and reward. Never pry their mouth open forcefully, which may make them swallow it faster or bite accidentally."
+                },
+                {
+                    q: "17. Q：狗狗有「護食」行為（靠近食碗就低吼），該怎麼訓練？",
+                    a: "護食是因為害怕食物被搶走，千萬不要在牠吃飯時故意把碗拿走測試，這樣反而會加深牠的焦慮。溫和的做法是在牠吃飯經過旁邊時，順手往碗裡丟幾塊更好吃的肉乾或零食，讓牠把「主人靠近＝有額外加菜」連結起來，慢慢放下戒心。",
+                    qEn: "How should I handle food guarding (growling near the food bowl)?",
+                    aEn: "Food guarding stems from fear of losing food—never take their bowl away mid-meal to \"test\" them, as that worsens anxiety. Instead, toss a few delicious treats into their bowl as you walk past at a safe distance so they associate your approach with bonus food."
+                },
+                {
+                    q: "18. Q：狗狗散步時遇到其他狗會過度興奮撲過去或害怕躲起來，怎麼辦？",
+                    a: "每隻狗狗的個性不同，不是每隻都喜歡近距離社交。遇到其他狗狗時，先幫牠拉開舒適的安全距離（例如過馬路或退到路旁）；只要牠能冷靜看著對方不吠叫也不撲跳，就立刻給零食鼓勵。不要強行把兩隻狗拉到面對面打招呼，尊重牠的步調才不會造成心理陰影。",
+                    qEn: "What if my dog lunges excitedly or hides in fear when meeting other dogs?",
+                    aEn: "Not every dog enjoys close-up greetings. Create a comfortable buffer distance (cross the street or step aside) and reward your dog with treats whenever they observe other dogs calmly without barking or lunging. Never force face-to-face greetings—respect their pace."
+                }
             ],
             grooming: [
-                { q: "19. Q：多久需要幫狗狗洗一次澡？剛帶回家可以馬上洗嗎？", a: "狗狗的皮膚比人類薄、沒有汗腺，太常洗澡反而會洗掉保護皮膚的油脂。一般建議每 1～2 週洗一次澡即可（依體味與活動環境調整），並使用寵物專用洗毛精。剛回家建議先讓牠適應 7～10 天、打完疫苗後也要間隔一週再洗澡，避免抵抗力下降著涼。" },
-                { q: "20. Q：狗狗需要每天刷牙嗎？可以用人的牙膏嗎？", a: "狗狗吃完飯約 24～48 小時牙菌斑就會開始鈣化成牙結石，理想上建議每天睡前刷牙一次（至少每週 3～4 次），單靠潔牙骨很難清到牙齦溝。刷牙務必用寵物專用牙膏（人類牙膏含氟與起泡劑，吞下去會中毒），剛開始可以先用指套或紗布沾肉泥，讓牠慢慢習慣嘴巴被觸碰。" },
-                { q: "21. Q：幫狗狗剪指甲總是剪到流血或牠極力反抗怎麼辦？", a: "狗狗指甲裡面有血管（血線），淺色指甲對著光可以看到粉紅色血線，每次只需修剪白色尖端約 1～2 公釐；深色指甲則少量多次微修即可。平時可以常摸摸牠的腳掌並給零食減敏，如果牠真的很抗拒，先交給專業美容師處理，或靠每天在柏油路散步自然磨短指甲也沒問題。" },
-                { q: "22. Q：狗狗的耳朵多久要清一次？如何正確清潔？", a: "一般建議每 1～2 週檢查並清潔一次，垂耳犬耳道比較不透氣，需要更常留意。清潔時把寵物專用清耳液滴入耳道，輕柔按摩耳根約 20～30 秒讓耳垢軟化，放手讓牠自己甩出來後，再用棉花球或濕紙巾擦乾淨外耳廓就好；千萬不要用棉花棒深入耳道掏挖，以免推得更深或傷到耳膜。" },
-                { q: "23. Q：狗狗掉毛很嚴重是正常的嗎？日常該如何梳毛護理？", a: "雙層毛犬種（如柴犬、柯基、哈士奇）在春、秋換毛季會大量掉毛，這是正常的生理代謝。建議每天花 5～10 分鐘順著毛流梳毛，既能梳掉廢毛、增進感情，也能及早發現皮膚有沒有紅腫；長毛犬則需要每天梳開底層毛結，避免打結悶住皮膚。" },
-                { q: "24. Q：狗狗屁股在地上磨蹭（坐雪橇），是需要擠肛門腺嗎？", a: "狗狗肛門兩側有肛門腺，平時排便時會自然擠壓排出；如果累積太多沒排乾淨，牠就會用屁股磨地板止癢。小型犬比較容易有肛門腺阻塞問題，通常可每 2～4 週在洗澡前順便清理（可以請獸醫或美容師教你正確手法）；若頻繁磨屁股且伴隨紅腫或拉肚子，則要帶去給醫生檢查。" }
+                {
+                    q: "19. Q：多久需要幫狗狗洗一次澡？剛帶回家可以馬上洗嗎？",
+                    a: "狗狗的皮膚比人類薄、沒有汗腺，太常洗澡反而會洗掉保護皮膚的油脂。一般建議每 1～2 週洗一次澡即可（依體味與活動環境調整），並使用寵物專用洗毛精。剛回家建議先讓牠適應 7～10 天、打完疫苗後也要間隔一週再洗澡，避免抵抗力下降著涼。",
+                    qEn: "How often should I bathe my dog? Can I bathe them right after bringing them home?",
+                    aEn: "Dog skin is thinner than human skin—over-bathing strips protective oils. Bathing once every 1–2 weeks (adjusted for odor and lifestyle) with dog-specific shampoo is plenty. Wait 7–10 days after bringing a new dog home, and wait 1 week after vaccinations before bathing so they don't catch a chill."
+                },
+                {
+                    q: "20. Q：狗狗需要每天刷牙嗎？可以用人的牙膏嗎？",
+                    a: "狗狗吃完飯約 24～48 小時牙菌斑就會開始鈣化成牙結石，理想上建議每天睡前刷牙一次（至少每週 3～4 次），單靠潔牙骨很難清到牙齦溝。刷牙務必用寵物專用牙膏（人類牙膏含氟與起泡劑，吞下去會中毒），剛開始可以先用指套或紗布沾肉泥，讓牠慢慢習慣嘴巴被觸碰。",
+                    qEn: "Does my dog need daily toothbrushing? Can I use human toothpaste?",
+                    aEn: "Plaque calcifies into tartar within 24–48 hours, so daily brushing before bed (or at least 3–4 times weekly) is ideal—dental chews alone can't clean the gumline. Always use dog-safe toothpaste (human toothpaste contains fluoride and foaming agents toxic to dogs). Start slowly with gauze or a finger brush dipped in meat puree."
+                },
+                {
+                    q: "21. Q：幫狗狗剪指甲總是剪到流血或牠極力反抗怎麼辦？",
+                    a: "狗狗指甲裡面有血管（血線），淺色指甲對著光可以看到粉紅色血線，每次只需修剪白色尖端約 1～2 公釐；深色指甲則少量多次微修即可。平時可以常摸摸牠的腳掌並給零食減敏，如果牠真的很抗拒，先交給專業美容師處理，或靠每天在柏油路散步自然磨短指甲也沒問題。",
+                    qEn: "What if nail trimming causes bleeding or my dog struggles intensely?",
+                    aEn: "Dog nails contain a blood vessel (the quick). On light nails, hold them to the light to spot the pink quick and trim only 1–2mm of the white tip; on dark nails, shave tiny bits gradually. Desensitize paw handling with treats daily, or let a professional groomer help—daily walks on pavement also naturally wear nails down."
+                },
+                {
+                    q: "22. Q：狗狗的耳朵多久要清一次？如何正確清潔？",
+                    a: "一般建議每 1～2 週檢查並清潔一次，垂耳犬耳道比較不透氣，需要更常留意。清潔時把寵物專用清耳液滴入耳道，輕柔按摩耳根約 20～30 秒讓耳垢軟化，放手讓牠自己甩出來後，再用棉花球或濕紙巾擦乾淨外耳廓就好；千萬不要用棉花棒深入耳道掏挖，以免推得更深或傷到耳膜。",
+                    qEn: "How often and how properly should I clean my dog's ears?",
+                    aEn: "Check and clean every 1–2 weeks (more attentive care for floppy-eared breeds). Squeeze pet ear cleaner into the canal, gently massage the ear base for 20–30 seconds, let your dog shake it out, and wipe the outer ear flap with cotton balls or wipes. Never push cotton swabs deep into the ear canal!"
+                },
+                {
+                    q: "23. Q：狗狗掉毛很嚴重是正常的嗎？日常該如何梳毛護理？",
+                    a: "雙層毛犬種（如柴犬、柯基、哈士奇）在春、秋換毛季會大量掉毛，這是正常的生理代謝。建議每天花 5～10 分鐘順著毛流梳毛，既能梳掉廢毛、增進感情，也能及早發現皮膚有沒有紅腫；長毛犬則需要每天梳開底層毛結，避免打結悶住皮膚。",
+                    qEn: "Is heavy shedding normal, and how should I brush my dog daily?",
+                    aEn: "Double-coated breeds (Shiba Inu, Corgi, Husky) shed heavily during spring and fall coat blows—that's normal. Spend 5–10 minutes brushing with the coat grain daily to remove loose fur, bond, and check for skin redness; long-haired breeds need daily detangling to prevent mats trapping moisture."
+                },
+                {
+                    q: "24. Q：狗狗屁股在地上磨蹭（坐雪橇），是需要擠肛門腺嗎？",
+                    a: "狗狗肛門兩側有肛門腺，平時排便時會自然擠壓排出；如果累積太多沒排乾淨，牠就會用屁股磨地板止癢。小型犬比較容易有肛門腺阻塞問題，通常可每 2～4 週在洗澡前順便清理（可以請獸醫或美容師教你正確手法）；若頻繁磨屁股且伴隨紅腫或拉肚子，則要帶去給醫生檢查。",
+                    qEn: "When my dog scoots their bottom on the floor, do their anal glands need expressing?",
+                    aEn: "Anal glands normally empty during bowel movements, but buildup causes itchiness and scooting (common in small breeds). Expressing them every 2–4 weeks before baths helps—ask your vet or groomer to demonstrate proper technique. If scooting is frequent with redness or diarrhea, see a vet."
+                }
             ],
             medical: [
-                { q: "25. Q：幼犬在基礎疫苗還沒全部打完之前，完全不能帶出門嗎？", a: "幼犬 2～4 個月是寶貴的「社會化黃金期」，完全關在家裡長大後容易膽小怕生。在 3 劑核心疫苗還沒打完並產生完整抗體前，先別讓牠直接落地走路、接觸陌生狗狗或去草地與狗公園；但你可以用提籠或推車抱著牠出門散步，安全地認識車流、人群與外界聲音。" },
-                { q: "26. Q：怎麼判斷狗狗是不是生病了？有哪些需要立刻就醫的警訊？", a: "狗狗很會忍耐不舒服，平時要多留意「吃、喝、拉、撒、精神」這五個指標。如果出現超過 24 小時完全不吃不喝、精神極差躲在角落、頻繁嘔吐、水瀉或血便、呼吸急促費力、牙齦發白或發紫，或是疑似誤食異物與有毒食物，都是緊急警訊，請立刻帶牠去獸醫院。" },
-                { q: "27. Q：為什麼狗狗一直舔腳掌、抓耳朵或甩頭？", a: "一直舔腳掌可能是皮膚過敏、趾間炎、腳掌潮濕發霉，或是無聊焦慮的紓壓表現；而頻繁抓耳朵、甩頭、耳朵有異味或深褐色耳垢，則常見於耳疥蟲或外耳炎。建議先輕輕翻開腳掌和耳朵檢查是否有紅腫異味，並交由獸醫師診斷治療，不要自行擦人類的藥膏。" },
-                { q: "28. Q：心絲蟲和體外驅蟲藥需要每個月吃嗎？冬天蚊子少可以停藥嗎？", a: "台灣氣候溫暖潮濕，蚊子、跳蚤與壁蝨一年四季都很活躍，而且心絲蟲預防藥是「殺死過去 30 天內進入體內的幼蟲」，一旦中斷讓幼蟲長成成蟲，治療風險與花費都會高出許多，因此建議全年每個月按時驅蟲、不隨意停藥，給牠最完整的保護。" },
-                { q: "29. Q：什麼時候適合帶狗狗去結紮（絕育）？結紮後要注意什麼？", a: "一般小型犬約在 6～8 個月齡、中大型犬則依骨骼發育狀況（通常約 10 個月～1 歲半）與獸醫師討論最適合的時機。結紮能有效預防子宮蓄膿、乳腺腫瘤與攝護腺疾病；術後記得幫牠戴好頭套 7～10 天防止舔咬傷口，且因為代謝變慢，之後要適度調整飼料熱量與維持運動，避免變成小胖狗喔。" },
-                { q: "30. Q：夏天帶狗狗出門散步，如何預防中暑與肉墊燙傷？", a: "狗狗主要靠喘氣和腳掌散熱，非常怕熱。夏天請避開上午 10 點到下午 4 點的高溫時段，改在清晨或太陽下山後散步；出門前可以用「手背貼柏油路 5 秒測試法」，連手背都覺得燙的話，路面就會燙傷狗狗的肉墊。散步時記得隨身帶水，若發現牠大口急喘、舌頭發紫或腳步不穩，要立刻移到陰涼處降溫並盡快就醫。" }
+                {
+                    q: "25. Q：幼犬在基礎疫苗還沒全部打完之前，完全不能帶出門嗎？",
+                    a: "幼犬 2～4 個月是寶貴的「社會化黃金期」，完全關在家裡長大後容易膽小怕生。在 3 劑核心疫苗還沒打完並產生完整抗體前，先別讓牠直接落地走路、接觸陌生狗狗或去草地與狗公園；但你可以用提籠或推車抱著牠出門散步，安全地認識車流、人群與外界聲音。",
+                    qEn: "Can my puppy go outside at all before finishing all core puppy vaccines?",
+                    aEn: "Ages 2–4 months are the golden socialization window—keeping puppies isolated indoors can cause fearfulness later. Before completing all 3 core vaccines, avoid putting paws on public ground, grass, dog parks, or meeting unknown dogs, but do carry them in a sling, carrier, or stroller to safely experience sights and sounds."
+                },
+                {
+                    q: "26. Q：怎麼判斷狗狗是不是生病了？有哪些需要立刻就醫的警訊？",
+                    a: "狗狗很會忍耐不舒服，平時要多留意「吃、喝、拉、撒、精神」這五個指標。如果出現超過 24 小時完全不吃不喝、精神極差躲在角落、頻繁嘔吐、水瀉或血便、呼吸急促費力、牙齦發白或發紫，或是疑似誤食異物與有毒食物，都是緊急警訊，請立刻帶牠去獸醫院。",
+                    qEn: "How can I tell if my dog is sick? What are emergency red flags?",
+                    aEn: "Dogs hide discomfort well, so monitor appetite, drinking, stool, urine, and energy daily. Seek immediate emergency vet care for: refusing food/water over 24 hours, extreme lethargy, repeated vomiting, watery or bloody diarrhea, labored breathing, pale or purple gums, or suspected toxin/foreign-body ingestion."
+                },
+                {
+                    q: "27. Q：為什麼狗狗一直舔腳掌、抓耳朵或甩頭？",
+                    a: "一直舔腳掌可能是皮膚過敏、趾間炎、腳掌潮濕發霉，或是無聊焦慮的紓壓表現；而頻繁抓耳朵、甩頭、耳朵有異味或深褐色耳垢，則常見於耳疥蟲或外耳炎。建議先輕輕翻開腳掌和耳朵檢查是否有紅腫異味，並交由獸醫師診斷治療，不要自行擦人類的藥膏。",
+                    qEn: "Why does my dog keep licking their paws, scratching their ears, or shaking their head?",
+                    aEn: "Constant paw licking can signal allergies, interdigital dermatitis, dampness, or boredom/stress; frequent ear scratching, head shaking, odor, or dark waxy buildup often indicates ear mites or otitis. Check gently for redness or odor and see a vet—never apply human ointments on your own."
+                },
+                {
+                    q: "28. Q：心絲蟲和體外驅蟲藥需要每個月吃嗎？冬天蚊子少可以停藥嗎？",
+                    a: "台灣氣候溫暖潮濕，蚊子、跳蚤與壁蝨一年四季都很活躍，而且心絲蟲預防藥是「殺死過去 30 天內進入體內的幼蟲」，一旦中斷讓幼蟲長成成蟲，治療風險與花費都會高出許多，因此建議全年每個月按時驅蟲、不隨意停藥，給牠最完整的保護。",
+                    qEn: "Are monthly heartworm and flea/tick preventives needed year-round, even in winter?",
+                    aEn: "Mosquitoes, fleas, and ticks remain active year-round in warm, humid climates, and monthly heartworm preventives work by eliminating larvae acquired over the past 30 days. Skipping doses lets larvae mature into dangerous adult worms that are costly and risky to treat—keep protection consistent all 12 months."
+                },
+                {
+                    q: "29. Q：什麼時候適合帶狗狗去結紮（絕育）？結紮後要注意什麼？",
+                    a: "一般小型犬約在 6～8 個月齡、中大型犬則依骨骼發育狀況（通常約 10 個月～1 歲半）與獸醫師討論最適合的時機。結紮能有效預防子宮蓄膿、乳腺腫瘤與攝護腺疾病；術後記得幫牠戴好頭套 7～10 天防止舔咬傷口，且因為代謝變慢，之後要適度調整飼料熱量與維持運動，避免變成小胖狗喔。",
+                    qEn: "When is the best time to spay/neuter my dog, and what post-op care is needed?",
+                    aEn: "Small breeds are typically spayed/neutered around 6–8 months, while medium/large breeds wait until 10–18 months depending on bone growth—discuss timing with your vet. Spaying/neutering prevents pyometra, mammary tumors, and prostate issues. Keep an e-collar on for 7–10 days post-surgery and adjust calorie intake afterward as metabolism slows."
+                },
+                {
+                    q: "30. Q：夏天帶狗狗出門散步，如何預防中暑與肉墊燙傷？",
+                    a: "狗狗主要靠喘氣和腳掌散熱，非常怕熱。夏天請避開上午 10 點到下午 4 點的高溫時段，改在清晨或太陽下山後散步；出門前可以用「手背貼柏油路 5 秒測試法」，連手背都覺得燙的話，路面就會燙傷狗狗的肉墊。散步時記得隨身帶水，若發現牠大口急喘、舌頭發紫或腳步不穩，要立刻移到陰涼處降溫並盡快就醫。",
+                    qEn: "How do I prevent heatstroke and burned paw pads on summer walks?",
+                    aEn: "Dogs cool down mainly by panting and through paw pads. Avoid walks between 10 AM and 4 PM—walk early morning or after sunset instead. Test asphalt with the back of your hand for 5 seconds; if it's too hot for you, it will burn their pads. Always bring water, and if you see heavy panting, purple tongue, or wobbling, cool them in the shade immediately and rush to a vet."
+                }
             ]
         };
 
         function showFaqCategory(catKey, btn) {
+            if (catKey) currentFaqCategory = catKey;
             if (btn) {
                 document.querySelectorAll('.faq-cat-btn').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
             }
             const container = document.getElementById('faqCategoryContent');
             if (!container) return;
-            const items = faqCategories[catKey] || [];
-            container.innerHTML = items.map(item => `
+            const lang = localStorage.getItem('dogCareLang') || 'en';
+            const items = faqCategories[currentFaqCategory] || [];
+            container.innerHTML = items.map(item => {
+                const question = lang === 'en' ? item.qEn : item.q.replace(/^\d+\.\s*Q：/, '');
+                const answer = lang === 'en' ? item.aEn : item.a;
+                return `
             <details>
-                <summary>${item.q.replace(/^\d+\.\s*Q：/, '')}</summary>
-                <div class="faq-content">${item.a}</div>
+                <summary>${question}</summary>
+                <div class="faq-content">${answer}</div>
             </details>
-        `).join('');
+        `;
+            }).join('');
         }
 
         const vetDistrictMap = {
