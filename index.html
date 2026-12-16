@@ -85,7 +85,7 @@
             flex-grow: 1;
         }
         .info-field label { display: block; font-size: 0.8rem; color: #7a5a58; font-weight: 700; }
-        .info-field input { width: 100%; border: 1px solid #ffe5df; padding: 10px; border-radius: 10px; font-family: 'Poppins'; }
+        .info-field input { width: 100%; box-sizing: border-box; border: 1px solid #ffe5df; padding: 10px; border-radius: 10px; font-family: 'Poppins'; }
         .checklist-item {
             display: flex;
             align-items: center;
@@ -130,7 +130,7 @@
         .calc-box { background: white; padding: 25px; border-radius: 20px; border: 1px solid #ffe5df; text-align: center; }
         .calc-display { background: #7a5a58; color: white; padding: 15px; border-radius: 12px; margin-top: 15px; font-size: 1.2rem; font-weight: 700; }
         .logger-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-        textarea.auto-save { width: 100%; height: 120px; border: 1px solid #ffe5df; border-radius: 15px; padding: 15px; font-family: 'Poppins'; resize: none; }
+        textarea.auto-save { width: 100%; box-sizing: border-box; height: 120px; border: 1px solid #ffe5df; border-radius: 15px; padding: 15px; font-family: 'Poppins'; resize: none; }
 
         @media print {
             .admin-controls, .subtitle-note, input[type="checkbox"] { display: none !important; }
