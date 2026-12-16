@@ -213,8 +213,18 @@
         }
         .checklist-text { flex: 1; }
         .checklist-list { list-style: none; padding-left: 0; margin: 6px 0 0 0; }
-        .checklist-list li { margin-bottom: 4px; }
-        .checklist-list li::before { content: "🦴 "; }
+        .checklist-list li { position: relative; padding-left: 24px; margin-bottom: 6px; }
+        .checklist-list li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            background-color: #7a5a58;
+            -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20.5 7.5a2.5 2.5 0 0 0-4.2-1.8L15 7H9L7.7 5.7a2.5 2.5 0 1 0-3.5 3.5L5.5 10.5v3l-1.3 1.3a2.5 2.5 0 1 0 3.5 3.5L9 17h6l1.3 1.3a2.5 2.5 0 1 0 3.5-3.5L18.5 13.5v-3l1.3-1.3c.4-.5.7-1.1.7-1.7z'/%3E%3C/svg%3E") no-repeat center / contain;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20.5 7.5a2.5 2.5 0 0 0-4.2-1.8L15 7H9L7.7 5.7a2.5 2.5 0 1 0-3.5 3.5L5.5 10.5v3l-1.3 1.3a2.5 2.5 0 1 0 3.5 3.5L9 17h6l1.3 1.3a2.5 2.5 0 1 0 3.5-3.5L18.5 13.5v-3l1.3-1.3c.4-.5.7-1.1.7-1.7z'/%3E%3C/svg%3E") no-repeat center / contain;
+        }
         .checklist-text strong {
             color: #7a5a58;
             font-size: 1.6rem;
@@ -383,10 +393,11 @@
                 <tr><th data-i18n="thType">Dog Type</th><th data-i18n="thExercise">Exercise</th><th data-i18n="thTips">Tips</th><th data-i18n="thSleep">Sleep</th><th data-i18n="thFocus">Focus</th></tr>
             </thead>
             <tbody>
-                <tr><td data-i18n="tr1c1">High Energy</td><td data-i18n="tr1c2">1.5 - 2+ Hours</td><td data-i18n="tr1c3">Jogging, agility.</td><td data-i18n="tr1c4">12-14 Hours</td><td data-i18n="tr1c5">Quiet space.</td></tr>
-                <tr><td data-i18n="tr2c1">Mid Energy</td><td data-i18n="tr2c2">45 - 60 Mins</td><td data-i18n="tr2c3">Leisurely walks.</td><td data-i18n="tr2c4">12-14 Hours</td><td data-i18n="tr2c5">Quiet environment.</td></tr>
-                <tr><td data-i18n="tr3c1">Puppy</td><td data-i18n="tr3c2">Short bursts</td><td data-i18n="tr3c3">Socialization.</td><td data-i18n="tr3c4">18-20 Hours</td><td data-i18n="tr3c5">Growth stability.</td></tr>
-                <tr><td data-i18n="tr4c1">Senior</td><td data-i18n="tr4c2">30 - 45 Mins</td><td data-i18n="tr4c3">Gentle massage.</td><td data-i18n="tr4c4">16-18 Hours</td><td data-i18n="tr4c5">Joint support.</td></tr>
+                <tr><td data-i18n="tr1c1">High Energy</td><td data-i18n="tr1c2">1.5 - 2+ Hours</td><td data-i18n-html="tr1c3">Jogging, agility.</td><td data-i18n="tr1c4">12-14 Hours</td><td data-i18n-html="tr1c5">Quiet space.</td></tr>
+                <tr><td data-i18n="tr2c1">Mid Energy</td><td data-i18n="tr2c2">45 - 60 Mins</td><td data-i18n-html="tr2c3">Leisurely walks.</td><td data-i18n="tr2c4">12-14 Hours</td><td data-i18n-html="tr2c5">Quiet environment.</td></tr>
+                <tr><td data-i18n="trLowc1">Low Energy / Small</td><td data-i18n="trLowc2">20 - 40 Mins</td><td data-i18n-html="trLowc3">Light walks, treasure hunt.</td><td data-i18n="trLowc4">12-14 Hours</td><td data-i18n-html="trLowc5">Avoid heat, keep warm.</td></tr>
+                <tr><td data-i18n="tr3c1">Puppy</td><td data-i18n="tr3c2">Short bursts</td><td data-i18n-html="tr3c3">Socialization.</td><td data-i18n="tr3c4">18-20 Hours</td><td data-i18n-html="tr3c5">Growth stability.</td></tr>
+                <tr><td data-i18n="tr4c1">Senior</td><td data-i18n="tr4c2">30 - 45 Mins</td><td data-i18n-html="tr4c3">Gentle massage.</td><td data-i18n="tr4c4">16-18 Hours</td><td data-i18n-html="tr4c5">Joint support.</td></tr>
             </tbody>
         </table>
     </div>
@@ -546,6 +557,7 @@
             thFocus: "Focus",
             tr1c1: "High Energy", tr1c2: "1.5 - 2+ Hours", tr1c3: "Jogging, agility.", tr1c4: "12-14 Hours", tr1c5: "Quiet space.",
             tr2c1: "Mid Energy", tr2c2: "45 - 60 Mins", tr2c3: "Leisurely walks.", tr2c4: "12-14 Hours", tr2c5: "Quiet environment.",
+            trLowc1: "Low Energy / Small", trLowc2: "20 - 40 Mins", trLowc3: "Light walks, treasure hunt, gentle toys.", trLowc4: "12-14 Hours", trLowc5: "Avoid heat for flat-faced breeds; keep warm.",
             tr3c1: "Puppy", tr3c2: "Short bursts", tr3c3: "Socialization.", tr3c4: "18-20 Hours", tr3c5: "Growth stability.",
             tr4c1: "Senior", tr4c2: "30 - 45 Mins", tr4c3: "Gentle massage.", tr4c4: "16-18 Hours", tr4c5: "Joint support.",
             kibbleTitle: "Kibble Calculator",
@@ -613,17 +625,18 @@
             chk3Title: "🧼 清潔與衛生用品",
             chk3Desc: `<ul class="checklist-list"><li>尿布墊和便盆（帶網格的便盆防止幼犬撕咬尿布墊）</li><li>寵物專用濕紙巾</li><li>寵物洗毛精</li><li>吸水毛巾</li><li>除臭清潔劑（避免狗狗在同一處重複亂尿）</li><li>指甲剪與美容剪刀（依毛毛長短挑選針梳或排梳；指甲剪附安全擋片）</li></ul>`,
             chk4Title: "🏥 醫療準備",
-            chk4Desc: `<ul class="checklist-list"><li>查詢離家最近 24 小時獸醫院的電話與地址，以及準備堅固的外出籠。</li><li>適應 7～10 天後進行初次健檢項目（包含基礎理學檢查、糞便寄生蟲檢查，以及傳染病快篩）</li><li>提供前預防注射手冊、驅蟲紀錄或晶片資料帶給獸醫師評估</li><li>植入晶片與寵物登記</li><li>每年施打狂犬病疫苗</li><li>狗狗若六個月以上由獸醫評估絕育</li></ul>`,
+            chk4Desc: `<ul class="checklist-list"><li>查詢離家最近 24 小時獸醫院的電話與地址，以及準備堅固的外出籠。</li><li>適應 7～10 天後健康檢查（基礎理學檢查、糞便寄生蟲檢查、傳染病快篩）</li><li>提供前預防注射手冊、驅蟲紀錄或晶片資料帶給獸醫師評估</li><li>植入晶片與寵物登記</li><li>每年施打狂犬病疫苗</li><li>狗狗若六個月以上由獸醫評估絕育</li></ul>`,
             exerciseTitle: "運動與休息指南",
             thType: "狗狗類型",
             thExercise: "運動時間",
             thTips: "建議方式",
             thSleep: "睡眠時間",
             thFocus: "照護重點",
-            tr1c1: "高能量犬種", tr1c2: "1.5 - 2 小時以上", tr1c3: "慢跑、敏捷訓練。", tr1c4: "12-14 小時", tr1c5: "安靜的休息空間。",
-            tr2c1: "中能量犬種", tr2c2: "45 - 60 分鐘", tr2c3: "悠閒散步。", tr2c4: "12-14 小時", tr2c5: "安靜的環境。",
-            tr3c1: "幼犬", tr3c2: "短時間多次", tr3c3: "社會化訓練。", tr3c4: "18-20 小時", tr3c5: "穩定成長發育。",
-            tr4c1: "高齡犬", tr4c2: "30 - 45 分鐘", tr4c3: "溫和按摩。", tr4c4: "16-18 小時", tr4c5: "關節保養與支撐。",
+            tr1c1: "高能量犬種", tr1c2: "1.5 - 2 小時以上", tr1c3: "慢跑、飛盤、撿球遊戲、游泳、敏捷訓練、服從指令、藏食嗅聞遊戲", tr1c4: "12-14 小時", tr1c5: "提供安靜、不受打擾的休息空間，避免過度興奮無法入睡<br>運動後補充水分，並檢查腳掌肉墊是否磨損",
+            tr2c1: "中能量犬種", tr2c2: "45 - 60 分鐘", tr2c3: "散步、快走、嗅聞、拉扯玩具、益智漏食玩具、基礎定點與召回訓練", tr2c4: "12-14 小時", tr2c5: "短腿犬種減少上下樓梯和跳躍，保護脊椎與關節",
+            trLowc1: "低能量／小型犬", trLowc2: "20 - 40 分鐘", trLowc3: "輕鬆散步、尋寶遊戲、輕量互動玩具，避免高強度奔跑或追逐", trLowc4: "12-14 小時", trLowc5: "短吻犬散熱能力比較差，不要在炎熱天氣外出，避免中暑與呼吸急促<br>體型小易失溫，休息區域需注意保暖",
+            tr3c1: "幼犬", tr3c2: "短時間多次", tr3c3: "社會化訓練：接觸不同聲音、材質、人類與已打完疫苗的狗狗<br>籠內訓練、定點如廁、咬合力控制", tr3c4: "18-20 小時", tr3c5: "骨骼還在生長，避免爬樓梯、跳沙發或長距離跑步<br>睡眠時會分泌生長激素，睡覺時不要隨意吵醒",
+            tr4c1: "高齡犬", tr4c2: "30 - 45 分鐘", tr4c3: "慢慢散步、嗅聞探索維持大腦活絡、每日肌肉按摩、關節被動伸展", tr4c4: "16-18 小時", tr4c5: "選擇具備支撐力的床墊，減輕關節壓迫<br>地板鋪設防滑墊，食碗與水碗可適當墊高減少頸椎負擔",
             kibbleTitle: "飼料計算機",
             kibbleDesc: "依據狗狗檔案填寫的體重計算",
             kibbleNote: "（預估每 1 公斤體重約需 12 克）",
