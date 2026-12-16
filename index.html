@@ -237,42 +237,57 @@
 
         .floating-nav {
             position: fixed;
-            left: 16px;
+            left: 8px;
             top: 50%;
             transform: translateY(-50%);
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-            border: 2px solid rgba(255, 229, 223, 0.9);
-            border-radius: 22px;
-            padding: 14px 12px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+            width: 214px;
+            box-sizing: border-box;
+            padding: 54px 32px;
             z-index: 100;
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 4px;
         }
+
+        .floating-nav-bone {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            overflow: visible;
+            filter: drop-shadow(0 8px 20px rgba(122, 90, 88, 0.10));
+        }
+
         .header-dog-head {
-            width: 120px;
-            height: 120px;
+            width: 330px;
+            max-width: 85vw;
+            height: auto;
             object-fit: contain;
-            margin: 0 auto -15px auto;
+            margin: 0 auto -12px auto;
             display: block;
             pointer-events: none;
-            mix-blend-mode: multiply;
         }
+
         .floating-nav a {
             text-decoration: none;
             color: #7a5a58;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
+            line-height: 1.3;
             font-weight: 700;
-            padding: 6px 10px;
-            border-radius: 12px;
-            white-space: nowrap;
+            padding: 6px 8px;
+            border-radius: 10px;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
             transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .floating-nav a i {
+            flex-shrink: 0;
+            width: 14px;
+            text-align: center;
         }
 
         .floating-nav a:hover {
@@ -749,6 +764,7 @@
 
             .admin-controls,
             .lang-switcher,
+            .floating-nav,
             .subtitle-note,
             input[type="checkbox"] {
                 display: none !important;
@@ -962,7 +978,12 @@
 
 <body>
 
-    <nav class="floating-nav" aria-label="Quick Navigation">
+    <nav class="floating-nav" id="floatingNav" aria-label="Quick Navigation">
+        <svg class="floating-nav-bone" id="floatingNavBone" viewBox="0 0 214 490" preserveAspectRatio="none" aria-hidden="true">
+            <path id="floatingNavBonePath"
+                d="M 107,32 C 125,32 140,5 166,5 C 192,5 210,23 210,44 C 210,66 188,72 188,88 L 188,402 C 188,418 210,424 210,446 C 210,467 192,485 166,485 C 140,485 125,458 107,458 C 89,458 74,485 48,485 C 22,485 4,467 4,446 C 4,424 26,418 26,402 L 26,88 C 26,72 4,66 4,44 C 4,23 22,5 48,5 C 74,5 89,32 107,32 Z"
+                fill="rgba(255, 255, 255, 0.78)" stroke="rgba(255, 229, 223, 0.95)" stroke-width="2.5" />
+        </svg>
         <a href="#sec-profile"><i class="fa-solid fa-dog"></i> <span data-i18n="profileTitle">狗狗檔案</span></a>
         <a href="#sec-checklist"><i class="fa-solid fa-list-check"></i> <span data-i18n="checklistTitle">必備清單</span></a>
         <a href="#sec-medical"><i class="fa-solid fa-kit-medical"></i> <span data-i18n="medCareTitle">醫療與照顧</span></a>
@@ -994,7 +1015,7 @@
             </div>
         </div>
 
-        <canvas id="dogHeadCanvas" class="header-dog-head"></canvas>
+        <img src="S__172408850_head.png" alt="Dog" class="header-dog-head">
     <h1 data-i18n="mainTitle">🐾 Dog Care SOP</h1>
         <span class="author" data-i18n="author">made by Poppy H.</span>
 
@@ -2017,6 +2038,40 @@
             updateRoutineTitle();
             renderHealthHistory();
             highlightDewormRow();
+            requestAnimationFrame(updateFloatingBoneBg);
+        }
+
+        function updateFloatingBoneBg() {
+            const nav = document.getElementById('floatingNav');
+            const svg = document.getElementById('floatingNavBone');
+            const path = document.getElementById('floatingNavBonePath');
+            if (!nav || !svg || !path) return;
+            const W = nav.offsetWidth || 214;
+            const H = nav.offsetHeight || 490;
+            if (W < 50 || H < 120) return;
+            const cx = W / 2;
+            const xL = 4, xR = W - 4;
+            const sL = 26, sR = W - 26;
+            const pL = sL + 22, pR = sR - 22;
+            const yTop = 88, yBot = H - 88;
+            svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+            path.setAttribute('d', [
+                `M ${cx},32`,
+                `C ${cx + 18},32 ${pR - 26},5 ${pR},5`,
+                `C ${pR + 26},5 ${xR},23 ${xR},44`,
+                `C ${xR},66 ${sR},72 ${sR},${yTop}`,
+                `L ${sR},${yBot}`,
+                `C ${sR},${H - 72} ${xR},${H - 66} ${xR},${H - 44}`,
+                `C ${xR},${H - 23} ${pR + 26},${H - 5} ${pR},${H - 5}`,
+                `C ${pR - 26},${H - 5} ${cx + 18},${H - 32} ${cx},${H - 32}`,
+                `C ${cx - 18},${H - 32} ${pL + 26},${H - 5} ${pL},${H - 5}`,
+                `C ${pL - 26},${H - 5} ${xL},${H - 23} ${xL},${H - 44}`,
+                `C ${xL},${H - 66} ${sL},${H - 72} ${sL},${yBot}`,
+                `L ${sL},${yTop}`,
+                `C ${sL},72 ${xL},66 ${xL},44`,
+                `C ${xL},23 ${pL - 26},5 ${pL},5`,
+                `C ${pL + 26},5 ${cx - 18},32 ${cx},32 Z`
+            ].join(' '));
         }
 
         function updateRoutineTitle() {
@@ -2463,51 +2518,10 @@
         };
 
         window.addEventListener('DOMContentLoaded', () => {
-        initStorage();
-        const canvas = document.getElementById('dogHeadCanvas');
-        if (canvas) {
-            const ctx = canvas.getContext('2d');
-            const img = new Image();
-            img.onload = () => {
-                const w = 220, h = 220;
-                canvas.width = w;
-                canvas.height = h;
-                ctx.drawImage(img, 0, 0, w, h);
-                const imgData = ctx.getImageData(0, 0, w, h);
-                const d = imgData.data;
-                const visited = new Uint8Array(w * h);
-                const q = new Int32Array(w * h * 8);
-                let head = 0, tail = 0;
-                for (let x = 0; x < w; x++) {
-                    q[tail++] = x; q[tail++] = 0;
-                    q[tail++] = x; q[tail++] = h - 1;
-                }
-                for (let y = 0; y < h; y++) {
-                    q[tail++] = 0; q[tail++] = y;
-                    q[tail++] = w - 1; q[tail++] = y;
-                }
-                while (head < tail) {
-                    const x = q[head++];
-                    const y = q[head++];
-                    if (x < 0 || x >= w || y < 0 || y >= h) continue;
-                    const idx = y * w + x;
-                    if (visited[idx]) continue;
-                    visited[idx] = 1;
-                    const p = idx * 4;
-                    const r = d[p], g = d[p + 1], b = d[p + 2];
-                    if (r > 200 && g > 200 && b > 200 && (Math.max(r, g, b) - Math.min(r, g, b)) < 30) {
-                        d[p + 3] = 0;
-                        q[tail++] = x + 1; q[tail++] = y;
-                        q[tail++] = x - 1; q[tail++] = y;
-                        q[tail++] = x; q[tail++] = y + 1;
-                        q[tail++] = x; q[tail++] = y - 1;
-                    }
-                }
-                ctx.putImageData(imgData, 0, 0);
-            };
-            img.src = 'S__172408850_head.jpg';
-        }
-    });
+            initStorage();
+            updateFloatingBoneBg();
+        });
+        window.addEventListener('resize', updateFloatingBoneBg);
     </script>
 
 </body>
