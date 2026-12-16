@@ -185,6 +185,9 @@
             padding: 6px 10px;
             border-radius: 10px;
             white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
             transition: background 0.2s ease, color 0.2s ease;
         }
         .floating-nav a:hover {
@@ -601,16 +604,17 @@
 <body>
 
 <nav class="floating-nav" aria-label="Quick Navigation">
-    <a href="#sec-profile" data-i18n="navProfile">🐶 狗狗檔案</a>
-    <a href="#sec-checklist" data-i18n="navChecklist">📋 必備清單</a>
-    <a href="#sec-medical" data-i18n="navMedical">🏥 醫療與照顧</a>
-    <a href="#sec-exercise" data-i18n="navExercise">🦮 活動與休息</a>
-    <a href="#sec-calc" data-i18n="navCalc">🥣 飲食與看診</a>
-    <a href="#sec-deworm" data-i18n="navDeworm">💊 驅蟲藥表</a>
-    <a href="#sec-training" data-i18n="navTraining">🎓 基礎訓練</a>
-    <a href="#sec-faq" data-i18n="navFaq">❓ 常見問答</a>
-    <a href="#sec-logs" data-i18n="navLogs">📝 日常管理</a>
-    <a href="#routineSection" data-i18n="navRoutine">📅 每日作息</a>
+    <a href="#sec-profile"><i class="fa-solid fa-dog"></i> <span data-i18n="profileTitle">狗狗檔案</span></a>
+    <a href="#sec-checklist"><i class="fa-solid fa-list-check"></i> <span data-i18n="checklistTitle">必備清單</span></a>
+    <a href="#sec-medical"><i class="fa-solid fa-kit-medical"></i> <span data-i18n="medCareTitle">醫療與照顧</span></a>
+    <a href="#sec-exercise"><i class="fa-solid fa-person-running"></i> <span data-i18n="exerciseTitle">活動量與休息時間</span></a>
+    <a href="#sec-calc"><i class="fa-solid fa-bowl-food"></i> <span data-i18n="kibbleTitle">飲食計算機</span></a>
+    <a href="#sec-calc"><i class="fa-solid fa-notes-medical"></i> <span data-i18n="healthTitle">驅蟲 / 看診紀錄</span></a>
+    <a href="#sec-deworm"><i class="fa-solid fa-pills"></i> <span data-i18n="dewormTableTitle">狗狗驅蟲藥</span></a>
+    <a href="#sec-training"><i class="fa-solid fa-graduation-cap"></i> <span data-i18n="trainingTitle">基礎訓練小技巧</span></a>
+    <a href="#sec-faq"><i class="fa-solid fa-circle-question"></i> <span data-i18n="faqTitle">常見問答 Q&A</span></a>
+    <a href="#sec-logs"><i class="fa-solid fa-clipboard-list"></i> <span data-i18n="logsTitle">日常管理紀錄</span></a>
+    <a href="#routineSection"><i class="fa-solid fa-calendar-days"></i> <span data-i18n="routineTitle">每日作息表</span></a>
 </nav>
 
 <div class="container">
