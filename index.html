@@ -597,18 +597,28 @@
             <div>
                 <h4 style="color: #7a5a58; margin-bottom: 10px;"><i class="fa-solid fa-wallet"></i> <span data-i18n="expTitle">Expenses Tracker</span></h4>
                 <textarea id="log-exp" class="auto-save" data-i18n-placeholder="phExp" placeholder="May 12: Kibble $50&#10;May 15: Toys $20..."></textarea>
+                <div class="health-actions" style="margin-top: 10px;">
+                    <button type="button" class="btn-health btn-health-save" onclick="saveFieldWithFeedback('log-exp', this)"><i class="fa-solid fa-floppy-disk"></i> <span data-i18n="btnSave">Save</span></button>
+                </div>
             </div>
             <div>
                 <h4 style="color: #7a5a58; margin-bottom: 10px;"><i class="fa-solid fa-chart-line"></i> <span data-i18n="weightTrendTitle">Weight Trend</span></h4>
                 <textarea id="log-weight" class="auto-save" data-i18n-placeholder="phWeightTrend" placeholder="Week 1: 5.0kg&#10;Week 2: 5.2kg..."></textarea>
+                <div class="health-actions" style="margin-top: 10px;">
+                    <button type="button" class="btn-health btn-health-save" onclick="saveFieldWithFeedback('log-weight', this)"><i class="fa-solid fa-floppy-disk"></i> <span data-i18n="btnSave">Save</span></button>
+                </div>
             </div>
         </div>
     </div>
 
     <div class="section-box">
         <h2 data-i18n="routineTitle">Daily Routine</h2>
-        <span class="subtitle-note" data-i18n="routineNote">Try planning a daily routine with your fur baby!😊</span>
+        <span class="subtitle-note" style="font-size: 0.9rem; font-weight: 400; color: #7a5a58;" data-i18n="routineNote">Try planning a daily routine with your fur baby!😊</span>
         <div class="routine-grid" id="routineGrid"></div>
+        <div class="health-actions admin-controls" style="margin-top: 20px; max-width: 400px; margin-left: auto; margin-right: auto;">
+            <button type="button" class="btn-health btn-health-save" onclick="saveRoutineWithFeedback(this)"><i class="fa-solid fa-floppy-disk"></i> <span data-i18n="btnSave">Save</span></button>
+            <button type="button" class="btn-health btn-health-view" onclick="window.print()"><i class="fa-solid fa-print"></i> <span data-i18n="btnPrintSimple">Print</span></button>
+        </div>
     </div>
 </div>
 
@@ -696,6 +706,8 @@
             optSelectBrand: "Select Brand...",
             lblDewormBrand: "Deworming Med",
             btnSaveHealth: "Save",
+            btnSave: "Save",
+            btnPrintSimple: "Print",
             btnViewHealth: "View History",
             healthSavedMsg: "Saved!",
             healthEmptyMsg: "No saved records yet.",
@@ -797,6 +809,8 @@
             optSelectBrand: "選擇品牌名稱...",
             lblDewormBrand: "驅蟲藥品牌",
             btnSaveHealth: "儲存",
+            btnSave: "儲存",
+            btnPrintSimple: "列印",
             btnViewHealth: "查看紀錄",
             healthSavedMsg: "已儲存！",
             healthEmptyMsg: "目前尚無已儲存的紀錄。",
@@ -813,7 +827,7 @@
             dewormLegend: `<span class="status-icon icon-check"></span>＝有效防護、<span class="status-icon icon-cross"></span>＝無效、<span class="status-icon icon-warn"></span>＝部分有效或有條件限制`,
             trainingTitle: "基礎訓練小技巧",
             train1Title: "定點上廁所",
-            train1Desc: `<ul class="checklist-list"><li>每 2 小時以及剛睡醒、吃飽後 15 分鐘、玩耍後帶去上廁所，成功後立即給予獎勵！</li><li>低頭繞圈嗅聞時，引導牠至尿布墊。</li><li>在正確位置上廁所，馬上給零食和稱讚；不小心尿在外面，不要打罵（打罵會讓牠以為排泄本身是錯的，而躲起來偷尿）。</li></ul>`,
+            train1Desc: `<ul class="checklist-list"><li>每 2 小時、剛睡醒、吃飽 15 分鐘後、玩耍後帶去上廁所。</li><li>繞圈嗅聞時，引導牠到尿布墊。</li><li>成功在正確位置上廁所給予獎勵！不小心尿在外面，不要打罵（會讓牠以為排泄是錯的，躲起來偷尿）。</li></ul>`,
             train2Title: "坐下",
             train2Desc: `<ul class="checklist-list"><li>將零食放在鼻前，慢慢往頭頂後方移動並給予稱讚！</li><li>屁股一碰到地板，立刻說「好棒」並餵食零食。</li><li>重複練習到牠每次都會跟著坐下，在動作開始前加入「坐下」口令。</li></ul>`,
             train3Title: "等待",
@@ -950,6 +964,31 @@
         if (currentBrand && filtered.some(b => b.name === currentBrand)) {
             brandSelect.value = currentBrand;
         }
+    }
+
+    function saveFieldWithFeedback(fieldId, btn) {
+        const el = document.getElementById(fieldId);
+        if (el) localStorage.setItem('dogData_' + fieldId, el.value);
+        const lang = localStorage.getItem('dogCareLang') || 'en';
+        const span = btn.querySelector('span');
+        span.textContent = translations[lang].healthSavedMsg;
+        setTimeout(() => {
+            const currentLang = localStorage.getItem('dogCareLang') || 'en';
+            span.textContent = translations[currentLang].btnSave;
+        }, 1200);
+    }
+
+    function saveRoutineWithFeedback(btn) {
+        document.querySelectorAll('.activity-input').forEach(el => {
+            localStorage.setItem('dogData_' + el.id, el.value);
+        });
+        const lang = localStorage.getItem('dogCareLang') || 'en';
+        const span = btn.querySelector('span');
+        span.textContent = translations[lang].healthSavedMsg;
+        setTimeout(() => {
+            const currentLang = localStorage.getItem('dogCareLang') || 'en';
+            span.textContent = translations[currentLang].btnSave;
+        }, 1200);
     }
 
     function saveHealthRecord() {
