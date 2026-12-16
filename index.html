@@ -259,6 +259,7 @@
             margin: 0 auto -15px auto;
             display: block;
             pointer-events: none;
+            mix-blend-mode: multiply;
         }
         .floating-nav a {
             text-decoration: none;
@@ -2475,7 +2476,7 @@
                 const imgData = ctx.getImageData(0, 0, w, h);
                 const d = imgData.data;
                 const visited = new Uint8Array(w * h);
-                const q = new Int32Array(w * h * 2);
+                const q = new Int32Array(w * h * 8);
                 let head = 0, tail = 0;
                 for (let x = 0; x < w; x++) {
                     q[tail++] = x; q[tail++] = 0;
