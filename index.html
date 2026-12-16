@@ -292,34 +292,28 @@
 
         .title-hero-row {
             text-align: center;
-            margin-top: 86px;
-        }
-
-        .title-hero-wrap {
-            position: relative;
-            display: inline-block;
+            margin-top: 56px;
         }
 
         .dog-mascot-badge {
-            position: absolute;
-            left: calc(100% + 4px);
-            bottom: 14px;
+            position: relative;
             display: inline-block;
+            margin: 0 auto -6px auto;
             pointer-events: none;
         }
 
         .dog-speech-bubble {
             position: absolute;
-            bottom: calc(100% - 14px);
-            left: 66%;
+            bottom: calc(100% - 22px);
+            left: 72%;
             background: white;
             color: #7a5a58;
             font-family: 'Fredoka', 'Poppins', sans-serif;
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 1.12rem;
             line-height: 1.2;
-            padding: 6px 14px;
-            border-radius: 18px;
+            padding: 7px 16px;
+            border-radius: 20px;
             border: 2.5px solid #7a5a58;
             box-shadow: 0 4px 12px rgba(122, 90, 88, 0.14);
             white-space: nowrap;
@@ -328,10 +322,10 @@
         .dog-speech-bubble::before {
             content: "";
             position: absolute;
-            bottom: -9px;
-            left: 16px;
+            bottom: -10px;
+            left: 18px;
             transform: skewX(-18deg);
-            border-width: 9px 7px 0 5px;
+            border-width: 10px 8px 0 5px;
             border-style: solid;
             border-color: #7a5a58 transparent transparent transparent;
         }
@@ -339,16 +333,16 @@
         .dog-speech-bubble::after {
             content: "";
             position: absolute;
-            bottom: -5.5px;
-            left: 17.5px;
+            bottom: -6px;
+            left: 19.5px;
             transform: skewX(-18deg);
-            border-width: 7px 5.5px 0 4px;
+            border-width: 8px 6px 0 4px;
             border-style: solid;
             border-color: white transparent transparent transparent;
         }
 
         .header-dog-head {
-            width: 108px;
+            width: 170px;
             height: auto;
             object-fit: contain;
             margin: 0;
@@ -1048,27 +1042,19 @@
             color: white;
         }
 
-        @media (max-width: 960px) {
+        @media (max-width: 768px) {
             .header-dog-head {
-                width: 78px;
+                width: 135px;
             }
             .dog-speech-bubble {
-                font-size: 0.85rem;
-                padding: 4px 10px;
-                left: 42%;
-                bottom: calc(100% - 10px);
-            }
-            .dog-mascot-badge {
-                left: auto;
-                right: 12px;
-                bottom: calc(100% - 8px);
+                font-size: 0.95rem;
+                padding: 5px 12px;
+                left: 66%;
+                bottom: calc(100% - 18px);
             }
             .title-hero-row {
-                margin-top: 112px;
+                margin-top: 48px;
             }
-        }
-
-        @media (max-width: 768px) {
             h1 {
                 font-size: 3.5rem;
             }
@@ -1130,13 +1116,11 @@
         </div>
 
         <div class="title-hero-row">
-            <div class="title-hero-wrap">
-                <h1 data-i18n="mainTitle">🐾 Dog Care SOP</h1>
-                <div class="dog-mascot-badge">
-                    <div class="dog-speech-bubble">Welcome!</div>
-                    <img src="S__172408850_head.png" alt="Dog" class="header-dog-head">
-                </div>
+            <div class="dog-mascot-badge">
+                <div class="dog-speech-bubble">Welcome!</div>
+                <img src="S__172408850_head.png" alt="Dog" class="header-dog-head">
             </div>
+            <h1 data-i18n="mainTitle">🐾 Dog Care SOP</h1>
         </div>
         <span class="author" data-i18n="author">made by Poppy H.</span>
 
