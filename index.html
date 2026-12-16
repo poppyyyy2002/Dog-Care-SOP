@@ -212,6 +212,9 @@
             margin-bottom: 50px;
         }
         .checklist-text { flex: 1; }
+        .checklist-list { list-style: none; padding-left: 0; margin: 6px 0 0 0; }
+        .checklist-list li { margin-bottom: 4px; }
+        .checklist-list li::before { content: "🦴 "; }
         .checklist-text strong {
             color: #7a5a58;
             font-size: 1.6rem;
@@ -346,28 +349,28 @@
         <div class="checklist-item">
             <div class="checklist-text">
                 <strong><input type="checkbox" id="c-1" class="auto-save"> <span data-i18n="chk1Title">🍴 Diet & Nutrition</span></strong>
-                <span data-i18n="chk1Desc">Puppy/Adult/Senior/Lactating kibble, stainless steel or ceramic food and water bowls. Please do not use gravity ball-style water bottles. For newborn or weak dogs, goat milk can be given appropriately for extra nutrition.</span>
+                <div data-i18n-html="chk1Desc"></div>
             </div>
             <img src="diet.jpg" alt="Diet" class="checklist-image">
         </div>
         <div class="checklist-item">
             <div class="checklist-text">
                 <strong><input type="checkbox" id="c-2" class="auto-save"> <span data-i18n="chk2Title">😴 Sleep & Security</span></strong>
-                <span data-i18n="chk2Desc">A comfortable bed or a pet-specific breathable cot. For dogs lacking security, use a playpen or a roofed kennel.</span>
+                <div data-i18n-html="chk2Desc"></div>
             </div>
             <img src="sleep.jpg" alt="Sleep" class="checklist-image">
         </div>
         <div class="checklist-item">
             <div class="checklist-text">
                 <strong><input type="checkbox" id="c-3" class="auto-save"> <span data-i18n="chk3Title">🧼 Hygiene Essentials</span></strong>
-                <span data-i18n="chk3Desc">Pet pee pads, poop bags, dog shampoo, nail clippers, and grooming scissors.</span>
+                <div data-i18n-html="chk3Desc"></div>
             </div>
             <img src="hygiene.jpg" alt="Hygiene" class="checklist-image">
         </div>
         <div class="checklist-item">
             <div class="checklist-text">
                 <strong><input type="checkbox" id="c-4" class="auto-save"> <span data-i18n="chk4Title">🏥 Medical Readiness</span></strong>
-                <span data-i18n="chk4Desc">Phone number and address of the nearest 24HR veterinary clinic, and a sturdy pet carrier.</span>
+                <div data-i18n-html="chk4Desc"></div>
             </div>
             <img src="medical.jpg" alt="Medical" class="checklist-image">
         </div>
@@ -528,13 +531,13 @@
             phWeight: "e.g. 5",
             checklistTitle: "Checklist",
             chk1Title: "🍴 Diet & Nutrition",
-            chk1Desc: "Puppy/Adult/Senior/Lactating kibble, stainless steel or ceramic food and water bowls. Please do not use gravity ball-style water bottles. For newborn or weak dogs, goat milk can be given appropriately for extra nutrition.",
+            chk1Desc: `<ul class="checklist-list"><li>Puppy/Adult/Senior/Lactating kibble, stainless steel or ceramic food and water bowls.</li><li>Please do not use gravity ball-style water bottles.</li><li>For newborn or weak dogs, goat milk can be given appropriately for extra nutrition.</li></ul>`,
             chk2Title: "😴 Sleep & Security",
-            chk2Desc: "A comfortable bed or a pet-specific breathable cot. For dogs lacking security, use a playpen or a roofed kennel.",
+            chk2Desc: `<ul class="checklist-list"><li>A comfortable bed or a pet-specific breathable cot.</li><li>For dogs lacking security, use a playpen or a roofed kennel.</li></ul>`,
             chk3Title: "🧼 Hygiene Essentials",
-            chk3Desc: "Pet pee pads, poop bags, dog shampoo, nail clippers, and grooming scissors.",
+            chk3Desc: `<ul class="checklist-list"><li>Pet pee pads, poop bags, dog shampoo, nail clippers, and grooming scissors.</li></ul>`,
             chk4Title: "🏥 Medical Readiness",
-            chk4Desc: "Phone number and address of the nearest 24HR veterinary clinic, and a sturdy pet carrier.",
+            chk4Desc: `<ul class="checklist-list"><li>Phone number and address of the nearest 24HR veterinary clinic, and a sturdy pet carrier.</li></ul>`,
             exerciseTitle: "Exercise & Rest Guide",
             thType: "Dog Type",
             thExercise: "Exercise",
@@ -604,13 +607,13 @@
             phWeight: "例如：5",
             checklistTitle: "必備清單",
             chk1Title: "🍴 食物",
-            chk1Desc: "食碗與水碗各一，選擇不鏽鋼或陶瓷材質，底部具止滑設計。原本吃的同品牌飼料，前 3 至 5 天避免換糧，降低腸胃不適風險。挑選成分單純、易剝小塊的肉乾或凍乾當作訓練用小零食。",
+            chk1Desc: `<ul class="checklist-list"><li>食碗與水碗各一（選擇不鏽鋼或陶瓷材質，底部有止滑）</li><li>原本吃的同品牌飼料，前 3 至 5 天避免換糧，降低腸胃不適</li><li>挑選成分單純、易剝小塊的肉乾或凍乾當作訓練用小零食</li></ul>`,
             chk2Title: "😴 睡眠與安全感",
-            chk2Desc: "舒適的睡墊，尺寸以狗狗能完全伸展身體為準。準備圍片或航空運輸籠，用於初期限制活動範圍、建立安全感及就醫外出。",
+            chk2Desc: `<ul class="checklist-list"><li>舒適的睡墊，尺寸以狗狗能完全伸展身體為準。</li><li>準備航空運輸籠、柵欄或圍片，限制狗狗活動範圍並建立安全感</li></ul>`,
             chk3Title: "🧼 清潔與衛生用品",
-            chk3Desc: "尿布墊和帶網格的尿盆、寵物專用濕紙巾、寵物洗毛精、吸水毛巾、指甲剪與美容剪刀。",
+            chk3Desc: `<ul class="checklist-list"><li>尿布墊和便盆（帶網格的便盆防止幼犬撕咬尿布墊）</li><li>寵物專用濕紙巾</li><li>寵物洗毛精</li><li>吸水毛巾</li><li>除臭清潔劑（避免狗狗在同一處重複亂尿）</li><li>指甲剪與美容剪刀（依毛毛長短挑選針梳或排梳；指甲剪附安全擋片）</li></ul>`,
             chk4Title: "🏥 醫療準備",
-            chk4Desc: "查詢離家最近 24 小時獸醫院的電話與地址，以及堅固的寵物外出籠。適應 7～10 天後進行初次健檢項目（包含基礎理學檢查、糞便寄生蟲檢查，以及傳染病快篩），如果前任飼主有提供預防注射手冊、驅蟲紀錄或晶片資料，記得一併帶給獸醫師評估。植入晶片與寵物登記，記得每年施打狂犬病疫苗，評估後進行絕育。",
+            chk4Desc: `<ul class="checklist-list"><li>查詢離家最近 24 小時獸醫院的電話與地址，以及準備堅固的外出籠。</li><li>適應 7～10 天後進行初次健檢項目（包含基礎理學檢查、糞便寄生蟲檢查，以及傳染病快篩）</li><li>提供前預防注射手冊、驅蟲紀錄或晶片資料帶給獸醫師評估</li><li>植入晶片與寵物登記</li><li>每年施打狂犬病疫苗</li><li>狗狗若六個月以上由獸醫評估絕育</li></ul>`,
             exerciseTitle: "運動與休息指南",
             thType: "狗狗類型",
             thExercise: "運動時間",
@@ -675,6 +678,10 @@
         document.querySelectorAll('[data-i18n]').forEach(el => {
             const key = el.getAttribute('data-i18n');
             if (dict[key] !== undefined) el.textContent = dict[key];
+        });
+        document.querySelectorAll('[data-i18n-html]').forEach(el => {
+            const key = el.getAttribute('data-i18n-html');
+            if (dict[key] !== undefined) el.innerHTML = dict[key];
         });
         document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
             const key = el.getAttribute('data-i18n-placeholder');
