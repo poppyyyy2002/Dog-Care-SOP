@@ -123,8 +123,9 @@
         .activity-input { border: none; outline: none; width: 100%; font-family: 'Poppins'; font-size: 0.95rem; }
 
         /* --- 2. 新功能擴充樣式 (不影響舊有樣式) --- */
-        .admin-controls { display: flex; gap: 15px; justify-content: center; margin-bottom: 30px; }
-        .btn-tool { padding: 12px 25px; border-radius: 50px; border: none; cursor: pointer; font-weight: 700; font-family: 'Poppins'; color: white; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .admin-controls { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+        .btn-tool { padding: 12px 25px; border-radius: 50px; border: none; cursor: pointer; font-weight: 700; font-size: 1rem; line-height: 1.2; font-family: 'Poppins', sans-serif; color: white; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; box-sizing: border-box; }
+        .btn-tool i { font-size: 1rem; }
         .btn-print { background: #5d688a; }
         .btn-emergency { background: #ef4444; }
         .calc-box { background: white; padding: 25px; border-radius: 20px; border: 1px solid #ffe5df; text-align: center; }
@@ -139,16 +140,15 @@
         }
         .top-actions {
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
             flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 10px;
+            gap: 15px;
+            margin-bottom: 30px;
         }
         .lang-switcher {
             display: flex;
             gap: 10px;
-            margin-left: auto;
         }
         .lang-btn {
             padding: 8px 22px;
