@@ -133,7 +133,7 @@
         }
         .video-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 15px;
         }
         .video-card {
@@ -321,11 +321,76 @@
             flex-direction: column;
             gap: 8px;
         }
+        .time-slot {
+            position: relative;
+        }
+        .time-dropdown-btn {
+            background: none;
+            border: none;
+            color: #7a5a58;
+            cursor: pointer;
+            padding: 4px 6px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+        }
+        .time-dropdown-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            background: white;
+            border: 1px solid #ffe5df;
+            border-radius: 10px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+            z-index: 20;
+            min-width: 120px;
+            overflow: hidden;
+        }
+        .time-dropdown-menu button {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 8px 12px;
+            border: none;
+            background: white;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+            color: #5d688a;
+            cursor: pointer;
+        }
+        .time-dropdown-menu button:hover {
+            background: #fff2ef;
+        }
+        .faq-cat-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 25px 0 15px 0;
+        }
+        .faq-cat-btn {
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 2px solid #5d688a;
+            background: white;
+            color: #5d688a;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .faq-cat-btn.active {
+            background: #5d688a;
+            color: white;
+        }
         .log-split {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
             align-items: stretch;
+            min-height: 135px;
         }
         @media (max-width: 768px) {
             .log-split { grid-template-columns: 1fr; }
@@ -594,6 +659,7 @@
 
     <div class="section-box">
         <h2 data-i18n="trainingTitle">Training Tips</h2>
+        <p class="section-subnote" data-i18n="trainingSubnote">The secret to living more smoothly with your dog. 😁</p>
         <div class="training-grid">
             <div class="training-tile"><i class="fa-solid fa-toilet"></i><h4 data-i18n="train1Title">Potty</h4><div data-i18n-html="train1Desc" style="text-align:left;"></div></div>
             <div class="training-tile"><i class="fa-solid fa-hand"></i><h4 data-i18n="train2Title">Sit</h4><div data-i18n-html="train2Desc" style="text-align:left;"></div></div>
@@ -617,6 +683,14 @@
                 <i class="fa-brands fa-youtube"></i>
                 <span data-i18n="vidCommand">Command Training</span>
             </a>
+            <a href="https://youtu.be/C-FM3wf2yEI?si=uKGbhaFmoQubVFAk" target="_blank" class="video-card">
+                <i class="fa-brands fa-youtube"></i>
+                <span data-i18n="vidLooseLeash">Loose Leash Walking</span>
+            </a>
+            <a href="https://youtu.be/iEBqCU5NhyM?si=NyPMxA2iV9Ck8hCL" target="_blank" class="video-card">
+                <i class="fa-brands fa-youtube"></i>
+                <span data-i18n="vidNoBiting">Stop Puppy Biting</span>
+            </a>
         </div>
     </div>
 
@@ -638,6 +712,14 @@
             <summary data-i18n="faq4Q">First vet visit check?</summary>
             <div class="faq-content" data-i18n="faq4A">Discuss vaccination schedules, flea/tick prevention, and deworming.</div>
         </details>
+        <div class="faq-cat-tabs" id="faqCatTabs">
+            <button type="button" class="faq-cat-btn active" onclick="showFaqCategory('diet', this)">一、飲食與營養管理</button>
+            <button type="button" class="faq-cat-btn" onclick="showFaqCategory('home', this)">二、居家適應與生活常規</button>
+            <button type="button" class="faq-cat-btn" onclick="showFaqCategory('behavior', this)">三、行為訓練與社會化</button>
+            <button type="button" class="faq-cat-btn" onclick="showFaqCategory('grooming', this)">四、日常清潔與美容護理</button>
+            <button type="button" class="faq-cat-btn" onclick="showFaqCategory('medical', this)">五、醫療保健與外出安全</button>
+        </div>
+        <div id="faqCategoryContent"></div>
     </div>
 
     <div class="section-box">
@@ -710,10 +792,31 @@
     function createSlot(time) {
         const div = document.createElement('div');
         div.className = 'time-slot';
-        // 加上 auto-save 類別與唯一的 ID 供存檔使用
-        div.innerHTML = `<span class="time-label">${time}</span><input type="text" id="time-${time.replace(':','')}" class="activity-input auto-save" placeholder="Plan activity...">`;
+        const id = `time-${time.replace(':','')}`;
+        div.innerHTML = `<span class="time-label">${time}</span><input type="text" id="${id}" class="activity-input auto-save" placeholder="Plan activity..."><button type="button" class="time-dropdown-btn" onclick="toggleTimeMenu(this, event)" title="選擇活動"><i class="fa-solid fa-chevron-down"></i></button><div class="time-dropdown-menu"><button type="button" onclick="selectTimeActivity('${id}', '吃飯 / Meal', this)">吃飯 / Meal</button><button type="button" onclick="selectTimeActivity('${id}', '散步 / Walk', this)">散步 / Walk</button><button type="button" onclick="selectTimeActivity('${id}', '上廁所 / Potty', this)">上廁所 / Potty</button><button type="button" onclick="selectTimeActivity('${id}', '玩耍 / Play', this)">玩耍 / Play</button><button type="button" onclick="selectTimeActivity('${id}', '訓練 / Training', this)">訓練 / Training</button><button type="button" onclick="selectTimeActivity('${id}', '睡覺 / Nap', this)">睡覺 / Nap</button><button type="button" onclick="selectTimeActivity('${id}', '清潔 / Grooming', this)">清潔 / Grooming</button></div>`;
         grid.appendChild(div);
     }
+
+    function toggleTimeMenu(btn, e) {
+        e.stopPropagation();
+        const menu = btn.nextElementSibling;
+        const isOpen = menu.style.display === 'block';
+        document.querySelectorAll('.time-dropdown-menu').forEach(m => m.style.display = 'none');
+        menu.style.display = isOpen ? 'none' : 'block';
+    }
+
+    function selectTimeActivity(inputId, val, btn) {
+        const input = document.getElementById(inputId);
+        if (input) {
+            input.value = val;
+            localStorage.setItem('dogData_' + inputId, val);
+        }
+        btn.parentElement.style.display = 'none';
+    }
+
+    document.addEventListener('click', () => {
+        document.querySelectorAll('.time-dropdown-menu').forEach(m => m.style.display = 'none');
+    });
 
     // 2. 新功能：餵食與飲水計算
     function updateFoodCalc() {
@@ -810,6 +913,7 @@
             dtColTape: "Tapeworm",
             dewormLegend: `<span class="status-icon icon-check"></span> = Effective, <span class="status-icon icon-cross"></span> = Ineffective, <span class="status-icon icon-warn"></span> = Partially Effective / Conditional`,
             trainingTitle: "Training Tips",
+            trainingSubnote: "The secret to living more smoothly with your dog. 😁",
             train1Title: "Potty",
             train1Desc: `<ul class="checklist-list"><li>Take your dog out every 2 hours, right after waking up, 15 mins after meals, and after play. Reward success!</li><li>When sniffing and circling, guide them to the pee pad.</li><li>Reward immediately for going in the right spot; never scold accidents (scolding teaches them to hide and pee).</li></ul>`,
             train2Title: "Sit",
@@ -821,6 +925,8 @@
             vidSocial: "Socialization Training",
             vidRecall: "Recall Training",
             vidCommand: "Command Training",
+            vidLooseLeash: "Loose Leash Walking",
+            vidNoBiting: "Stop Puppy Biting",
             faqTitle: "Common Q&A",
             faq1Q: "Toxic Foods for Dogs?",
             faq1A: "Avoid Chocolate, Grapes, Onions, Garlic, and Xylitol. They are extremely dangerous!",
@@ -831,7 +937,7 @@
             faq4Q: "First vet visit check?",
             faq4A: "Discuss vaccination schedules, flea/tick prevention, and deworming.",
             logsTitle: "Management Logs",
-            logsSubnote: "Good budgeting habits and tracking weight changes are also very important 🐷",
+            logsSubnote: "Record everything about your dog. 🐷",
             modeStructured: "Quick Form",
             modeFree: "Free Text",
             expCatKibble: "Kibble",
@@ -932,6 +1038,7 @@
             dtColTape: "絛蟲",
             dewormLegend: `<span class="status-icon icon-check"></span>＝有效防護、<span class="status-icon icon-cross"></span>＝無效、<span class="status-icon icon-warn"></span>＝部分有效或有條件限制`,
             trainingTitle: "基礎訓練小技巧",
+            trainingSubnote: "讓狗狗和你一起生活更順利的秘密。😁",
             train1Title: "定點上廁所",
             train1Desc: `<ul class="checklist-list"><li>每 2 小時、剛睡醒、吃飽 15 分鐘後、玩耍後帶去上廁所。</li><li>繞圈嗅聞時，引導牠到尿布墊。</li><li>成功在正確位置上廁所給予獎勵！不小心尿在外面，不要打罵（會讓牠以為排泄是錯的）。</li></ul>`,
             train2Title: "坐下",
@@ -943,6 +1050,8 @@
             vidSocial: "社會化訓練",
             vidRecall: "召回訓練",
             vidCommand: "指令訓練",
+            vidLooseLeash: "散步不爆衝",
+            vidNoBiting: "不咬手",
             faqTitle: "常見問答 Q&A",
             faq1Q: "哪些食物對狗狗有毒？",
             faq1A: "請避免巧克力、葡萄、洋蔥、大蒜與木糖醇，這些對狗狗極度危險！",
@@ -953,7 +1062,7 @@
             faq4Q: "第一次看獸醫要檢查什麼？",
             faq4A: "與獸醫討論疫苗接種時程、跳蚤／壁蝨預防以及體內外驅蟲計畫。",
             logsTitle: "日常管理紀錄",
-            logsSubnote: "擁有良好的理財習慣和記錄體重變化也是很重要的🐷",
+            logsSubnote: "紀錄下屬於狗狗的一切事物。🐷",
             modeStructured: "選項紀錄",
             modeFree: "自由輸入",
             expCatKibble: "飼料",
@@ -1253,6 +1362,65 @@
         reader.readAsDataURL(file);
     }
 
+    const faqCategories = {
+        diet: [
+            { q: "1. Q：狗狗剛到家都不吃飯、不喝水怎麼辦？", a: "剛來到陌生環境，狗狗難免會因為緊張而沒胃口，前 24 小時吃得比較少是很正常的。建議把碗放在安靜的角落，15～20 分鐘沒有吃就先收起來，下一餐再給，並維持牠原本習慣的飼料品牌。如果超過 24～48 小時仍然不吃不喝，或伴隨嘔吐、沒精神，再帶去請獸醫檢查。" },
+            { q: "2. Q：狗狗每天應該餵幾餐？餵食量怎麼抓？", a: "餐數會因為年齡慢慢調整：3 個月以下的幼犬建議一天分 3～4 餐；3～6 個月調整為 3 餐；6 個月以上就可以改為早晚各 1 餐（一天 2 餐）。份量先參考飼料袋背面的體重建議表，再觀察便便狀態調整——便便成形代表剛剛好，太軟可能是吃太多了。" },
+            { q: "3. Q：想幫狗狗換新飼料，可以直接全部換掉嗎？", a: "一下子全換容易讓腸胃不適或拉肚子，建議第 1～2 天用 75% 舊飼料混 25% 新飼料；第 3～4 天各半（50%：50%）；第 5～6 天改為 25% 舊飼料混 75% 新飼料；第 7 天再完全換成新飼料。" },
+            { q: "4. Q：人類吃的食物有哪些對狗狗有毒、需要特別避開？", a: "常見對狗狗有毒的食物有巧克力、可可、咖啡因飲品、洋蔥、蔥蒜類、葡萄、夏威夷豆、含木糖醇的食物，以及酒精。另外，煮熟的細骨頭會刺傷腸胃，重油重鹹的人類料理也會造成腎臟與胰臟負擔，不可以餵食！" },
+            { q: "5. Q：狗狗吃飯速度超級快、幾乎用吞的怎麼辦？", a: "吃太快會消化不良、嗆到咳嗽或嘔吐，大型深胸犬會增加胃扭轉風險。可以換成慢食碗或益智漏食玩具，拉長進食時間；如果家裡不只一隻狗狗，分開餵食也能減少牠們因為怕被搶食而狼吞虎嚥。" },
+            { q: "6. Q：狗狗總是挑食、只吃零食不吃正餐該如何改善？", a: "挑食是因為狗狗發現只要不吃飼料，就會有更好吃的零食或鮮食出現。確認狗狗活動正常、沒有生病，先暫停所有零食與配料，採定時定量制：放飯 15～20 分鐘後無論有沒有吃完都先收走，直到下一餐時間再提供，堅定地幫牠建立好好吃飯的習慣。" }
+        ],
+        home: [
+            { q: "7. Q：晚上睡覺關籠或待在柵欄裡時，狗狗一直叫、哭哭怎麼辦？", a: "剛離開原本環境的小狗，晚上獨處容易感到孤單和不安。這時候先不要一叫就立刻開門抱牠，牠會以為大叫就能把主人叫來。先確認牠不是想上廁所或肚子餓，把睡窩放在看得到你的地方增加安全感，等牠安靜下來時，給予讚美或小零食鼓勵。" },
+            { q: "8. Q：狗狗總是亂尿尿、不肯在尿布墊上廁所怎麼辦？", a: "亂尿通常是因為還沒建立氣味連結或活動空間太大。建議初期先縮小活動範圍，在牠剛睡醒、吃飽喝足後 15 分鐘或玩耍後，引導牠到尿布墊上；只要在正確位置排泄，1～2 秒內立刻給零食稱讚。如果不小心尿在外面，別責罵牠，安靜擦拭並用寵物專用清潔劑徹底除臭就好。" },
+            { q: "9. Q：只要出門上班或離開視線，狗狗就焦慮狂叫甚至拆家怎麼辦？", a: "這可能是分離焦慮或精力沒地方發洩。平時可以練習「出門動作減敏」（拿起鑰匙、穿鞋後不一定要出門，坐回沙發休息），出門前 10 分鐘與回家後 5 分鐘保持平靜，減少道別的離情依依；出門前留一個塞滿食物的耐咬玩具陪伴牠，並從離開幾分鐘開始慢慢拉長獨處時間。" },
+            { q: "10. Q：狗狗需要睡在床上嗎？還是睡自己的狗窩比較好？", a: "建議一開始先讓狗狗睡在自己的狗窩或圍片區，幫牠建立獨立安心的休息習慣。過早讓牠上床睡覺，容易讓部分狗狗產生護床行為，幼犬或小型犬半夜翻身跌落床下也有受傷風險；等生活規矩都穩定後，再依照你的生活習慣決定是否讓牠上床一起睡。" },
+            { q: "11. Q：家裡地板很滑，對狗狗的關節有影響嗎？", a: "磁磚或光滑木地板摩擦力不足，狗狗跑跳或起身時腳掌容易打滑，長期下來容易造成髖關節、膝關節異位與脊椎負擔。建議在牠最常走動與起臥的地方鋪設寵物防滑地墊或巧拼，並定期修剪腳底毛，讓肉墊能穩穩踩在地上。" },
+            { q: "12. Q：狗狗一天大概要睡幾個小時？睡覺時可以吵牠嗎？", a: "成犬每天平均需要 12～14 小時睡眠，幼犬與高齡犬更需要 16～20 小時（包含白天多次小睡）。充足的睡眠對幼犬發育和免疫力非常重要，當狗狗在窩裡熟睡時，盡量不要隨意摸醒牠或強行抱起，讓牠好好睡個安穩覺。" }
+        ],
+        behavior: [
+            { q: "13. Q：幼犬很愛咬手、咬褲管或啃家具該如何改善？", a: "幼犬在 3～6 個月換牙期牙齦會發癢，也習慣用嘴巴探索世界。當牠咬到你的手或衣服時，立刻停止動作、把手抽開並轉身不理牠 10～15 秒，讓牠明白「咬人就會失去好玩的互動」；等牠冷靜下來，再遞上耐咬玩具或磨牙潔牙骨，引導牠去咬正確的東西。" },
+            { q: "14. Q：出門散步時狗狗一直暴衝、拉著人跑怎麼辦？", a: "暴衝通常是因為剛出門太興奮、急著想去探索。散步時建議使用約 1.5～2 公尺的固定長度牽繩，只要牽繩一拉緊、狗狗往前衝，你就原地停下來變成「木頭人」，等牠回頭看你或牽繩放鬆後再繼續往前走，慢慢讓牠學會「不拉扯才能前進」。" },
+            { q: "15. Q：狗狗在門外有聲音或看到陌生人時一直叫，該如何制止？", a: "對著狗狗大喊「不要叫」往往會讓牠以為你也在跟著一起叫。你可以先拉上窗簾阻隔視線刺激，再用「坐下」或「找零食」等指令溫柔轉移牠的注意力；只要牠停下來把目光轉回你身上，就立刻給牠一個獎勵。" },
+            { q: "16. Q：狗狗出門散步時喜歡亂撿地上的東西吃，怎麼辦？", a: "戶外隨意撿食容易誤吞異物或毒物。散步時多留意前方路面，平時也可以在家練習「交換／吐出」遊戲：當狗狗嘴裡咬著玩具時，拿一塊更香的零食放在牠鼻前，等牠鬆口張嘴的瞬間說「放開」並給零食。千萬別伸手硬扳牠的嘴巴，以免讓牠緊張吞下去或誤傷手指。" },
+            { q: "17. Q：狗狗有「護食」行為（靠近食碗就低吼），該怎麼訓練？", a: "護食是因為害怕食物被搶走，千萬不要在牠吃飯時故意把碗拿走測試，這樣反而會加深牠的焦慮。溫和的做法是在牠吃飯經過旁邊時，順手往碗裡丟幾塊更好吃的肉乾或零食，讓牠把「主人靠近＝有額外加菜」連結起來，慢慢放下戒心。" },
+            { q: "18. Q：狗狗散步時遇到其他狗會過度興奮撲過去或害怕躲起來，怎麼辦？", a: "每隻狗狗的個性不同，不是每隻都喜歡近距離社交。遇到其他狗狗時，先幫牠拉開舒適的安全距離（例如過馬路或退到路旁）；只要牠能冷靜看著對方不吠叫也不撲跳，就立刻給零食鼓勵。不要強行把兩隻狗拉到面對面打招呼，尊重牠的步調才不會造成心理陰影。" }
+        ],
+        grooming: [
+            { q: "19. Q：多久需要幫狗狗洗一次澡？剛帶回家可以馬上洗嗎？", a: "狗狗的皮膚比人類薄、沒有汗腺，太常洗澡反而會洗掉保護皮膚的油脂。一般建議每 1～2 週洗一次澡即可（依體味與活動環境調整），並使用寵物專用洗毛精。剛回家建議先讓牠適應 7～10 天、打完疫苗後也要間隔一週再洗澡，避免抵抗力下降著涼。" },
+            { q: "20. Q：狗狗需要每天刷牙嗎？可以用人的牙膏嗎？", a: "狗狗吃完飯約 24～48 小時牙菌斑就會開始鈣化成牙結石，理想上建議每天睡前刷牙一次（至少每週 3～4 次），單靠潔牙骨很難清到牙齦溝。刷牙務必用寵物專用牙膏（人類牙膏含氟與起泡劑，吞下去會中毒），剛開始可以先用指套或紗布沾肉泥，讓牠慢慢習慣嘴巴被觸碰。" },
+            { q: "21. Q：幫狗狗剪指甲總是剪到流血或牠極力反抗怎麼辦？", a: "狗狗指甲裡面有血管（血線），淺色指甲對著光可以看到粉紅色血線，每次只需修剪白色尖端約 1～2 公釐；深色指甲則少量多次微修即可。平時可以常摸摸牠的腳掌並給零食減敏，如果牠真的很抗拒，先交給專業美容師處理，或靠每天在柏油路散步自然磨短指甲也沒問題。" },
+            { q: "22. Q：狗狗的耳朵多久要清一次？如何正確清潔？", a: "一般建議每 1～2 週檢查並清潔一次，垂耳犬耳道比較不透氣，需要更常留意。清潔時把寵物專用清耳液滴入耳道，輕柔按摩耳根約 20～30 秒讓耳垢軟化，放手讓牠自己甩出來後，再用棉花球或濕紙巾擦乾淨外耳廓就好；千萬不要用棉花棒深入耳道掏挖，以免推得更深或傷到耳膜。" },
+            { q: "23. Q：狗狗掉毛很嚴重是正常的嗎？日常該如何梳毛護理？", a: "雙層毛犬種（如柴犬、柯基、哈士奇）在春、秋換毛季會大量掉毛，這是正常的生理代謝。建議每天花 5～10 分鐘順著毛流梳毛，既能梳掉廢毛、增進感情，也能及早發現皮膚有沒有紅腫；長毛犬則需要每天梳開底層毛結，避免打結悶住皮膚。" },
+            { q: "24. Q：狗狗屁股在地上磨蹭（坐雪橇），是需要擠肛門腺嗎？", a: "狗狗肛門兩側有肛門腺，平時排便時會自然擠壓排出；如果累積太多沒排乾淨，牠就會用屁股磨地板止癢。小型犬比較容易有肛門腺阻塞問題，通常可每 2～4 週在洗澡前順便清理（可以請獸醫或美容師教你正確手法）；若頻繁磨屁股且伴隨紅腫或拉肚子，則要帶去給醫生檢查。" }
+        ],
+        medical: [
+            { q: "25. Q：幼犬在基礎疫苗還沒全部打完之前，完全不能帶出門嗎？", a: "幼犬 2～4 個月是寶貴的「社會化黃金期」，完全關在家裡長大後容易膽小怕生。在 3 劑核心疫苗還沒打完並產生完整抗體前，先別讓牠直接落地走路、接觸陌生狗狗或去草地與狗公園；但你可以用提籠或推車抱著牠出門散步，安全地認識車流、人群與外界聲音。" },
+            { q: "26. Q：怎麼判斷狗狗是不是生病了？有哪些需要立刻就醫的警訊？", a: "狗狗很會忍耐不舒服，平時要多留意「吃、喝、拉、撒、精神」這五個指標。如果出現超過 24 小時完全不吃不喝、精神極差躲在角落、頻繁嘔吐、水瀉或血便、呼吸急促費力、牙齦發白或發紫，或是疑似誤食異物與有毒食物，都是緊急警訊，請立刻帶牠去獸醫院。" },
+            { q: "27. Q：為什麼狗狗一直舔腳掌、抓耳朵或甩頭？", a: "一直舔腳掌可能是皮膚過敏、趾間炎、腳掌潮濕發霉，或是無聊焦慮的紓壓表現；而頻繁抓耳朵、甩頭、耳朵有異味或深褐色耳垢，則常見於耳疥蟲或外耳炎。建議先輕輕翻開腳掌和耳朵檢查是否有紅腫異味，並交由獸醫師診斷治療，不要自行擦人類的藥膏。" },
+            { q: "28. Q：心絲蟲和體外驅蟲藥需要每個月吃嗎？冬天蚊子少可以停藥嗎？", a: "台灣氣候溫暖潮濕，蚊子、跳蚤與壁蝨一年四季都很活躍，而且心絲蟲預防藥是「殺死過去 30 天內進入體內的幼蟲」，一旦中斷讓幼蟲長成成蟲，治療風險與花費都會高出許多，因此建議全年每個月按時驅蟲、不隨意停藥，給牠最完整的保護。" },
+            { q: "29. Q：什麼時候適合帶狗狗去結紮（絕育）？結紮後要注意什麼？", a: "一般小型犬約在 6～8 個月齡、中大型犬則依骨骼發育狀況（通常約 10 個月～1 歲半）與獸醫師討論最適合的時機。結紮能有效預防子宮蓄膿、乳腺腫瘤與攝護腺疾病；術後記得幫牠戴好頭套 7～10 天防止舔咬傷口，且因為代謝變慢，之後要適度調整飼料熱量與維持運動，避免變成小胖狗喔。" },
+            { q: "30. Q：夏天帶狗狗出門散步，如何預防中暑與肉墊燙傷？", a: "狗狗主要靠喘氣和腳掌散熱，非常怕熱。夏天請避開上午 10 點到下午 4 點的高溫時段，改在清晨或太陽下山後散步；出門前可以用「手背貼柏油路 5 秒測試法」，連手背都覺得燙的話，路面就會燙傷狗狗的肉墊。散步時記得隨身帶水，若發現牠大口急喘、舌頭發紫或腳步不穩，要立刻移到陰涼處降溫並盡快就醫。" }
+        ]
+    };
+
+    function showFaqCategory(catKey, btn) {
+        if (btn) {
+            document.querySelectorAll('.faq-cat-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+        const container = document.getElementById('faqCategoryContent');
+        if (!container) return;
+        const items = faqCategories[catKey] || [];
+        container.innerHTML = items.map(item => `
+            <details>
+                <summary>${item.q}</summary>
+                <div class="faq-content">${item.a}</div>
+            </details>
+        `).join('');
+    }
+
     // 4. 全自動存檔邏輯 (TPM 精華)
     const initStorage = () => {
         const savedPhoto = localStorage.getItem('dogData_p-photo');
@@ -1275,6 +1443,7 @@
         const savedLang = localStorage.getItem('dogCareLang') || 'en';
         setLanguage(savedLang);
         updateDewormBrands(localStorage.getItem('dogData_h-deworm-brand') || '');
+        showFaqCategory('diet');
     };
 
     window.addEventListener('DOMContentLoaded', initStorage);
