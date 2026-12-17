@@ -1586,22 +1586,68 @@
 
         <div class="section-box" id="sec-kibble-guide">
             <h2 data-i18n="kibbleGuideTitle">Dog Kibble Guide</h2>
-            <div style="overflow-x: auto;">
+            <p class="section-subnote" data-i18n="kibbleGuideNote">台灣市售進口狗飼料完整指南（排除台灣與中國品牌）</p>
+            <div class="faq-cat-tabs" style="margin-top: 0;">
+                <button type="button" class="faq-cat-btn active" onclick="showKibbleTab('byType', this)" data-i18n="kgTabType">依狗狗類型</button>
+                <button type="button" class="faq-cat-btn" onclick="showKibbleTab('byOrigin', this)" data-i18n="kgTabOrigin">依產地與品牌</button>
+                <button type="button" class="faq-cat-btn" onclick="showKibbleTab('byProcess', this)" data-i18n="kgTabProcess">依飼料型態／製程</button>
+            </div>
+            <div id="kibble-tab-byType" class="kibble-tab-panel" style="overflow-x: auto;">
                 <table class="exercise-table">
                     <thead>
                         <tr>
-                            <th data-i18n="kgColStage">Life Stage / Type</th>
-                            <th data-i18n="kgColFeature">Key Nutrition</th>
-                            <th data-i18n="kgColMeals">Daily Meals</th>
-                            <th data-i18n="kgColTips">Feeding Tips</th>
+                            <th style="white-space:nowrap;">狗狗類型</th>
+                            <th>挑選核心重點</th>
+                            <th>推薦進口品牌與系列</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><td data-i18n="kgR1C1">Puppy (&lt;1 yr)</td><td data-i18n="kgR1C2">High protein, calcium, DHA</td><td data-i18n="kgR1C3">3–4 meals</td><td data-i18n="kgR1C4">Soak kibble for young pups; small-bite formula.</td></tr>
-                        <tr><td data-i18n="kgR2C1">Adult (1–7 yrs)</td><td data-i18n="kgR2C2">Balanced protein &amp; fat</td><td data-i18n="kgR2C3">2 meals</td><td data-i18n="kgR2C4">Adjust by activity level &amp; stool firmness.</td></tr>
-                        <tr><td data-i18n="kgR3C1">Senior (7+ yrs)</td><td data-i18n="kgR3C2">Lower calories, glucosamine</td><td data-i18n="kgR3C3">2 meals</td><td data-i18n="kgR3C4">Easy-to-digest, joint &amp; kidney support.</td></tr>
-                        <tr><td data-i18n="kgR4C1">Pregnant / Lactating</td><td data-i18n="kgR4C2">High energy &amp; calcium</td><td data-i18n="kgR4C3">3–4 meals</td><td data-i18n="kgR4C4">Feed puppy/lactating formula; keep water full.</td></tr>
-                        <tr><td data-i18n="kgR5C1">Weight Control</td><td data-i18n="kgR5C2">High fiber, low fat</td><td data-i18n="kgR5C3">2 meals</td><td data-i18n="kgR5C4">Measure portions strictly; limit treats.</td></tr>
+                        <tr><td>幼犬（離乳～1歲）</td><td>高蛋白、高熱量、DHA、均衡鈣磷比、小顆粒好咀嚼</td><td>Royal Canin 法國皇家（幼犬）、Hill's 希爾思（幼犬）、ORIJEN 歐睿健、ACANA 愛肯拿、Farmina 法米納、Wellness、Blackwood 柏萊富、TOMA-PRO 優格</td></tr>
+                        <tr><td>成犬（1～7歲）</td><td>維持肌肉量與代謝，依活動量選擇蛋白與脂肪比例</td><td>ACANA、FirstMate 第一饗宴、Nutram 紐頓、Nutrience 紐崔斯、Farmina 法米納、Wellness、Halo、Blackwood 柏萊富、TOMA-PRO 優格、Taste of the Wild、Wealtz 維爾滋</td></tr>
+                        <tr><td>高齡犬／熟齡犬（7歲+）</td><td>低磷減輕腎臟負擔、適度低卡、好消化蛋白、含葡萄糖胺/軟骨素</td><td>Nutram 紐頓（S10）、now Fresh（老犬）、Hill's 希爾思（7+/11+）、GO! Solutions、FirstMate、ACANA、TOMA-PRO 優格、Wealtz 維爾滋</td></tr>
+                        <tr><td>小型犬／迷你犬／品種專用</td><td>小顆粒好咬、能量密度高、護齒、皮毛保養</td><td>Royal Canin 法國皇家（品種專用）、Hill's 希爾思（小型及迷你）、Nutrience 紐崔斯、FirstMate、Oven-Baked 烘焙客、Taste of the Wild、TOMA-PRO 優格</td></tr>
+                        <tr><td>大型犬／巨型犬</td><td>控制成長速度與鈣磷比、大顆粒防狼吞虎嚥、關節保健</td><td>Hill's 希爾思（大型犬）、Royal Canin 法國皇家（大型犬）、ACANA 愛肯拿、Farmina 法米納（中大型潔牙顆粒）、Blackwood 柏萊富、TOMA-PRO 優格</td></tr>
+                        <tr><td>過敏／皮膚敏感犬</td><td>單一動物蛋白（鹿、羊、鴨、海魚、稀有肉）、無穀或單一碳水</td><td>Natural Balance 自然平衡、Addiction 自然癮食（鹿肉/袋鼠）、FirstMate（海魚/羊肉）、ACANA（美膚鴨/羊）、Farmina（海洋系列）、AvoDerm 愛酪麗、Instinct 原點</td></tr>
+                        <tr><td>腸胃敏感／軟便犬</td><td>溫和好消化蛋白、益生菌／益菌生、適度膳食纖維</td><td>Hill's 希爾思（完美消化）、Blackwood 柏萊富（鮭魚+糙米）、Wellness（益生菌）、Instinct 原點（腸胃保健）、Halo 嘿囉、Annamaet 安娜美廚</td></tr>
+                        <tr><td>挑嘴犬</td><td>高含肉量、原肉香氣、凍乾或濕食混搭</td><td>ZIWI 巔峰、K9 Natural、NZ Natural 鮮開凍（woof）、Instinct 原點（凍乾混糧）、Stella &amp; Chewy's、ORIJEN 歐睿健、ACANA（挑嘴）、The Honest Kitchen</td></tr>
+                        <tr><td>體重管理／結紮犬</td><td>低脂、高纖維增加飽足感、維持肌肉不流失</td><td>Hill's 希爾思（完美體重／低卡）、Royal Canin（體重控制／結紮）、Instinct 原點（低脂雞肉）、Wellness CORE（低卡）、GO! Solutions、Blackwood（低卡）</td></tr>
+                        <tr><td>特殊疾病（須獸醫評估）</td><td>精準控制蛋白質、磷、鈉、脂肪或纖維比例</td><td>Royal Canin 法國皇家（處方系列：腸胃、低脂、腎臟、泌尿、水解蛋白等）、Hill's 希爾思（處方系列：w/d、i/d、k/d、c/d、z/d 等）</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div id="kibble-tab-byOrigin" class="kibble-tab-panel" style="display:none; overflow-x: auto;">
+                <table class="exercise-table">
+                    <thead>
+                        <tr>
+                            <th style="white-space:nowrap;">區域／產地</th>
+                            <th>台灣常見進口品牌</th>
+                            <th>品牌定位與特色速覽</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>加拿大</td><td>ORIJEN 歐睿健（原名渴望）、ACANA 愛肯拿、FirstMate 第一饗宴、Nutram 紐頓、Nutrience 紐崔斯、BOREAL 波瑞歐、Oven-Baked 烘焙客、Carna4 卡娜芙、now Fresh 鮮肉無穀、GO! Solutions、Open Farm 開放農場</td><td>全球無穀天然糧主力產區。歐睿健、愛肯拿主打高肉量；第一饗宴、紐頓價格相對親民；烘焙客、Carna4 主打低溫烘焙。</td></tr>
+                        <tr><td>美國</td><td>Hill's 希爾思、Instinct 原點、Wellness、Halo 嘿囉、Blackwood 柏萊富、TOMA-PRO 優格、Annamaet 安娜美廚、Natural Balance、AvoDerm 愛酪麗、Artemis、Fromm 楓格、Taste of the Wild 海陸饗宴、Earthborn、Holistic Select、Canidae 卡比、Merrick 奇跡、Nulo、Nutro 美士、Stella &amp; Chewy's、The Honest Kitchen、RAWZ、Health Extension、Evolve、Verus、Essence、Bixbi、Purina 普瑞納、Lucy Pet</td><td>品牌數最多、跨度最大。涵蓋科學處方（希爾思）、凍乾與高蛋白（原點、Stella &amp; Chewy's、RAWZ）、脫水糧（The Honest Kitchen）以及多年獲 WDJ 推薦的日常天然糧。</td></tr>
+                        <tr><td>紐西蘭</td><td>ZIWI 巔峰、K9 Natural、NZ Natural 鮮開凍（woof）、Addiction 自然癮食（ADD）</td><td>以放牧肉源與稀有肉類（鹿肉、袋鼠、草飼羊）聞名，主力是風乾、凍乾、微蒸熟成糧與高含肉量主食罐。</td></tr>
+                        <tr><td>歐洲</td><td>Royal Canin 法國皇家（法）、Farmina 法米納（義）</td><td>皇家主攻品種專用與臨床處方糧；法米納以 N&amp;D 低穀／無穀與天然海洋系列在高階乾糧市場佔有率極高。</td></tr>
+                        <tr><td>韓國</td><td>Wealtz 維爾滋</td><td>主打高肉類蛋白、無穀低敏與獨立小包裝防潮設計。</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div id="kibble-tab-byProcess" class="kibble-tab-panel" style="display:none; overflow-x: auto;">
+                <table class="exercise-table">
+                    <thead>
+                        <tr>
+                            <th style="white-space:nowrap;">飼料型態／製程</th>
+                            <th>核心特色與優缺點</th>
+                            <th>代表進口品牌</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>傳統膨化乾糧</td><td>最普遍、性價比高、好保存；高溫高壓製程部分營養需額外噴塗添加</td><td>Royal Canin、Hill's、ORIJEN、ACANA、Farmina、FirstMate、Nutram、Blackwood、TOMA-PRO、Wellness 等</td></tr>
+                        <tr><td>低溫烘焙糧</td><td>低溫慢烘保留較多原食材營養與香氣、表面不油膩；單價較高</td><td>Oven-Baked 烘焙客、Carna4 卡娜芙、RAWZ（部分系列）</td></tr>
+                        <tr><td>風乾／微蒸熟成糧</td><td>肉含量極高（常達 90%+）、口感接近肉乾、適口性極佳；單價高，可當主食或配料</td><td>ZIWI 巔峰、Addiction 自然癮食（風乾系列）</td></tr>
+                        <tr><td>冷凍乾燥（凍乾）糧</td><td>生食急凍脫水，保留完整酵素與營養；可加水還原或混乾糧增加食慾</td><td>K9 Natural、NZ Natural 鮮開凍（woof）、Stella &amp; Chewy's、Instinct 原點（凍乾系列）</td></tr>
+                        <tr><td>脫水糧</td><td>溫和脫水製程，加水還原成濕食糊狀，好消化且補水佳</td><td>The Honest Kitchen</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -2199,6 +2245,10 @@
                 chk6Desc: `<ul class="checklist-list"><li>Store hazards away: keep electrical cords, cleaners, medications, plastic bags, and toxic foods (chocolate, onions, grapes, xylitol) in cabinets or high places.</li><li>Slip & fall prevention: secure balcony and window gaps.</li><li>Place non-slip mats on smooth tile floors in play areas to protect joints.</li><li>Set up a quiet corner with a bed (or crate), water bowl, and pee pad so your dog has a safe retreat.</li></ul>`,
                 checkupTitle: "Medical Checkup Records",
                 kibbleGuideTitle: "Dog Kibble Guide",
+                kibbleGuideNote: "Comprehensive Imported Dog Kibble Guide in Taiwan (excluding TW/CN brands)",
+                kgTabType: "By Dog Type",
+                kgTabOrigin: "By Origin & Brand",
+                kgTabProcess: "By Process / Form",
                 vetReviewTitle: "Vet Visit Diary",
                 lblMyVetStars: "Rating",
                 phMyVetName: "Enter or select clinic name...",
@@ -2362,6 +2412,10 @@
                 chk6Desc: `<ul class="checklist-list"><li>將電線、清潔劑、藥物、塑膠袋，以及對狗有毒的食物（如巧克力、洋蔥、葡萄、木糖醇）收進櫃子或高處，避免誤食或觸電</li><li>防滑與防墜：確認陽台與窗戶縫隙安全</li><li>磁磚等光滑地板，在活動區鋪設防滑墊，保護關節</li><li>在安靜的角落，擺放睡窩（或運輸籠）、水碗與尿布墊，讓狗狗有能夠躲藏休息的區域</li></ul>`,
                 checkupTitle: "醫療檢查紀錄",
                 kibbleGuideTitle: "狗狗飼料建議表",
+                kibbleGuideNote: "台灣市售進口狗飼料完整指南（排除台灣與中國品牌）",
+                kgTabType: "依狗狗類型",
+                kgTabOrigin: "依產地與品牌",
+                kgTabProcess: "依飼料型態／製程",
                 vetReviewTitle: "看診日記",
                 lblMyVetStars: "評分",
                 phMyVetName: "輸入或選擇獸醫院名稱...",
@@ -2709,6 +2763,16 @@
 
             if (currentBrand && filtered.some(b => b.name === currentBrand)) {
                 brandSelect.value = currentBrand;
+            }
+        }
+
+        function showKibbleTab(tabKey, btn) {
+            document.querySelectorAll('.kibble-tab-panel').forEach(p => p.style.display = 'none');
+            const target = document.getElementById('kibble-tab-' + tabKey);
+            if (target) target.style.display = 'block';
+            if (btn) {
+                btn.parentElement.querySelectorAll('.faq-cat-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
             }
         }
 
