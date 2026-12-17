@@ -238,18 +238,24 @@
         }
 
         @keyframes boneFloat {
-            0%, 100% {
+
+            0%,
+            100% {
                 transform: translateY(calc(-50% - 9px)) rotate(-1.2deg);
             }
+
             50% {
                 transform: translateY(calc(-50% + 9px)) rotate(1.2deg);
             }
         }
 
         @keyframes boneShadowBreath {
-            0%, 100% {
+
+            0%,
+            100% {
                 filter: drop-shadow(0 18px 28px rgba(122, 90, 88, 0.14));
             }
+
             50% {
                 filter: drop-shadow(0 8px 16px rgba(122, 90, 88, 0.06));
             }
@@ -293,6 +299,7 @@
         .title-hero-row {
             text-align: center;
             margin-top: 56px;
+            margin-top: 86px;
         }
 
         .floating-nav a {
@@ -440,12 +447,14 @@
             white-space: nowrap;
         }
 
-        .deworm-table tr.deworm-selected td {
+        .deworm-table tr.deworm-selected td,
+        .exercise-table tr.exercise-selected td {
             background-color: #ffe5df !important;
             font-weight: 700;
         }
 
-        .deworm-table tr.deworm-selected {
+        .deworm-table tr.deworm-selected,
+        .exercise-table tr.exercise-selected {
             outline: 2.5px solid #5d688a;
             outline-offset: -2px;
         }
@@ -786,12 +795,34 @@
             resize: none;
         }
 
+        .routine-date-input {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            border: 1px solid #ffe5df;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            color: #7a5a58;
+            background: white;
+        }
+
+        @media (max-width: 768px) {
+            .routine-date-input {
+                position: static;
+                display: block;
+                margin: 0 auto 15px auto;
+            }
+        }
+
         @media print {
 
             .admin-controls,
             .lang-switcher,
             .floating-nav,
             .subtitle-note,
+            .time-dropdown-btn,
+            .time-dropdown-menu,
             input[type="checkbox"] {
                 display: none !important;
             }
@@ -803,15 +834,54 @@
             body {
                 background: white;
                 padding: 0;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
             }
 
             .section-box {
                 box-shadow: none;
                 border: 1px solid #eee;
+                border: 1px solid #e2c6c0;
                 page-break-inside: avoid;
             }
 
+            .routine-date-input {
+                position: static !important;
+                display: block !important;
+                margin: 0 auto 16px auto !important;
+                text-align: center;
+                border: 1px solid #d8beb9 !important;
+            }
+
+            .routine-grid {
+                grid-template-columns: 1fr 1fr !important;
+                gap: 10px !important;
+            }
+
+            .time-slot {
+                border: 1.5px solid #d8beb9 !important;
+                background: #ffffff !important;
+                padding: 8px 12px !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            .activity-input::placeholder {
+                color: transparent !important;
+            }
+
+            .activity-input:placeholder-shown,
+            .activity-input.empty-for-print {
+                border-bottom: 1px dashed #c7aba5 !important;
+                min-height: 20px;
+            }
+
+            .routine-date-input.empty-date-print {
+                display: none !important;
+            }
+
             body.print-routine-only .section-box:not(#routineSection),
+            body.print-routine-only .title-hero-row,
             body.print-routine-only h1,
             body.print-routine-only .author,
             body.print-routine-only .intro-text {
@@ -822,6 +892,13 @@
                 page-break-inside: auto;
                 margin: 0;
                 padding: 20px;
+                padding: 24px;
+                background-color: #fff2ef !important;
+            }
+
+            body.print-routine-only #routineHeading {
+                font-size: 2.2rem;
+                margin-bottom: 10px;
             }
         }
 
@@ -990,7 +1067,9 @@
         @media (max-width: 768px) {
             .title-hero-row {
                 margin-top: 40px;
+                margin-top: 56px;
             }
+
             h1 {
                 font-size: 3.5rem;
             }
@@ -1008,7 +1087,8 @@
 <body>
 
     <nav class="floating-nav" id="floatingNav" aria-label="Quick Navigation">
-        <svg class="floating-nav-bone" id="floatingNavBone" viewBox="0 0 214 490" preserveAspectRatio="none" aria-hidden="true">
+        <svg class="floating-nav-bone" id="floatingNavBone" viewBox="0 0 214 490" preserveAspectRatio="none"
+            aria-hidden="true">
             <defs>
                 <linearGradient id="boneGlassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stop-color="#ffffff" stop-opacity="0.78" />
@@ -1063,6 +1143,8 @@
 
         <div class="section-box" id="sec-profile">
             <h2 data-i18n="profileTitle">Dog Profile</h2>
+            <p class="section-subnote" data-i18n="profileSubnote">Let's fill in your dog's basic profile—it will come in
+                handy later! 🐶</p>
             <div class="profile-card">
                 <div style="text-align: center; min-width: 150px;">
                     <div class="avatar-wrapper" onclick="document.getElementById('p-photo-input').click()"
@@ -1083,15 +1165,17 @@
                             class="auto-save" data-i18n-placeholder="phName" placeholder="Puppy's name"
                             oninput="updateRoutineTitle()"></div>
                     <div class="info-field"><label data-i18n="lblBreed">Breed</label><input type="text" id="p-breed"
-                            class="auto-save" data-i18n-placeholder="phBreed" placeholder="e.g. Golden Retriever"></div>
+                            class="auto-save" data-i18n-placeholder="phBreed" placeholder="e.g. Golden Retriever"
+                            oninput="highlightExerciseRow()"></div>
                     <div class="info-field"><label data-i18n="lblBirthday">Birthday</label><input type="text"
                             id="p-birth" class="auto-save" data-i18n-placeholder="phBirthday" placeholder="YYYY/MM/DD">
                     </div>
                     <div class="info-field"><label data-i18n="lblAge">Age</label><input type="text" id="p-age"
-                            class="auto-save" data-i18n-placeholder="phAge" placeholder="e.g. 2 years"></div>
+                            class="auto-save" data-i18n-placeholder="phAge" placeholder="e.g. 2 years"
+                            oninput="highlightExerciseRow()"></div>
                     <div class="info-field"><label data-i18n="lblWeight">Weight (kg)</label><input type="number"
                             id="p-weight" class="auto-save" data-i18n-placeholder="phWeight" placeholder="e.g. 5"
-                            oninput="updateFoodCalc()"></div>
+                            oninput="updateFoodCalc(); highlightExerciseRow()"></div>
                     <div class="info-field"><label data-i18n="lblNotes">Notes</label><input type="text" id="p-notes"
                             class="auto-save" data-i18n-placeholder="phNotes" placeholder="Allergies, habits..."></div>
                 </div>
@@ -1132,8 +1216,7 @@
                             Readiness</span></strong>
                     <div data-i18n-html="chk4Desc"></div>
                 </div>
-                <img src="Testing for Leptospirosis in Dogs s.jpeg" alt="Medical"
-                    class="checklist-image">
+                <img src="Testing for Leptospirosis in Dogs s.jpeg" alt="Medical" class="checklist-image">
             </div>
             <div class="checklist-item">
                 <div class="checklist-text">
@@ -1155,13 +1238,16 @@
 
         <div class="section-box" id="sec-medical" style="text-align: center;">
             <h2 data-i18n="medCareTitle">Medical & Care</h2>
+            <p class="section-subnote" data-i18n="medCareSubnote">Be prepared ahead of time—just in case of emergencies!
+                👨🏻‍⚕️</p>
             <div style="display: flex; justify-content: center;">
                 <a href="https://www.google.com/maps/search/24hr+veterinary+hospital+near+me" target="_blank"
                     class="btn-tool btn-emergency"><i class="fa-solid fa-truck-medical"></i> <span
                         data-i18n="btnEmergency">Emergency Vet Finder</span></a>
             </div>
             <div class="vet-finder-box">
-                <h4 style="color: #7a5a58; margin: 0 0 15px 0; text-align: center;" data-i18n="vetFinderTitle">🏥 獸醫院查詢</h4>
+                <h4 style="color: #7a5a58; margin: 0 0 15px 0; text-align: center;" data-i18n="vetFinderTitle">🏥 獸醫院查詢
+                </h4>
                 <div class="vet-controls">
                     <select id="vet-city" onchange="updateVetDistricts()">
                         <option value="" data-i18n="optVetSelectCity">選擇縣市</option>
@@ -1191,7 +1277,8 @@
                     <select id="vet-district" onchange="resetAndSearchVets()">
                         <option value="" data-i18n="optVetSelectDist">選擇區域</option>
                     </select>
-                    <input type="text" id="vet-address" data-i18n-placeholder="phVetAddress" placeholder="選填：輸入詳細地址（預估距離）或院名關鍵字..." oninput="onVetAddressInput()">
+                    <input type="text" id="vet-address" data-i18n-placeholder="phVetAddress"
+                        placeholder="選填：輸入詳細地址（預估距離）或院名關鍵字..." oninput="onVetAddressInput()">
                     <button type="button" class="btn-health btn-health-save" style="flex: none; padding: 10px 18px;"
                         onclick="resetAndSearchVets()"><i class="fa-solid fa-magnifying-glass"></i> <span
                             data-i18n="btnSearchVet">搜尋</span></button>
@@ -1602,11 +1689,16 @@
             <p class="section-subnote" data-i18n="faqSubnote">First time raising a dog? Have lots of questions? Let's
                 get to know dogs better! 🐶</p>
             <div class="faq-cat-tabs" id="faqCatTabs">
-                <button type="button" class="faq-cat-btn active" data-i18n="faqCatDiet" onclick="showFaqCategory('diet', this)">飲食與營養</button>
-                <button type="button" class="faq-cat-btn" data-i18n="faqCatHome" onclick="showFaqCategory('home', this)">居家、適應與生活</button>
-                <button type="button" class="faq-cat-btn" data-i18n="faqCatBehavior" onclick="showFaqCategory('behavior', this)">行為訓練</button>
-                <button type="button" class="faq-cat-btn" data-i18n="faqCatGrooming" onclick="showFaqCategory('grooming', this)">清潔與護理</button>
-                <button type="button" class="faq-cat-btn" data-i18n="faqCatMedical" onclick="showFaqCategory('medical', this)">醫療與外出</button>
+                <button type="button" class="faq-cat-btn active" data-i18n="faqCatDiet"
+                    onclick="showFaqCategory('diet', this)">飲食與營養</button>
+                <button type="button" class="faq-cat-btn" data-i18n="faqCatHome"
+                    onclick="showFaqCategory('home', this)">居家、適應與生活</button>
+                <button type="button" class="faq-cat-btn" data-i18n="faqCatBehavior"
+                    onclick="showFaqCategory('behavior', this)">行為訓練</button>
+                <button type="button" class="faq-cat-btn" data-i18n="faqCatGrooming"
+                    onclick="showFaqCategory('grooming', this)">清潔與護理</button>
+                <button type="button" class="faq-cat-btn" data-i18n="faqCatMedical"
+                    onclick="showFaqCategory('medical', this)">醫療與外出</button>
             </div>
             <div id="faqCategoryContent"></div>
         </div>
@@ -1679,6 +1771,7 @@
             <input type="date" id="routine-date" class="auto-save"
                 style="position: absolute; top: 30px; right: 30px; border: 1px solid #ffe5df; padding: 8px 12px; border-radius: 10px; font-family: 'Poppins', sans-serif; color: #7a5a58; background: white;">
             <h2 id="routineHeading" data-i18n="routineTitle">Daily Routine</h2>
+            <input type="date" id="routine-date" class="auto-save routine-date-input">
             <span class="subtitle-note" style="font-size: 0.9rem; font-weight: 400; color: #7a5a58;"
                 data-i18n="routineNote">Try planning a daily routine for your fur baby! 📝</span>
             <div class="routine-grid" id="routineGrid"></div>
@@ -1757,6 +1850,7 @@
                 author: "made by Poppy H.",
                 introText: "Welcome to the Dog Care Manual! We hope this helps first-time dog owners get started quickly. Wishing you and your dog a wonderful time together!",
                 profileTitle: "Dog Profile",
+                profileSubnote: "Let's fill in your dog's basic profile—it will come in handy later! 🐶",
                 lblName: "Name",
                 phName: "Puppy's name",
                 lblBreed: "Breed",
@@ -1784,13 +1878,14 @@
                 chk6Title: "🏠 Home Safety Check",
                 chk6Desc: `<ul class="checklist-list"><li>Store hazards away: keep electrical cords, cleaners, medications, plastic bags, and toxic foods (chocolate, onions, grapes, xylitol) in cabinets or high places.</li><li>Slip & fall prevention: secure balcony and window gaps.</li><li>Place non-slip mats on smooth tile floors in play areas to protect joints.</li><li>Set up a quiet corner with a bed (or crate), water bowl, and pee pad so your dog has a safe retreat.</li></ul>`,
                 medCareTitle: "Medical & Care",
+                medCareSubnote: "Be prepared ahead of time—just in case of emergencies! 👨🏻‍⚕️",
                 vetFinderTitle: "🏥 Vet Clinic Finder",
                 optVetSelectCity: "Select City...",
                 optVetSelectDist: "All Districts",
                 phVetAddress: "Optional: Enter street address (distance) or clinic name...",
                 btnSearchVet: "Search",
                 exerciseTitle: "Activity & Rest Time",
-                exerciseSubnote: "Choose activities suited to your dog's needs 🦮",
+                exerciseSubnote: "Choose activities suited to your dog's profile 🦮",
                 thType: "Dog Type",
                 thExercise: "Exercise",
                 thTips: "Tips",
@@ -1843,6 +1938,7 @@
                 trainingSubnote: "The secret to living more smoothly with your dog. 😁",
                 train1Title: "Potty",
                 train1Desc: `<ul class="checklist-list"><li>Take your dog out every 2 hours, right after waking up, 15 mins after meals, and after play. Reward success!</li><li>When sniffing and circling, guide them to the pee pad.</li><li>Reward immediately for going in the right spot; never scold accidents (scolding teaches them to hide and pee).</li></ul>`,
+                train1Desc: `<ul class="checklist-list"><li>Take your dog out every 2 hours, right after waking up, 15 mins after meals, and after play.</li><li>When sniffing and circling, guide them to the pee pad.</li><li>Reward immediately for going in the right spot! Never scold accidents, or they will think going potty itself is wrong.</li></ul>`,
                 train2Title: "Sit",
                 train2Desc: `<ul class="checklist-list"><li>Hold a treat in front of their nose and slowly move it back over their head.</li><li>As soon as their bottom touches the floor, say "Good!" and give the treat.</li><li>Repeat until consistent, then add the "Sit" cue right before the motion.</li></ul>`,
                 train3Title: "Stay",
@@ -1856,6 +1952,7 @@
                 vidNoBiting: "Stop Puppy Biting",
                 faqTitle: "Common Q&A",
                 faqSubnote: "First time raising a dog? Have lots of questions? Let's get to know dogs better! 🐶",
+                faqSubnote: "First time raising a dog? Have lots of questions? Let's learn more about dogs! 🧑🏻‍🎓",
                 faqCatDiet: "Diet & Nutrition",
                 faqCatHome: "Home & Adaptation",
                 faqCatBehavior: "Behavior & Training",
@@ -1897,6 +1994,7 @@
                 author: "made by Poppy H.",
                 introText: "歡迎來到狗狗照護手冊！希望能幫助新手飼主快速上手，祝您與毛孩共度美好時光！",
                 profileTitle: "狗狗檔案",
+                profileSubnote: "一起填寫狗狗的基本資料吧，之後派得上用場。🐶",
                 lblName: "名字",
                 phName: "狗狗的名字",
                 lblBreed: "品種",
@@ -1924,6 +2022,7 @@
                 chk6Title: "🏠 環境安全檢查",
                 chk6Desc: `<ul class="checklist-list"><li>將電線、清潔劑、藥物、塑膠袋，以及對狗有毒的食物（如巧克力、洋蔥、葡萄、木糖醇）收進櫃子或高處，避免誤食或觸電</li><li>防滑與防墜：確認陽台與窗戶縫隙安全</li><li>磁磚等光滑地板，在活動區鋪設防滑墊，保護關節</li><li>在安靜的角落，擺放睡窩（或運輸籠）、水碗與尿布墊，讓狗狗有能夠躲藏休息的區域</li></ul>`,
                 medCareTitle: "醫療與照顧",
+                medCareSubnote: "防範於未然！先準備好以備不時之需。👨🏻‍⚕️",
                 vetFinderTitle: "🏥 獸醫院查詢",
                 optVetSelectCity: "選擇縣市",
                 optVetSelectDist: "全部區域",
@@ -1931,6 +2030,7 @@
                 btnSearchVet: "搜尋",
                 exerciseTitle: "活動量與休息時間",
                 exerciseSubnote: "依據狗狗的情況選擇適合他的活動方式🦮",
+                exerciseSubnote: "依據狗狗檔案填寫的情況選擇適合牠的活動方式。🦮",
                 thType: "狗狗類型",
                 thExercise: "運動時間",
                 thTips: "建議方式",
@@ -1983,6 +2083,7 @@
                 trainingSubnote: "讓狗狗和你一起生活更順利的秘密。😁",
                 train1Title: "定點上廁所",
                 train1Desc: `<ul class="checklist-list"><li>每 2 小時、剛睡醒、吃飽 15 分鐘後、玩耍後帶去上廁所。</li><li>繞圈嗅聞時，引導牠到尿布墊。</li><li>成功在正確位置上廁所給予獎勵！不小心尿在外面，不要打罵（會讓牠以為排泄是錯的）。</li></ul>`,
+                train1Desc: `<ul class="checklist-list"><li>每 2 小時、剛睡醒、吃飽 15 分鐘後、玩耍後帶去上廁所。</li><li>繞圈嗅聞時，引導牠到尿布墊。</li><li>成功在正確的位置上廁所給予獎勵！不小心尿在外面，不要打罵，會讓牠以為排泄是錯的。</li></ul>`,
                 train2Title: "坐下",
                 train2Desc: `<ul class="checklist-list"><li>將零食放在鼻前，慢慢往頭頂後方移動並給予稱讚！</li><li>屁股一碰到地板，立刻說「好棒」並餵食零食。</li><li>重複練習到牠每次都會跟著坐下，在動作開始前加入「坐下」口令。</li></ul>`,
                 train3Title: "等待",
@@ -1996,6 +2097,7 @@
                 vidNoBiting: "不咬手",
                 faqTitle: "常見問答 Q&A",
                 faqSubnote: "第一次養狗狗，你有很多疑問嗎？一起來更了解狗狗吧！🐶",
+                faqSubnote: "第一次養狗狗，你有很多疑問嗎？ 來更了解更多關於狗狗的事吧！🧑🏻‍🎓",
                 faqCatDiet: "飲食與營養",
                 faqCatHome: "居家、適應與生活",
                 faqCatBehavior: "行為訓練",
@@ -2095,6 +2197,7 @@
             updateRoutineTitle();
             renderHealthHistory();
             highlightDewormRow();
+            highlightExerciseRow();
             if (typeof showFaqCategory === 'function') {
                 showFaqCategory(currentFaqCategory);
             }
@@ -2149,6 +2252,31 @@
             } else {
                 heading.textContent = translations[lang].routineTitle;
             }
+        }
+
+        function highlightExerciseRow() {
+            const rows = document.querySelectorAll('.exercise-table tbody tr');
+            rows.forEach(tr => tr.classList.remove('exercise-selected'));
+            const ageStr = (document.getElementById('p-age')?.value || '').trim().toLowerCase();
+            const breedStr = (document.getElementById('p-breed')?.value || '').trim().toLowerCase();
+            const weight = parseFloat(document.getElementById('p-weight')?.value || '');
+            if (!ageStr && !breedStr && isNaN(weight)) return;
+
+            let idx = 1; // Default: Mid Energy (index 1)
+            const ageNumMatch = ageStr.match(/(\d+(\.\d+)?)/);
+            const ageNum = ageNumMatch ? parseFloat(ageNumMatch[1]) : null;
+            const isMonths = /月|month|mo|wk|週|周|幼/.test(ageStr);
+
+            if ((isMonths && (ageNum === null || ageNum < 12)) || (ageNum !== null && ageNum < 1)) {
+                idx = 3; // Puppy
+            } else if (/高齡|老|senior/.test(ageStr) || (ageNum !== null && !isMonths && ageNum >= 7)) {
+                idx = 4; // Senior
+            } else if (/邊境|哈士奇|黃金|拉布拉多|柯基|柴犬|米格魯|傑克羅素|牧羊|薩摩耶|border|husky|golden|labrador|corgi|shiba|beagle|jack russell|samoyed|shepherd/.test(breedStr) || (!isNaN(weight) && weight >= 20)) {
+                idx = 0; // High Energy
+            } else if (/貴賓|馬爾濟斯|瑪爾濟斯|比熊|博美|吉娃娃|約克夏|法鬥|巴哥|西施|臘腸|poodle|maltese|bichon|pomeranian|chihuahua|yorkie|french|pug|shih|dachshund/.test(breedStr) || (!isNaN(weight) && weight > 0 && weight < 10)) {
+                idx = 2; // Low Energy / Small
+            }
+            if (rows[idx]) rows[idx].classList.add('exercise-selected');
         }
 
         function highlightDewormRow() {
@@ -2300,9 +2428,19 @@
         }
 
         function printRoutineOnly() {
+            document.querySelectorAll('.activity-input').forEach(el => {
+                el.classList.toggle('empty-for-print', !el.value.trim());
+            });
+            const rDate = document.getElementById('routine-date');
+            if (rDate) rDate.classList.toggle('empty-date-print', !rDate.value);
             document.body.classList.add('print-routine-only');
             window.print();
             setTimeout(() => document.body.classList.remove('print-routine-only'), 500);
+            setTimeout(() => {
+                document.body.classList.remove('print-routine-only');
+                document.querySelectorAll('.activity-input').forEach(el => el.classList.remove('empty-for-print'));
+                if (rDate) rDate.classList.remove('empty-date-print');
+            }, 500);
         }
 
         function saveHealthRecord() {
@@ -2408,46 +2546,60 @@
                 },
                 {
                     q: "4. Q：人類吃的食物有哪些對狗狗有毒、需要特別避開？",
+                    q: "4. Q：人類的食物哪些對狗狗有毒？",
                     a: "常見對狗狗有毒的食物有巧克力、可可、咖啡因飲品、洋蔥、蔥蒜類、葡萄、夏威夷豆、含木糖醇的食物，以及酒精。另外，煮熟的細骨頭會刺傷腸胃，重油重鹹的人類料理也會造成腎臟與胰臟負擔，不可以餵食！",
                     qEn: "Which human foods are toxic to dogs and must be avoided?",
+                    qEn: "Which human foods are toxic to dogs?",
                     aEn: "Common toxic foods include chocolate, cocoa, caffeinated drinks, onions, garlic/scallions, grapes/raisins, macadamia nuts, xylitol-sweetened foods, and alcohol. Cooked small bones can splinter and pierce the digestive tract, and greasy or salty human dishes strain the kidneys and pancreas—never feed them!"
                 },
                 {
                     q: "5. Q：狗狗吃飯速度超級快、幾乎用吞的怎麼辦？",
+                    q: "5. Q：狗狗吃飯速度超級快，都用吞的怎麼辦？",
                     a: "吃太快會消化不良、嗆到咳嗽或嘔吐，大型深胸犬會增加胃扭轉風險。可以換成慢食碗或益智漏食玩具，拉長進食時間；如果家裡不只一隻狗狗，分開餵食也能減少牠們因為怕被搶食而狼吞虎嚥。",
                     qEn: "What if my dog eats way too fast and gulps down food?",
+                    qEn: "What if my dog eats super fast and gulps everything down?",
                     aEn: "Eating too fast causes indigestion, gagging, or vomiting, and increases bloat (GDV) risk in large deep-chested breeds. Use a slow-feeder bowl or puzzle dispenser to extend mealtime. In multi-dog homes, feed dogs separately so they don't rush out of fear of competition."
                 },
                 {
                     q: "6. Q：狗狗總是挑食、只吃零食不吃正餐該如何改善？",
+                    q: "6. Q：狗狗愛挑食，只吃零食不吃飼料怎麼辦？",
                     a: "挑食是因為狗狗發現只要不吃飼料，就會有更好吃的零食或鮮食出現。確認狗狗活動正常、沒有生病，先暫停所有零食與配料，採定時定量制：放飯 15～20 分鐘後無論有沒有吃完都先收走，直到下一餐時間再提供，堅定地幫牠建立好好吃飯的習慣。",
                     qEn: "How do I fix picky eating when my dog only wants treats?",
+                    qEn: "What if my dog is a picky eater and only eats treats instead of kibble?",
                     aEn: "Dogs become picky when skipping kibble earns them tastier treats or toppers. Once you confirm your dog is healthy, pause all treats and toppers and feed on a strict schedule: remove the bowl after 15–20 minutes regardless of how much was eaten, and offer nothing until the next mealtime."
                 }
             ],
             home: [
                 {
                     q: "7. Q：晚上睡覺關籠或待在柵欄裡時，狗狗一直叫、哭哭怎麼辦？",
+                    q: "7. Q：晚上睡覺關籠或待在柵欄裡時，狗狗一直叫或是哭哭怎麼辦？",
                     a: "剛離開原本環境的小狗，晚上獨處容易感到孤單和不安。這時候先不要一叫就立刻開門抱牠，牠會以為大叫就能把主人叫來。先確認牠不是想上廁所或肚子餓，把睡窩放在看得到你的地方增加安全感，等牠安靜下來時，給予讚美或小零食鼓勵。",
                     qEn: "What should I do if my puppy whines or barks in the crate/playpen at night?",
+                    qEn: "What should I do if my dog keeps barking or crying in the crate or playpen at night?",
                     aEn: "Puppies often feel lonely in a new home at night. Avoid opening the door immediately when they cry, or they'll learn barking summons you. Make sure they don't need potty or food, place the crate where they can see you for reassurance, and praise or treat them once they settle quietly."
                 },
                 {
                     q: "8. Q：狗狗總是亂尿尿、不肯在尿布墊上廁所怎麼辦？",
+                    q: "8. Q：狗狗總是亂尿尿，不肯在尿布墊上廁所怎麼辦？",
                     a: "亂尿通常是因為還沒建立氣味連結或活動空間太大。建議初期先縮小活動範圍，在牠剛睡醒、吃飽喝足後 15 分鐘或玩耍後，引導牠到尿布墊上；只要在正確位置排泄，1～2 秒內立刻給零食稱讚。如果不小心尿在外面，別責罵牠，安靜擦拭並用寵物專用清潔劑徹底除臭就好。",
                     qEn: "What if my dog keeps peeing everywhere instead of on the pee pad?",
+                    qEn: "What if my dog keeps peeing everywhere and refuses to use the pee pad?",
                     aEn: "Accidents usually happen when the roaming area is too large or scent association isn't built yet. Limit their space initially and guide them to the pad right after waking, 15 minutes after meals, and after play. Reward within 1–2 seconds of success. Never scold accidents—quietly clean up with an enzymatic odor remover."
                 },
                 {
                     q: "9. Q：只要出門上班或離開視線，狗狗就焦慮狂叫甚至拆家怎麼辦？",
+                    q: "9. Q：只要出門或離開視線，狗狗就焦慮一直叫甚至拆家怎麼辦？",
                     a: "這可能是分離焦慮或精力沒地方發洩。平時可以練習「出門動作減敏」（拿起鑰匙、穿鞋後不一定要出門，坐回沙發休息），出門前 10 分鐘與回家後 5 分鐘保持平靜，減少道別的離情依依；出門前留一個塞滿食物的耐咬玩具陪伴牠，並從離開幾分鐘開始慢慢拉長獨處時間。",
                     qEn: "What if my dog barks anxiously or destroys things whenever I leave?",
+                    qEn: "What if my dog gets anxious, barks nonstop, or destroys things whenever I go out or leave their sight?",
                     aEn: "This may be separation anxiety or pent-up energy. Desensitize departure cues (pick up keys or put on shoes, then sit back down), stay calm 10 minutes before leaving and 5 minutes after returning, leave a stuffed chew toy before heading out, and gradually build alone time starting from just a few minutes."
                 },
                 {
                     q: "10. Q：狗狗需要睡在床上嗎？還是睡自己的狗窩比較好？",
+                    q: "10. Q：狗狗需要睡在床上嗎？還是睡自己的狗窩比較好呢？",
                     a: "建議一開始先讓狗狗睡在自己的狗窩或圍片區，幫牠建立獨立安心的休息習慣。過早讓牠上床睡覺，容易讓部分狗狗產生護床行為，幼犬或小型犬半夜翻身跌落床下也有受傷風險；等生活規矩都穩定後，再依照你的生活習慣決定是否讓牠上床一起睡。",
                     qEn: "Should my dog sleep on my bed or in their own dog bed?",
+                    qEn: "Should my dog sleep on my bed, or is sleeping in their own dog bed better?",
                     aEn: "Start by having your dog sleep in their own bed or playpen to build independent, secure resting habits. Letting them on the bed too early can trigger bed-guarding in some dogs and poses a fall risk for puppies or small breeds. Once house rules are solid, you can decide based on your lifestyle."
                 },
                 {
@@ -2466,38 +2618,50 @@
             behavior: [
                 {
                     q: "13. Q：幼犬很愛咬手、咬褲管或啃家具該如何改善？",
+                    q: "13. Q：幼犬很愛咬手和亂咬東西怎麼辦？",
                     a: "幼犬在 3～6 個月換牙期牙齦會發癢，也習慣用嘴巴探索世界。當牠咬到你的手或衣服時，立刻停止動作、把手抽開並轉身不理牠 10～15 秒，讓牠明白「咬人就會失去好玩的互動」；等牠冷靜下來，再遞上耐咬玩具或磨牙潔牙骨，引導牠去咬正確的東西。",
                     qEn: "How do I stop my puppy from biting hands, pant legs, or furniture?",
+                    qEn: "What should I do if my puppy loves biting hands and chewing everything?",
                     aEn: "Puppies aged 3–6 months have itchy gums from teething and explore with their mouths. When they nip your hand or clothes, freeze, withdraw your hand, and turn away for 10–15 seconds so they learn biting ends fun interaction. Once calm, redirect them to an appropriate chew toy."
                 },
                 {
                     q: "14. Q：出門散步時狗狗一直暴衝、拉著人跑怎麼辦？",
+                    q: "14. Q：出門散步時狗狗暴衝怎麼辦？",
                     a: "暴衝通常是因為剛出門太興奮、急著想去探索。散步時建議使用約 1.5～2 公尺的固定長度牽繩，只要牽繩一拉緊、狗狗往前衝，你就原地停下來變成「木頭人」，等牠回頭看你或牽繩放鬆後再繼續往前走，慢慢讓牠學會「不拉扯才能前進」。",
                     qEn: "What if my dog pulls hard and lunges ahead on walks?",
+                    qEn: "What if my dog lunges and pulls on walks?",
                     aEn: "Pulling usually comes from excitement to explore. Use a 1.5–2m fixed-length leash; the moment the leash goes tight, stop completely like a statue. Only resume walking once your dog looks back or slackens the leash, teaching them that loose leash equals forward movement."
                 },
                 {
                     q: "15. Q：狗狗在門外有聲音或看到陌生人時一直叫，該如何制止？",
+                    q: "15. Q：門外有聲音或看到陌生人時狗狗會一直叫，該怎麼制止牠？",
                     a: "對著狗狗大喊「不要叫」往往會讓牠以為你也在跟著一起叫。你可以先拉上窗簾阻隔視線刺激，再用「坐下」或「找零食」等指令溫柔轉移牠的注意力；只要牠停下來把目光轉回你身上，就立刻給牠一個獎勵。",
                     qEn: "How do I stop my dog from barking at noises outside or strangers?",
+                    qEn: "How do I stop my dog from barking when hearing noises outside or seeing strangers?",
                     aEn: "Yelling \"No barking!\" often sounds like you're barking along with them. Close curtains to reduce visual triggers, then calmly redirect their focus with a \"Sit\" or \"Find treats\" cue. Reward immediately the moment they stop and look back at you."
                 },
                 {
                     q: "16. Q：狗狗出門散步時喜歡亂撿地上的東西吃，怎麼辦？",
+                    q: "16. Q：狗狗出門散步時會亂吃地上的東西，該怎麼辦？",
                     a: "戶外隨意撿食容易誤吞異物或毒物。散步時多留意前方路面，平時也可以在家練習「交換／吐出」遊戲：當狗狗嘴裡咬著玩具時，拿一塊更香的零食放在牠鼻前，等牠鬆口張嘴的瞬間說「放開」並給零食。千萬別伸手硬扳牠的嘴巴，以免讓牠緊張吞下去或誤傷手指。",
                     qEn: "How do I prevent my dog from eating random things off the ground on walks?",
+                    qEn: "What should I do if my dog eats random things off the ground on walks?",
                     aEn: "Scavenging outdoors risks foreign-body ingestion or poisoning. Scan the path ahead and practice the \"Trade / Drop it\" game at home: offer a high-value treat at their nose while they hold a toy, say \"Drop it\" as they release, and reward. Never pry their mouth open forcefully, which may make them swallow it faster or bite accidentally."
                 },
                 {
                     q: "17. Q：狗狗有「護食」行為（靠近食碗就低吼），該怎麼訓練？",
+                    q: "17. Q：狗狗有護食行為（靠近狗碗就低吼），該怎麼訓練？",
                     a: "護食是因為害怕食物被搶走，千萬不要在牠吃飯時故意把碗拿走測試，這樣反而會加深牠的焦慮。溫和的做法是在牠吃飯經過旁邊時，順手往碗裡丟幾塊更好吃的肉乾或零食，讓牠把「主人靠近＝有額外加菜」連結起來，慢慢放下戒心。",
                     qEn: "How should I handle food guarding (growling near the food bowl)?",
+                    qEn: "How should I train a dog with food guarding (growling when approaching the bowl)?",
                     aEn: "Food guarding stems from fear of losing food—never take their bowl away mid-meal to \"test\" them, as that worsens anxiety. Instead, toss a few delicious treats into their bowl as you walk past at a safe distance so they associate your approach with bonus food."
                 },
                 {
                     q: "18. Q：狗狗散步時遇到其他狗會過度興奮撲過去或害怕躲起來，怎麼辦？",
+                    q: "18. Q：狗狗散步時遇到其他狗狗會過度興奮撲過去或害怕躲起來，怎麼辦？",
                     a: "每隻狗狗的個性不同，不是每隻都喜歡近距離社交。遇到其他狗狗時，先幫牠拉開舒適的安全距離（例如過馬路或退到路旁）；只要牠能冷靜看著對方不吠叫也不撲跳，就立刻給零食鼓勵。不要強行把兩隻狗拉到面對面打招呼，尊重牠的步調才不會造成心理陰影。",
                     qEn: "What if my dog lunges excitedly or hides in fear when meeting other dogs?",
+                    qEn: "What if my dog lunges excitedly or hides in fear when meeting other dogs on walks?",
                     aEn: "Not every dog enjoys close-up greetings. Create a comfortable buffer distance (cross the street or step aside) and reward your dog with treats whenever they observe other dogs calmly without barking or lunging. Never force face-to-face greetings—respect their pace."
                 }
             ],
@@ -2516,14 +2680,18 @@
                 },
                 {
                     q: "21. Q：幫狗狗剪指甲總是剪到流血或牠極力反抗怎麼辦？",
+                    q: "21. Q：幫狗狗剪指甲總是剪到流血或是牠非常反抗怎麼辦？",
                     a: "狗狗指甲裡面有血管（血線），淺色指甲對著光可以看到粉紅色血線，每次只需修剪白色尖端約 1～2 公釐；深色指甲則少量多次微修即可。平時可以常摸摸牠的腳掌並給零食減敏，如果牠真的很抗拒，先交給專業美容師處理，或靠每天在柏油路散步自然磨短指甲也沒問題。",
                     qEn: "What if nail trimming causes bleeding or my dog struggles intensely?",
+                    qEn: "What if nail trimming causes bleeding or my dog resists strongly?",
                     aEn: "Dog nails contain a blood vessel (the quick). On light nails, hold them to the light to spot the pink quick and trim only 1–2mm of the white tip; on dark nails, shave tiny bits gradually. Desensitize paw handling with treats daily, or let a professional groomer help—daily walks on pavement also naturally wear nails down."
                 },
                 {
                     q: "22. Q：狗狗的耳朵多久要清一次？如何正確清潔？",
+                    q: "22. Q：狗狗的耳朵多久要清一次？要怎麼正確的清潔？",
                     a: "一般建議每 1～2 週檢查並清潔一次，垂耳犬耳道比較不透氣，需要更常留意。清潔時把寵物專用清耳液滴入耳道，輕柔按摩耳根約 20～30 秒讓耳垢軟化，放手讓牠自己甩出來後，再用棉花球或濕紙巾擦乾淨外耳廓就好；千萬不要用棉花棒深入耳道掏挖，以免推得更深或傷到耳膜。",
                     qEn: "How often and how properly should I clean my dog's ears?",
+                    qEn: "How often should I clean my dog's ears, and how do I do it properly?",
                     aEn: "Check and clean every 1–2 weeks (more attentive care for floppy-eared breeds). Squeeze pet ear cleaner into the canal, gently massage the ear base for 20–30 seconds, let your dog shake it out, and wipe the outer ear flap with cotton balls or wipes. Never push cotton swabs deep into the ear canal!"
                 },
                 {
@@ -2534,8 +2702,10 @@
                 },
                 {
                     q: "24. Q：狗狗屁股在地上磨蹭（坐雪橇），是需要擠肛門腺嗎？",
+                    q: "24. Q：狗狗屁股在地上磨蹭，是怎麼了？",
                     a: "狗狗肛門兩側有肛門腺，平時排便時會自然擠壓排出；如果累積太多沒排乾淨，牠就會用屁股磨地板止癢。小型犬比較容易有肛門腺阻塞問題，通常可每 2～4 週在洗澡前順便清理（可以請獸醫或美容師教你正確手法）；若頻繁磨屁股且伴隨紅腫或拉肚子，則要帶去給醫生檢查。",
                     qEn: "When my dog scoots their bottom on the floor, do their anal glands need expressing?",
+                    qEn: "What does it mean when my dog scoots their bottom on the floor?",
                     aEn: "Anal glands normally empty during bowel movements, but buildup causes itchiness and scooting (common in small breeds). Expressing them every 2–4 weeks before baths helps—ask your vet or groomer to demonstrate proper technique. If scooting is frequent with redness or diarrhea, see a vet."
                 }
             ],
@@ -2560,20 +2730,26 @@
                 },
                 {
                     q: "28. Q：心絲蟲和體外驅蟲藥需要每個月吃嗎？冬天蚊子少可以停藥嗎？",
+                    q: "28. Q：心絲蟲和體外驅蟲藥要每個月吃嗎？蚊子少的時候可以停藥嗎？",
                     a: "台灣氣候溫暖潮濕，蚊子、跳蚤與壁蝨一年四季都很活躍，而且心絲蟲預防藥是「殺死過去 30 天內進入體內的幼蟲」，一旦中斷讓幼蟲長成成蟲，治療風險與花費都會高出許多，因此建議全年每個月按時驅蟲、不隨意停藥，給牠最完整的保護。",
                     qEn: "Are monthly heartworm and flea/tick preventives needed year-round, even in winter?",
+                    qEn: "Are monthly heartworm and flea/tick preventives needed every month? Can I pause when there are fewer mosquitoes?",
                     aEn: "Mosquitoes, fleas, and ticks remain active year-round in warm, humid climates, and monthly heartworm preventives work by eliminating larvae acquired over the past 30 days. Skipping doses lets larvae mature into dangerous adult worms that are costly and risky to treat—keep protection consistent all 12 months."
                 },
                 {
                     q: "29. Q：什麼時候適合帶狗狗去結紮（絕育）？結紮後要注意什麼？",
+                    q: "29. Q：什麼時候適合帶狗狗去絕育？絕育後需要注意什麼呢？",
                     a: "一般小型犬約在 6～8 個月齡、中大型犬則依骨骼發育狀況（通常約 10 個月～1 歲半）與獸醫師討論最適合的時機。結紮能有效預防子宮蓄膿、乳腺腫瘤與攝護腺疾病；術後記得幫牠戴好頭套 7～10 天防止舔咬傷口，且因為代謝變慢，之後要適度調整飼料熱量與維持運動，避免變成小胖狗喔。",
                     qEn: "When is the best time to spay/neuter my dog, and what post-op care is needed?",
+                    qEn: "When is the best time to spay/neuter my dog, and what should I watch out for afterward?",
                     aEn: "Small breeds are typically spayed/neutered around 6–8 months, while medium/large breeds wait until 10–18 months depending on bone growth—discuss timing with your vet. Spaying/neutering prevents pyometra, mammary tumors, and prostate issues. Keep an e-collar on for 7–10 days post-surgery and adjust calorie intake afterward as metabolism slows."
                 },
                 {
                     q: "30. Q：夏天帶狗狗出門散步，如何預防中暑與肉墊燙傷？",
+                    q: "30. Q：夏天帶狗狗出門散步，要怎麼預防中暑與肉墊燙傷？",
                     a: "狗狗主要靠喘氣和腳掌散熱，非常怕熱。夏天請避開上午 10 點到下午 4 點的高溫時段，改在清晨或太陽下山後散步；出門前可以用「手背貼柏油路 5 秒測試法」，連手背都覺得燙的話，路面就會燙傷狗狗的肉墊。散步時記得隨身帶水，若發現牠大口急喘、舌頭發紫或腳步不穩，要立刻移到陰涼處降溫並盡快就醫。",
                     qEn: "How do I prevent heatstroke and burned paw pads on summer walks?",
+                    qEn: "How can I prevent heatstroke and burned paw pads on summer walks?",
                     aEn: "Dogs cool down mainly by panting and through paw pads. Avoid walks between 10 AM and 4 PM—walk early morning or after sunset instead. Test asphalt with the back of your hand for 5 seconds; if it's too hot for you, it will burn their pads. Always bring water, and if you see heavy panting, purple tongue, or wobbling, cool them in the shade immediately and rush to a vet."
                 }
             ]
@@ -2718,7 +2894,7 @@
                         }
                     }
                 })
-                .catch(() => {});
+                .catch(() => { });
         }
 
         function computeClinicDistanceKm(city, distName, clinicName, clinicAddr, userAddrInput) {
