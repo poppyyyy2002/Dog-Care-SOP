@@ -504,8 +504,9 @@
 
         .vet-meta {
             display: flex;
-            gap: 10px;
-            align-items: center;
+            flex-direction: column;
+            gap: 6px;
+            align-items: flex-end;
             font-size: 0.9rem;
             font-weight: 700;
             color: #f59e0b;
@@ -1146,6 +1147,10 @@
             color: #7a5a58;
         }
 
+        .exercise-table th:nth-child(1),
+        .exercise-table td:nth-child(1),
+        .exercise-table th:nth-child(2),
+        .exercise-table td:nth-child(2),
         .exercise-table th:nth-child(4),
         .exercise-table td:nth-child(4) {
             white-space: nowrap;
@@ -1499,42 +1504,46 @@
                     <input type="date" id="chk-next-date" class="auto-save">
                 </div>
             </div>
-            <div class="info-field" style="margin-bottom: 12px;">
-                <label data-i18n="lblCheckupType">檢查類型（可複選）</label>
-                <div class="checkup-chips" id="chk-type-chips">
-                    <label class="checkup-chip"><input type="checkbox" value="basic" onchange="renderCheckupSubOptions()"> 基礎健檢</label>
-                    <label class="checkup-chip"><input type="checkbox" value="advanced" onchange="renderCheckupSubOptions()"> 進階／全套健檢</label>
-                    <label class="checkup-chip"><input type="checkbox" value="specific" onchange="renderCheckupSubOptions()"> 特定目的檢查</label>
+            <details style="margin-bottom: 12px;">
+                <summary data-i18n="lblCheckupType" style="font-size: 0.95rem;">檢查類型（可複選）</summary>
+                <div class="faq-content">
+                    <div class="checkup-chips" id="chk-type-chips">
+                        <label class="checkup-chip"><input type="checkbox" value="basic" onchange="renderCheckupSubOptions()"> 基礎健檢</label>
+                        <label class="checkup-chip"><input type="checkbox" value="advanced" onchange="renderCheckupSubOptions()"> 進階／全套健檢</label>
+                        <label class="checkup-chip"><input type="checkbox" value="specific" onchange="renderCheckupSubOptions()"> 特定目的檢查</label>
+                    </div>
+                    <div id="chk-sub-options" class="checkup-chips" style="margin-top: 8px;"></div>
                 </div>
-                <div id="chk-sub-options" class="checkup-chips" style="margin-top: 8px;"></div>
-            </div>
-            <div class="info-field" style="margin-bottom: 12px;">
-                <label data-i18n="lblCheckupReason">檢查原因（可複選）</label>
-                <div class="checkup-chips" id="chk-reason-chips">
-                    <label class="checkup-chip"><input type="checkbox" value="定期追蹤（年度／半年健檢）"> 定期追蹤（年度／半年健檢）</label>
-                    <label class="checkup-chip"><input type="checkbox" value="洗牙"> 洗牙</label>
-                    <label class="checkup-chip"><input type="checkbox" value="結紮"> 結紮</label>
-                    <label class="checkup-chip"><input type="checkbox" value="拔牙"> 拔牙</label>
-                    <label class="checkup-chip"><input type="checkbox" value="開刀"> 開刀</label>
-                    <label class="checkup-chip"><input type="checkbox" value="接種疫苗前"> 接種疫苗前</label>
-                    <label class="checkup-chip"><input type="checkbox" value="變得愛喝水"> 變得愛喝水</label>
-                    <label class="checkup-chip"><input type="checkbox" value="尿量變多"> 尿量變多</label>
-                    <label class="checkup-chip"><input type="checkbox" value="食慾變差或暴增"> 食慾變差或暴增</label>
-                    <label class="checkup-chip"><input type="checkbox" value="精神萎靡"> 精神萎靡</label>
-                    <label class="checkup-chip"><input type="checkbox" value="不愛走動"> 不愛走動</label>
-                    <label class="checkup-chip"><input type="checkbox" value="摸到不明腫塊"> 摸到不明腫塊</label>
-                    <label class="checkup-chip"><input type="checkbox" value="走路一跛一跛"> 走路一跛一跛</label>
-                    <label class="checkup-chip"><input type="checkbox" value="頻繁甩頭抓耳朵"> 頻繁甩頭抓耳朵</label>
-                    <label class="checkup-chip"><input type="checkbox" value="掉毛嚴重"> 掉毛嚴重</label>
-                    <label class="checkup-chip"><input type="checkbox" value="有異味"> 有異味</label>
-                    <label class="checkup-chip"><input type="checkbox" value="反覆嘔吐"> 反覆嘔吐</label>
-                    <label class="checkup-chip"><input type="checkbox" value="軟便拉肚子"> 軟便拉肚子</label>
-                    <label class="checkup-chip"><input type="checkbox" value="咳嗽"> 咳嗽</label>
-                    <label class="checkup-chip"><input type="checkbox" value="喘氣聲變大"> 喘氣聲變大</label>
-                    <label class="checkup-chip"><input type="checkbox" value="運動一下就很容易累"> 運動一下就很容易累</label>
+            </details>
+            <details style="margin-bottom: 12px;">
+                <summary data-i18n="lblCheckupReason" style="font-size: 0.95rem;">檢查原因（可複選）</summary>
+                <div class="faq-content">
+                    <div class="checkup-chips" id="chk-reason-chips">
+                        <label class="checkup-chip"><input type="checkbox" value="定期追蹤（年度／半年健檢）"> 定期追蹤（年度／半年健檢）</label>
+                        <label class="checkup-chip"><input type="checkbox" value="洗牙"> 洗牙</label>
+                        <label class="checkup-chip"><input type="checkbox" value="結紮"> 結紮</label>
+                        <label class="checkup-chip"><input type="checkbox" value="拔牙"> 拔牙</label>
+                        <label class="checkup-chip"><input type="checkbox" value="開刀"> 開刀</label>
+                        <label class="checkup-chip"><input type="checkbox" value="接種疫苗前"> 接種疫苗前</label>
+                        <label class="checkup-chip"><input type="checkbox" value="變得愛喝水"> 變得愛喝水</label>
+                        <label class="checkup-chip"><input type="checkbox" value="尿量變多"> 尿量變多</label>
+                        <label class="checkup-chip"><input type="checkbox" value="食慾變差或暴增"> 食慾變差或暴增</label>
+                        <label class="checkup-chip"><input type="checkbox" value="精神萎靡"> 精神萎靡</label>
+                        <label class="checkup-chip"><input type="checkbox" value="不愛走動"> 不愛走動</label>
+                        <label class="checkup-chip"><input type="checkbox" value="摸到不明腫塊"> 摸到不明腫塊</label>
+                        <label class="checkup-chip"><input type="checkbox" value="走路一跛一跛"> 走路一跛一跛</label>
+                        <label class="checkup-chip"><input type="checkbox" value="頻繁甩頭抓耳朵"> 頻繁甩頭抓耳朵</label>
+                        <label class="checkup-chip"><input type="checkbox" value="掉毛嚴重"> 掉毛嚴重</label>
+                        <label class="checkup-chip"><input type="checkbox" value="有異味"> 有異味</label>
+                        <label class="checkup-chip"><input type="checkbox" value="反覆嘔吐"> 反覆嘔吐</label>
+                        <label class="checkup-chip"><input type="checkbox" value="軟便拉肚子"> 軟便拉肚子</label>
+                        <label class="checkup-chip"><input type="checkbox" value="咳嗽"> 咳嗽</label>
+                        <label class="checkup-chip"><input type="checkbox" value="喘氣聲變大"> 喘氣聲變大</label>
+                        <label class="checkup-chip"><input type="checkbox" value="運動一下就很容易累"> 運動一下就很容易累</label>
+                    </div>
+                    <input type="text" id="chk-reason-custom" class="auto-save" style="margin-top: 8px; width:100%; box-sizing:border-box; border:1px solid #ffe5df; padding:10px; border-radius:10px; font-family:'Poppins';" placeholder="其他原因（可自填）...">
                 </div>
-                <input type="text" id="chk-reason-custom" class="auto-save" style="margin-top: 8px;" placeholder="其他原因（可自填）...">
-            </div>
+            </details>
             <div class="deworm-row" style="margin-bottom: 12px;">
                 <div class="info-field">
                     <label data-i18n="lblUploadPdf">Upload PDF Report</label>
@@ -2340,8 +2349,8 @@
                 lblMyVetStars: "評分",
                 phMyVetName: "輸入或選擇獸醫院名稱...",
                 phMyVetNote: "寫下看診心得、醫師態度或注意事項給自己參考...",
-                lblCheckupDate: "健檢日期",
-                lblNextCheckup: "下次健檢時間",
+                lblCheckupDate: "檢查日期",
+                lblNextCheckup: "下次檢查日期",
                 lblUploadPdf: "上傳報告（PDF檔）",
                 lblUploadImg: "上傳檢查影像",
                 kgColStage: "生命階段／類型",
@@ -2528,6 +2537,7 @@
             updateFoodCalc();
             updateRoutineTitle();
             renderHealthHistory();
+        highlightDewormRow();
             highlightDewormRow();
             highlightExerciseRow();
             if (typeof showFaqCategory === 'function') {
@@ -2892,6 +2902,7 @@
             localStorage.setItem('dogData_healthHistory', JSON.stringify(history));
 
             renderHealthHistory();
+        highlightDewormRow();
             const lang = localStorage.getItem('dogCareLang') || 'en';
             const saveBtnSpan = document.querySelector('[data-i18n="btnSaveHealth"]');
             saveBtnSpan.textContent = translations[lang].healthSavedMsg;
@@ -3503,7 +3514,7 @@
                 ? `<div style="text-align:center; margin-top:12px;"><button type="button" class="btn-health btn-health-view" style="max-width:280px; margin:0 auto;" onclick="showMoreVets()">${moreBtnText}</button></div>`
                 : '';
 
-            container.innerHTML = mapSearchBanner + countSummary + cardsHtml + moreBtnHtml;
+            container.innerHTML = mapSearchBanner + cardsHtml + moreBtnHtml + countSummary;
         }
 
         // 4. 全自動存檔邏輯 (TPM 精華)
