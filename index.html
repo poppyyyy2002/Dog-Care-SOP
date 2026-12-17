@@ -261,6 +261,38 @@
             }
         }
 
+        button,
+        .btn-tool,
+        .btn-health,
+        .lang-btn,
+        .faq-cat-btn,
+        .mode-tab,
+        .time-dropdown-btn {
+            transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease, background-color 0.2s ease;
+        }
+
+        button:active,
+        .btn-tool:active,
+        .btn-health:active,
+        .lang-btn:active,
+        .faq-cat-btn:active,
+        .mode-tab:active,
+        .time-dropdown-btn:active {
+            transform: scale(0.92);
+        }
+
+        .star-rating {
+            display: inline-flex;
+            gap: 6px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #ddd;
+        }
+
+        .star-rating .star.active {
+            color: #f59e0b;
+        }
+
         .floating-nav {
             position: fixed;
             left: 10px;
@@ -329,7 +361,39 @@
         }
 
         @media (max-width: 1280px) {
-            .floating-nav {
+            button,
+        .btn-tool,
+        .btn-health,
+        .lang-btn,
+        .faq-cat-btn,
+        .mode-tab,
+        .time-dropdown-btn {
+            transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease, background-color 0.2s ease;
+        }
+
+        button:active,
+        .btn-tool:active,
+        .btn-health:active,
+        .lang-btn:active,
+        .faq-cat-btn:active,
+        .mode-tab:active,
+        .time-dropdown-btn:active {
+            transform: scale(0.92);
+        }
+
+        .star-rating {
+            display: inline-flex;
+            gap: 6px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #ddd;
+        }
+
+        .star-rating .star.active {
+            color: #f59e0b;
+        }
+
+        .floating-nav {
                 display: none;
             }
         }
@@ -854,16 +918,26 @@
             }
 
             .routine-grid {
-                grid-template-columns: 1fr 1fr !important;
-                gap: 10px !important;
+                grid-template-columns: repeat(3, 1fr) !important;
+                gap: 6px !important;
             }
 
             .time-slot {
-                border: 1.5px solid #d8beb9 !important;
+                border: 1px solid #d8beb9 !important;
                 background: #ffffff !important;
-                padding: 8px 12px !important;
+                padding: 4px 8px !important;
+                border-radius: 6px !important;
                 break-inside: avoid;
                 page-break-inside: avoid;
+            }
+
+            .time-label {
+                width: 48px !important;
+                font-size: 0.75rem !important;
+            }
+
+            .activity-input {
+                font-size: 0.75rem !important;
             }
 
             .activity-input::placeholder {
@@ -1103,17 +1177,19 @@
         <a href="#sec-profile"><i class="fa-solid fa-dog"></i> <span data-i18n="profileTitle">狗狗檔案</span></a>
         <a href="#sec-checklist"><i class="fa-solid fa-list-check"></i> <span data-i18n="checklistTitle">必備清單</span></a>
         <a href="#sec-medical"><i class="fa-solid fa-kit-medical"></i> <span data-i18n="medCareTitle">醫療與照顧</span></a>
+        <a href="#sec-logs"><i class="fa-solid fa-clipboard-list"></i> <span data-i18n="logsTitle">日常管理紀錄</span></a>
+        <a href="#sec-health-checkup"><i class="fa-solid fa-file-medical"></i> <span data-i18n="checkupTitle">健康檢查紀錄</span></a>
+        <a href="#sec-kibble-guide"><i class="fa-solid fa-bone"></i> <span data-i18n="kibbleGuideTitle">狗狗飼料建議表</span></a>
         <a href="#sec-exercise"><i class="fa-solid fa-person-running"></i> <span
                 data-i18n="exerciseTitle">活動量與休息時間</span></a>
         <a href="#sec-calc"><i class="fa-solid fa-bowl-food"></i> <span data-i18n="kibbleTitle">飲食計算機</span></a>
         <a href="#sec-calc"><i class="fa-solid fa-notes-medical"></i> <span data-i18n="healthTitle">驅蟲 / 看診紀錄</span></a>
         <a href="#sec-deworm"><i class="fa-solid fa-pills"></i> <span data-i18n="dewormTableTitle">狗狗驅蟲藥</span></a>
+        <a href="#routineSection"><i class="fa-solid fa-calendar-days"></i> <span
+                data-i18n="routineTitle">每日作息表</span></a>
         <a href="#sec-training"><i class="fa-solid fa-graduation-cap"></i> <span
                 data-i18n="trainingTitle">基礎訓練小技巧</span></a>
         <a href="#sec-faq"><i class="fa-solid fa-circle-question"></i> <span data-i18n="faqTitle">常見問答 Q&A</span></a>
-        <a href="#sec-logs"><i class="fa-solid fa-clipboard-list"></i> <span data-i18n="logsTitle">日常管理紀錄</span></a>
-        <a href="#routineSection"><i class="fa-solid fa-calendar-days"></i> <span
-                data-i18n="routineTitle">每日作息表</span></a>
     </nav>
 
     <div class="container">
@@ -1284,6 +1360,132 @@
                             data-i18n="btnSearchVet">搜尋</span></button>
                 </div>
                 <div id="vet-results"></div>
+                <div style="margin-top: 25px; padding-top: 20px; border-top: 2px dashed #ffe5df;">
+                    <h4 style="color: #7a5a58; margin: 0 0 12px 0; text-align: center;" data-i18n="vetReviewTitle">⭐ 我的獸醫院評價與筆記</h4>
+                    <div class="deworm-row" style="margin-bottom: 10px;">
+                        <input type="text" id="my-vet-name" class="auto-save" style="padding:10px; border:1px solid #ffe5df; border-radius:10px; font-family:'Poppins';" data-i18n-placeholder="phMyVetName" placeholder="輸入或選擇獸醫院名稱...">
+                        <div style="display:flex; align-items:center; justify-content:center; gap:10px; background:#fff9f7; border:1px solid #ffe5df; border-radius:10px; padding:6px 12px;">
+                            <span style="font-size:0.85rem; color:#7a5a58; font-weight:700;" data-i18n="lblMyVetStars">評分：</span>
+                            <div class="star-rating" id="myVetStars">
+                                <span class="star" onclick="setVetStars(1)">★</span>
+                                <span class="star" onclick="setVetStars(2)">★</span>
+                                <span class="star" onclick="setVetStars(3)">★</span>
+                                <span class="star" onclick="setVetStars(4)">★</span>
+                                <span class="star" onclick="setVetStars(5)">★</span>
+                            </div>
+                        </div>
+                    </div>
+                    <textarea id="my-vet-note" class="auto-save" style="height: 80px;" data-i18n-placeholder="phMyVetNote" placeholder="寫下看診心得、醫師態度或注意事項給自己參考..."></textarea>
+                    <div class="health-actions" style="margin-top: 10px;">
+                        <button type="button" class="btn-health btn-health-save" onclick="saveMyVetReview(this)"><i class="fa-solid fa-floppy-disk"></i> <span data-i18n="btnSave">Save</span></button>
+                        <button type="button" class="btn-health btn-health-view" onclick="toggleLogHistory('vetReviewHistoryBox', 'vetReview')"><i class="fa-solid fa-clock-rotate-left"></i> <span data-i18n="btnViewHealth">View History</span></button>
+                    </div>
+                    <div id="vetReviewHistoryBox" class="health-history-box"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-box" id="sec-logs">
+            <h2 data-i18n="logsTitle">Management Logs</h2>
+            <p class="section-subnote" data-i18n="logsSubnote">Record everything about your dog. 🐷</p>
+            <div class="logger-grid">
+                <div>
+                    <h4 style="color: #7a5a58; margin-bottom: 10px;"><i class="fa-solid fa-wallet"></i> <span data-i18n="expTitle">Expenses Tracker</span></h4>
+                    <div class="log-split">
+                        <div id="exp-structured" class="structured-inputs">
+                            <input type="date" id="exp-date" class="auto-save">
+                            <select id="exp-cat" class="auto-save">
+                                <option value="飼料 / Kibble" data-i18n="expCatKibble">Kibble</option>
+                                <option value="零食 / Treats" data-i18n="expCatTreats">Treats</option>
+                                <option value="玩具 / Toys" data-i18n="expCatToys">Toys</option>
+                                <option value="醫療 / Medical" data-i18n="expCatMedical">Medical</option>
+                                <option value="美容 / Grooming" data-i18n="expCatGrooming">Grooming</option>
+                                <option value="日用品 / Supplies" data-i18n="expCatSupplies">Supplies</option>
+                                <option value="其他 / Other" data-i18n="expCatOther">Other</option>
+                            </select>
+                            <input type="number" id="exp-amount" class="auto-save" data-i18n-placeholder="phExpAmount" placeholder="Amount ($)">
+                        </div>
+                        <textarea id="log-exp" class="auto-save" style="height: 100%; min-height: 120px;" data-i18n-placeholder="phExp" placeholder="May 12: Kibble $50&#10;May 15: Toys $20..."></textarea>
+                    </div>
+                    <div class="health-actions" style="margin-top: 10px;">
+                        <button type="button" class="btn-health btn-health-save" onclick="saveLogEntry('exp', this)"><i class="fa-solid fa-floppy-disk"></i> <span data-i18n="btnSave">Save</span></button>
+                        <button type="button" class="btn-health btn-health-view" onclick="toggleLogHistory('expHistoryBox', 'exp')"><i class="fa-solid fa-clock-rotate-left"></i> <span data-i18n="btnViewHealth">View History</span></button>
+                    </div>
+                    <div id="expHistoryBox" class="health-history-box"></div>
+                </div>
+                <div>
+                    <h4 style="color: #7a5a58; margin-bottom: 10px;"><i class="fa-solid fa-chart-line"></i> <span data-i18n="weightTrendTitle">Weight Trend</span></h4>
+                    <div class="log-split">
+                        <div id="weight-structured" class="structured-inputs">
+                            <input type="date" id="weight-date" class="auto-save">
+                            <input type="number" step="0.1" id="weight-val" class="auto-save" data-i18n-placeholder="phWeightVal" placeholder="Weight (kg)">
+                        </div>
+                        <textarea id="log-weight" class="auto-save" style="height: 100%; min-height: 120px;" data-i18n-placeholder="phWeightTrend" placeholder="Week 1: 5.0kg&#10;Week 2: 5.2kg..."></textarea>
+                    </div>
+                    <div class="health-actions" style="margin-top: 10px;">
+                        <button type="button" class="btn-health btn-health-save" onclick="saveLogEntry('weight', this)"><i class="fa-solid fa-floppy-disk"></i> <span data-i18n="btnSave">Save</span></button>
+                        <button type="button" class="btn-health btn-health-view" onclick="toggleLogHistory('weightHistoryBox', 'weight')"><i class="fa-solid fa-clock-rotate-left"></i> <span data-i18n="btnViewHealth">View History</span></button>
+                    </div>
+                    <div id="weightHistoryBox" class="health-history-box"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-box" id="sec-health-checkup">
+            <h2 data-i18n="checkupTitle">Health Checkup Records</h2>
+            <div class="deworm-row" style="margin-bottom: 12px;">
+                <div class="info-field">
+                    <label data-i18n="lblCheckupDate">Checkup Date</label>
+                    <input type="date" id="chk-date" class="auto-save">
+                </div>
+                <div class="info-field">
+                    <label data-i18n="lblNextCheckup">Next Checkup Date</label>
+                    <input type="date" id="chk-next-date" class="auto-save">
+                </div>
+            </div>
+            <div class="deworm-row" style="margin-bottom: 12px;">
+                <div class="info-field">
+                    <label data-i18n="lblUploadPdf">Upload PDF Report</label>
+                    <input type="file" id="chk-pdf" accept=".pdf,application/pdf" onchange="handleCheckupFile(this, 'pdf')">
+                    <small id="chk-pdf-name" style="color:#5d688a; display:block; margin-top:4px;"></small>
+                </div>
+                <div class="info-field">
+                    <label data-i18n="lblUploadImg">Upload Medical Image</label>
+                    <input type="file" id="chk-img" accept="image/*" onchange="handleCheckupFile(this, 'img')">
+                    <img id="chk-img-preview" style="display:none; max-height:90px; margin-top:6px; border-radius:10px; border:1px solid #ffe5df;" alt="Preview">
+                </div>
+            </div>
+            <div class="info-field">
+                <label data-i18n="lblVetNotes">Vet Notes / Instructions</label>
+                <textarea id="chk-notes" class="auto-save" style="height: 85px;" data-i18n-placeholder="phVetNotes" placeholder="Doctor's instructions..."></textarea>
+            </div>
+            <div class="health-actions" style="margin-top: 12px; max-width: 420px; margin-left: auto; margin-right: auto;">
+                <button type="button" class="btn-health btn-health-save" onclick="saveCheckupRecord(this)"><i class="fa-solid fa-floppy-disk"></i> <span data-i18n="btnSave">Save</span></button>
+                <button type="button" class="btn-health btn-health-view" onclick="toggleLogHistory('checkupHistoryBox', 'checkup')"><i class="fa-solid fa-clock-rotate-left"></i> <span data-i18n="btnViewHealth">View History</span></button>
+            </div>
+            <div id="checkupHistoryBox" class="health-history-box"></div>
+        </div>
+
+        <div class="section-box" id="sec-kibble-guide">
+            <h2 data-i18n="kibbleGuideTitle">Dog Kibble Guide</h2>
+            <div style="overflow-x: auto;">
+                <table class="exercise-table">
+                    <thead>
+                        <tr>
+                            <th data-i18n="kgColStage">Life Stage / Type</th>
+                            <th data-i18n="kgColFeature">Key Nutrition</th>
+                            <th data-i18n="kgColMeals">Daily Meals</th>
+                            <th data-i18n="kgColTips">Feeding Tips</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td data-i18n="kgR1C1">Puppy (&lt;1 yr)</td><td data-i18n="kgR1C2">High protein, calcium, DHA</td><td data-i18n="kgR1C3">3–4 meals</td><td data-i18n="kgR1C4">Soak kibble for young pups; small-bite formula.</td></tr>
+                        <tr><td data-i18n="kgR2C1">Adult (1–7 yrs)</td><td data-i18n="kgR2C2">Balanced protein &amp; fat</td><td data-i18n="kgR2C3">2 meals</td><td data-i18n="kgR2C4">Adjust by activity level &amp; stool firmness.</td></tr>
+                        <tr><td data-i18n="kgR3C1">Senior (7+ yrs)</td><td data-i18n="kgR3C2">Lower calories, glucosamine</td><td data-i18n="kgR3C3">2 meals</td><td data-i18n="kgR3C4">Easy-to-digest, joint &amp; kidney support.</td></tr>
+                        <tr><td data-i18n="kgR4C1">Pregnant / Lactating</td><td data-i18n="kgR4C2">High energy &amp; calcium</td><td data-i18n="kgR4C3">3–4 meals</td><td data-i18n="kgR4C4">Feed puppy/lactating formula; keep water full.</td></tr>
+                        <tr><td data-i18n="kgR5C1">Weight Control</td><td data-i18n="kgR5C2">High fiber, low fat</td><td data-i18n="kgR5C3">2 meals</td><td data-i18n="kgR5C4">Measure portions strictly; limit treats.</td></tr>
+                    </tbody>
+                </table>
             </div>
         </div>
 
@@ -1877,6 +2079,25 @@
                 chk5Desc: `<ul class="checklist-list"><li>Escape-proof harness and a collar with an ID tag.</li><li>Fixed-length leash around 1.5 to 2 meters.</li><li>Poop bags and a safety light.</li></ul>`,
                 chk6Title: "🏠 Home Safety Check",
                 chk6Desc: `<ul class="checklist-list"><li>Store hazards away: keep electrical cords, cleaners, medications, plastic bags, and toxic foods (chocolate, onions, grapes, xylitol) in cabinets or high places.</li><li>Slip & fall prevention: secure balcony and window gaps.</li><li>Place non-slip mats on smooth tile floors in play areas to protect joints.</li><li>Set up a quiet corner with a bed (or crate), water bowl, and pee pad so your dog has a safe retreat.</li></ul>`,
+                checkupTitle: "Health Checkup Records",
+                kibbleGuideTitle: "Dog Kibble Guide",
+                vetReviewTitle: "⭐ My Vet Clinic Reviews & Notes",
+                phMyVetName: "Enter or select clinic name...",
+                lblMyVetStars: "Rating:",
+                phMyVetNote: "Write visit notes, doctor's attitude, or reminders...",
+                lblCheckupDate: "Checkup Date",
+                lblNextCheckup: "Next Checkup Date",
+                lblUploadPdf: "Upload PDF Report",
+                lblUploadImg: "Upload Medical Image",
+                kgColStage: "Life Stage / Type",
+                kgColFeature: "Key Nutrition",
+                kgColMeals: "Daily Meals",
+                kgColTips: "Feeding Tips",
+                kgR1C1: "Puppy (<1 yr)", kgR1C2: "High protein, calcium, DHA", kgR1C3: "3–4 meals", kgR1C4: "Soak kibble for young pups; small-bite formula.",
+                kgR2C1: "Adult (1–7 yrs)", kgR2C2: "Balanced protein & fat", kgR2C3: "2 meals", kgR2C4: "Adjust by activity level & stool firmness.",
+                kgR3C1: "Senior (7+ yrs)", kgR3C2: "Lower calories, glucosamine", kgR3C3: "2 meals", kgR3C4: "Easy-to-digest, joint & kidney support.",
+                kgR4C1: "Pregnant / Lactating", kgR4C2: "High energy & calcium", kgR4C3: "3–4 meals", kgR4C4: "Feed puppy/lactating formula; keep water full.",
+                kgR5C1: "Weight Control", kgR5C2: "High fiber, low fat", kgR5C3: "2 meals", kgR5C4: "Measure portions strictly; limit treats.",
                 medCareTitle: "Medical & Care",
                 medCareSubnote: "Be prepared ahead of time—just in case of emergencies! 👨🏻‍⚕️",
                 vetFinderTitle: "🏥 Vet Clinic Finder",
@@ -2012,15 +2233,34 @@
                 chk1Title: "🍴 食物",
                 chk1Desc: `<ul class="checklist-list"><li>食碗與水碗各一（選擇不鏽鋼或陶瓷材質，底部有止滑）</li><li>原本吃的同品牌飼料，前 3 至 5 天避免換糧，降低腸胃不適</li><li>挑選成分單純、易剝小塊的肉乾或凍乾當作訓練用小零食</li></ul>`,
                 chk2Title: "😴 睡眠與安全感",
-                chk2Desc: `<ul class="checklist-list"><li>舒適的睡墊，尺寸以狗狗能完全伸展身體為準。</li><li>準備航空運輸籠、柵欄或圍片，限制狗狗活動範圍並建立安全感</li></ul>`,
+                chk2Desc: `<ul class="checklist-list"><li>舒適的睡墊，尺寸需要狗狗能完全伸展身體</li><li>準備航空運輸籠、柵欄或圍片，限制狗狗活動範圍並建立安全感</li></ul>`,
                 chk3Title: "🧼 清潔與衛生用品",
-                chk3Desc: `<ul class="checklist-list"><li>尿布墊和便盆（帶網格的便盆防止幼犬撕咬尿布墊）</li><li>寵物專用濕紙巾</li><li>寵物洗毛精</li><li>吸水毛巾</li><li>除臭清潔劑（避免狗狗在同一處重複亂尿）</li><li>指甲剪與美容剪刀（依毛毛長短挑選針梳或排梳；指甲剪附安全擋片）</li></ul>`,
+                chk3Desc: `<ul class="checklist-list"><li>尿布墊和便盆（帶網格的便盆防止幼犬撕咬尿布墊）</li><li>寵物專用濕紙巾</li><li>寵物洗毛精</li><li>吸水毛巾</li><li>除臭清潔劑（避免狗狗在同一處重複亂尿）</li><li>依毛毛長短挑選針梳或排梳</li><li>指甲剪與美容剪刀（指甲剪需附安全擋片）</li></ul>`,
                 chk4Title: "🏥 醫療準備",
-                chk4Desc: `<ul class="checklist-list"><li>查詢離家最近 24 小時獸醫院的電話與地址，以及準備堅固的外出籠。</li><li>適應 7～10 天後健康檢查（基礎理學檢查、糞便寄生蟲檢查、傳染病快篩）</li><li>提供前預防注射手冊、驅蟲紀錄或晶片資料帶給獸醫師評估</li><li>植入晶片與寵物登記</li><li>每年施打狂犬病疫苗</li><li>狗狗若六個月以上由獸醫評估絕育</li></ul>`,
+                chk4Desc: `<ul class="checklist-list"><li>查詢離家最近 24 小時獸醫院的電話與地址（可以在下方「獸醫院查詢」區塊直接搜尋）</li><li>準備堅固的外出籠。</li><li>適應 7～10 天後健康檢查（基礎理學檢查、糞便寄生蟲檢查、傳染病快篩）</li><li>提供前預防注射手冊、驅蟲紀錄或晶片資料帶給獸醫師評估</li><li>植入晶片與寵物登記</li><li>每年施打狂犬病疫苗</li><li>狗狗若六個月以上由獸醫評估絕育</li></ul>`,
                 chk5Title: "🐕‍🦺 外出",
                 chk5Desc: `<ul class="checklist-list"><li>外出使用防掙脫胸背帶與掛名牌的項圈</li><li>約 1.5 至 2 公尺的固定長度牽繩</li><li>撿便袋以及警示燈</li></ul>`,
                 chk6Title: "🏠 環境安全檢查",
                 chk6Desc: `<ul class="checklist-list"><li>將電線、清潔劑、藥物、塑膠袋，以及對狗有毒的食物（如巧克力、洋蔥、葡萄、木糖醇）收進櫃子或高處，避免誤食或觸電</li><li>防滑與防墜：確認陽台與窗戶縫隙安全</li><li>磁磚等光滑地板，在活動區鋪設防滑墊，保護關節</li><li>在安靜的角落，擺放睡窩（或運輸籠）、水碗與尿布墊，讓狗狗有能夠躲藏休息的區域</li></ul>`,
+                checkupTitle: "健康檢查紀錄",
+                kibbleGuideTitle: "狗狗飼料建議表",
+                vetReviewTitle: "⭐ 我的獸醫院評價與筆記",
+                phMyVetName: "輸入或選擇獸醫院名稱...",
+                lblMyVetStars: "評分：",
+                phMyVetNote: "寫下看診心得、醫師態度或注意事項給自己參考...",
+                lblCheckupDate: "健檢日期",
+                lblNextCheckup: "下次健檢時間",
+                lblUploadPdf: "上傳 PDF 報告",
+                lblUploadImg: "上傳檢查影像",
+                kgColStage: "生命階段／類型",
+                kgColFeature: "營養重點",
+                kgColMeals: "建議餐數",
+                kgColTips: "餵食建議",
+                kgR1C1: "幼犬（1 歲以下）", kgR1C2: "高蛋白、鈣質、DHA", kgR1C3: "3–4 餐", kgR1C4: "剛斷奶可先泡軟飼料，選擇小顆粒配方。",
+                kgR2C1: "成犬（1–7 歲）", kgR2C2: "均衡蛋白質與脂肪", kgR2C3: "2 餐", kgR2C4: "依活動量與便便軟硬度微調份量。",
+                kgR3C1: "高齡犬（7 歲以上）", kgR3C2: "低脂低卡、葡萄糖胺", kgR3C3: "2 餐", kgR3C4: "好消化配方，兼顧關節與腎臟保養。",
+                kgR4C1: "懷孕／哺乳犬", kgR4C2: "高熱量、高鈣質", kgR4C3: "3–4 餐", kgR4C4: "可改餵幼母犬專用糧，並隨時補充乾淨飲水。",
+                kgR5C1: "體重控制／減重", kgR5C2: "高纖維、低脂肪", kgR5C3: "2 餐", kgR5C4: "嚴格秤重定時定量，減少額外零食。",
                 medCareTitle: "醫療與照顧",
                 medCareSubnote: "防範於未然！先準備好以備不時之需。👨🏻‍⚕️",
                 vetFinderTitle: "🏥 獸醫院查詢",
@@ -2040,7 +2280,7 @@
                 tr2c1: "中能量犬種", tr2c2: "45 - 60 分鐘", tr2c3: `<ul class="checklist-list"><li>散步、快走、嗅聞、拉扯玩具、益智漏食玩具、基礎定點與召回訓練</li></ul>`, tr2c4: "12-14 小時", tr2c5: `<ul class="checklist-list"><li>短腿犬種減少上下樓梯和跳躍，保護脊椎與關節</li></ul>`,
                 trLowc1: "低能量／小型犬", trLowc2: "20 - 40 分鐘", trLowc3: `<ul class="checklist-list"><li>輕鬆散步、尋寶遊戲、輕量互動玩具</li><li>避免高強度奔跑或追逐</li></ul>`, trLowc4: "12-14 小時", trLowc5: `<ul class="checklist-list"><li>短吻犬散熱能力比較差，不要在炎熱天氣外出，避免中暑與呼吸急促</li><li>體型小易失溫，休息區域需注意保暖</li></ul>`,
                 tr3c1: "幼犬", tr3c2: "短時間多次", tr3c3: `<ul class="checklist-list"><li>社會化訓練：接觸不同聲音、材質、人類與已打完疫苗的狗狗</li><li>籠內訓練、定點如廁、咬合力控制</li></ul>`, tr3c4: "18-20 小時", tr3c5: `<ul class="checklist-list"><li>骨骼還在生長，避免爬樓梯、跳沙發或長距離跑步</li><li>睡眠時會分泌生長激素，睡覺時不要隨意吵醒</li></ul>`,
-                tr4c1: "高齡犬", tr4c2: "30 - 45 分鐘", tr4c3: `<ul class="checklist-list"><li>慢慢散步、嗅聞探索維持大腦活絡、每日肌肉按摩、關節被動伸展</li></ul>`, tr4c4: "16-18 小時", tr4c5: `<ul class="checklist-list"><li>選擇具備支撐力的床墊，減輕關節壓迫</li><li>地板鋪設防滑墊，食碗與水碗可適當墊高減少頸椎負擔</li></ul>`,
+                tr4c1: "高齡犬", tr4c2: "30 - 45 分鐘", tr4c3: `<ul class="checklist-list"><li>慢慢散步和嗅聞探索維持大腦活絡</li><li>每日肌肉按摩、關節被動伸展</li></ul>`, tr4c4: "16-18 小時", tr4c5: `<ul class="checklist-list"><li>選擇具備支撐力的床墊，減輕關節壓迫</li><li>地板鋪設防滑墊</li><li>食碗與水碗適當墊高減少頸椎負擔</li></ul>`,
                 kibbleTitle: "飲食計算機",
                 kibbleDesc: "依據狗狗檔案填寫的體重計算",
                 kibbleNote: "（預估每 1 公斤體重約需 12 克）",
@@ -2337,6 +2577,74 @@
             if (currentBrand && filtered.some(b => b.name === currentBrand)) {
                 brandSelect.value = currentBrand;
             }
+        }
+
+        let currentVetStars = 5;
+        function setVetStars(n) {
+            currentVetStars = n;
+            document.querySelectorAll('#myVetStars .star').forEach((s, idx) => {
+                s.classList.toggle('active', idx < n);
+            });
+        }
+
+        function saveMyVetReview(btn) {
+            const name = (document.getElementById('my-vet-name')?.value || '').trim();
+            const note = (document.getElementById('my-vet-note')?.value || '').trim();
+            if (!name && !note) return;
+            const history = JSON.parse(localStorage.getItem('dogData_vetReviewHistory') || '[]');
+            const now = new Date();
+            const timeStr = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            const starsStr = '★'.repeat(currentVetStars) + '☆'.repeat(5 - currentVetStars);
+            history.unshift({ time: timeStr, text: `${name || '-'}｜${starsStr}\n${note}` });
+            localStorage.setItem('dogData_vetReviewHistory', JSON.stringify(history));
+            renderLogHistory('vetReviewHistoryBox', 'vetReview');
+            const lang = localStorage.getItem('dogCareLang') || 'en';
+            const span = btn.querySelector('span');
+            span.textContent = translations[lang].healthSavedMsg;
+            setTimeout(() => { span.textContent = translations[localStorage.getItem('dogCareLang') || 'en'].btnSave; }, 1200);
+        }
+
+        let checkupPdfName = '';
+        let checkupImgData = '';
+        function handleCheckupFile(input, type) {
+            const file = input.files[0];
+            if (!file) return;
+            if (type === 'pdf') {
+                checkupPdfName = file.name;
+                document.getElementById('chk-pdf-name').textContent = `📄 ${file.name}`;
+            } else {
+                const reader = new FileReader();
+                reader.onload = e => {
+                    checkupImgData = e.target.result;
+                    const img = document.getElementById('chk-img-preview');
+                    img.src = checkupImgData;
+                    img.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function saveCheckupRecord(btn) {
+            const d = document.getElementById('chk-date')?.value || '';
+            const nextD = document.getElementById('chk-next-date')?.value || '';
+            const notes = (document.getElementById('chk-notes')?.value || '').trim();
+            if (!d && !nextD && !notes && !checkupPdfName && !checkupImgData) return;
+            const history = JSON.parse(localStorage.getItem('dogData_checkupHistory') || '[]');
+            const now = new Date();
+            const timeStr = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            const lines = [];
+            if (d) lines.push(`健檢日期：${d}`);
+            if (nextD) lines.push(`下次健檢：${nextD}`);
+            if (checkupPdfName) lines.push(`PDF 報告：${checkupPdfName}`);
+            if (checkupImgData) lines.push(`已附檢查影像`);
+            if (notes) lines.push(`醫囑：${notes}`);
+            history.unshift({ time: timeStr, text: lines.join('\n') });
+            localStorage.setItem('dogData_checkupHistory', JSON.stringify(history));
+            renderLogHistory('checkupHistoryBox', 'checkup');
+            const lang = localStorage.getItem('dogCareLang') || 'en';
+            const span = btn.querySelector('span');
+            span.textContent = translations[lang].healthSavedMsg;
+            setTimeout(() => { span.textContent = translations[localStorage.getItem('dogCareLang') || 'en'].btnSave; }, 1200);
         }
 
         function saveLogEntry(type, btn) {
