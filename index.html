@@ -499,7 +499,24 @@
         .vet-name {
             font-size: 1.15rem;
             font-weight: 700;
-            color: #5d688a;
+            color: #7a5a58;
+        }
+        .diary-card {
+            margin-top: 25px;
+            background: #fff9f7;
+            border: 1px solid #ffe5df;
+            border-radius: 16px;
+            padding: 20px;
+        }
+        .diary-top-row {
+            display: grid;
+            grid-template-columns: 1.6fr 1.2fr auto;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        @media (max-width: 768px) {
+            .diary-top-row { grid-template-columns: 1fr; }
         }
 
         .vet-meta {
@@ -1419,21 +1436,21 @@
                             data-i18n="btnSearchVet">搜尋</span></button>
                 </div>
                 <div id="vet-results"></div>
-                <div style="margin-top: 25px; padding-top: 20px; border-top: 2px dashed #ffe5df;">
-                    <h4 id="vetDiaryHeading" style="color: #7a5a58; margin: 0 0 12px 0; text-align: center;" data-i18n="vetReviewTitle">看診日記</h4>
-                    <div class="deworm-row" style="margin-bottom: 10px; align-items: center;">
-                        <input type="text" id="my-vet-name" list="vetNamesList" class="auto-save" style="padding:10px; border:1px solid #ffe5df; border-radius:10px; font-family:'Poppins';" data-i18n-placeholder="phMyVetName" placeholder="輸入或選擇獸醫院名稱...">
+                <div class="diary-card">
+                    <h4 id="vetDiaryHeading" style="color: #7a5a58; margin: 0 0 14px 0; text-align: center; font-size: 1.1rem;" data-i18n="vetReviewTitle">看診日記</h4>
+                    <div class="diary-top-row">
+                        <input type="text" id="my-vet-name" list="vetNamesList" class="auto-save" style="width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid #ffe5df; border-radius:10px; font-family:'Poppins'; background:white;" data-i18n-placeholder="phMyVetName" placeholder="輸入或選擇獸醫院名稱...">
                         <datalist id="vetNamesList"></datalist>
-                        <input type="date" id="my-vet-date" class="auto-save" style="padding:10px; border:1px solid #ffe5df; border-radius:10px; font-family:'Poppins'; background:white;">
-                    </div>
-                    <div style="display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:10px;">
-                        <span style="font-size:0.9rem; color:#7a5a58; font-weight:700;" data-i18n="lblMyVetStars">評分</span>
-                        <div class="star-rating" id="myVetStars">
-                            <span class="star active" onclick="setVetStars(1)"><i class="fa-solid fa-bone"></i></span>
-                            <span class="star active" onclick="setVetStars(2)"><i class="fa-solid fa-bone"></i></span>
-                            <span class="star active" onclick="setVetStars(3)"><i class="fa-solid fa-bone"></i></span>
-                            <span class="star active" onclick="setVetStars(4)"><i class="fa-solid fa-bone"></i></span>
-                            <span class="star active" onclick="setVetStars(5)"><i class="fa-solid fa-bone"></i></span>
+                        <input type="date" id="my-vet-date" class="auto-save" style="width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid #ffe5df; border-radius:10px; font-family:'Poppins'; background:white;">
+                        <div style="display:flex; align-items:center; justify-content:center; gap:8px; padding: 0 4px;">
+                            <span style="font-size:0.9rem; color:#7a5a58; font-weight:700; white-space:nowrap;" data-i18n="lblMyVetStars">評分</span>
+                            <div class="star-rating" id="myVetStars">
+                                <span class="star active" onclick="setVetStars(1)"><i class="fa-solid fa-bone"></i></span>
+                                <span class="star active" onclick="setVetStars(2)"><i class="fa-solid fa-bone"></i></span>
+                                <span class="star active" onclick="setVetStars(3)"><i class="fa-solid fa-bone"></i></span>
+                                <span class="star active" onclick="setVetStars(4)"><i class="fa-solid fa-bone"></i></span>
+                                <span class="star active" onclick="setVetStars(5)"><i class="fa-solid fa-bone"></i></span>
+                            </div>
                         </div>
                     </div>
                     <textarea id="my-vet-note" class="auto-save" style="height: 80px;" data-i18n-placeholder="phMyVetNote" placeholder="寫下看診心得、醫師態度或注意事項給自己參考..."></textarea>
@@ -2601,6 +2618,17 @@
             }
         }
 
+        function parseAgeYears(ageStr) {
+            if (!ageStr) return null;
+            const zhMap = { '零':0, '一':1, '二':2, '兩':2, '三':3, '四':4, '五':5, '六':6, '七':7, '八':8, '九':9, '十':10 };
+            let s = ageStr.replace(/[零一二兩三四五六七八九十]/g, m => zhMap[m]);
+            const m = s.match(/(\d+(\.\d+)?)/);
+            if (!m) return null;
+            const num = parseFloat(m[1]);
+            if (/月|month|mo|wk|週|周/.test(s)) return num / 12;
+            return num;
+        }
+
         function highlightExerciseRow() {
             const rows = document.querySelectorAll('.exercise-table tbody tr');
             rows.forEach(tr => tr.classList.remove('exercise-selected'));
@@ -2609,14 +2637,12 @@
             const weight = parseFloat(document.getElementById('p-weight')?.value || '');
             if (!ageStr && !breedStr && isNaN(weight)) return;
 
-            let idx = 1; // Default: Mid Energy (index 1)
-            const ageNumMatch = ageStr.match(/(\d+(\.\d+)?)/);
-            const ageNum = ageNumMatch ? parseFloat(ageNumMatch[1]) : null;
-            const isMonths = /月|month|mo|wk|週|周|幼/.test(ageStr);
+            const ageYears = parseAgeYears(ageStr);
+            let idx = 1; // Default: Mid Energy
 
-            if ((isMonths && (ageNum === null || ageNum < 12)) || (ageNum !== null && ageNum < 1)) {
+            if (/幼/.test(ageStr) || (ageYears !== null && ageYears < 1)) {
                 idx = 3; // Puppy
-            } else if (/高齡|老|senior/.test(ageStr) || (ageNum !== null && !isMonths && ageNum >= 7)) {
+            } else if (/高齡|老|senior/.test(ageStr) || (ageYears !== null && ageYears >= 7)) {
                 idx = 4; // Senior
             } else if (/邊境|哈士奇|黃金|拉布拉多|柯基|柴犬|米格魯|傑克羅素|牧羊|薩摩耶|border|husky|golden|labrador|corgi|shiba|beagle|jack russell|samoyed|shepherd/.test(breedStr) || (!isNaN(weight) && weight >= 20)) {
                 idx = 0; // High Energy
@@ -3477,7 +3503,7 @@
                     ? `<span class="vet-dist">${lang === 'zh' ? `約 ${v.dist} km` : `~${v.dist} km`}</span>`
                     : '';
                 const mapUrl = `https://www.google.com/maps/search/${encodeURIComponent(v.name + ' ' + v.address)}`;
-                const gmapBtnLabel = lang === 'zh' ? '查看 Google 評價與營業時間' : 'Google Reviews & Hours';
+                const gmapBtnLabel = lang === 'zh' ? 'Google評價和營業時間' : 'Google Reviews & Hours';
                 const cleanTel = v.tel ? v.tel.replace(/[^0-9+#*]/g, '') : '';
                 const telHtml = v.tel
                     ? `<a href="tel:${cleanTel}" style="color:#5d688a; text-decoration:none; font-weight:600;"><i class="fa-solid fa-phone"></i> ${v.tel}</a>`
@@ -3489,7 +3515,7 @@
                 return `
                 <div class="vet-card">
                     <div class="vet-card-header">
-                        <div class="vet-name">${v.name} <span style="font-size:0.8rem; font-weight:600; color:#7a5a58;">[${v.district}]</span></div>
+                        <div class="vet-name">${v.name}</div>
                         <div class="vet-meta">
                             ${distHtml}
                             <a href="${mapUrl}" target="_blank" style="font-size:0.8rem; color:#5d688a; background:white; border:1.5px solid #5d688a; padding:3px 10px; border-radius:999px; text-decoration:none; font-weight:700;"><i class="fa-brands fa-google"></i> ${gmapBtnLabel}</a>
