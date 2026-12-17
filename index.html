@@ -1419,14 +1419,16 @@
                     <div class="deworm-row" style="margin-bottom: 10px; align-items: center;">
                         <input type="text" id="my-vet-name" list="vetNamesList" class="auto-save" style="padding:10px; border:1px solid #ffe5df; border-radius:10px; font-family:'Poppins';" data-i18n-placeholder="phMyVetName" placeholder="輸入或選擇獸醫院名稱...">
                         <datalist id="vetNamesList"></datalist>
-                        <div style="display:flex; align-items:center; justify-content:center;">
-                            <div class="star-rating" id="myVetStars">
-                                <span class="star active" onclick="setVetStars(1)"><i class="fa-solid fa-bone"></i></span>
-                                <span class="star active" onclick="setVetStars(2)"><i class="fa-solid fa-bone"></i></span>
-                                <span class="star active" onclick="setVetStars(3)"><i class="fa-solid fa-bone"></i></span>
-                                <span class="star active" onclick="setVetStars(4)"><i class="fa-solid fa-bone"></i></span>
-                                <span class="star active" onclick="setVetStars(5)"><i class="fa-solid fa-bone"></i></span>
-                            </div>
+                        <input type="date" id="my-vet-date" class="auto-save" style="padding:10px; border:1px solid #ffe5df; border-radius:10px; font-family:'Poppins'; background:white;">
+                    </div>
+                    <div style="display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:10px;">
+                        <span style="font-size:0.9rem; color:#7a5a58; font-weight:700;" data-i18n="lblMyVetStars">評分</span>
+                        <div class="star-rating" id="myVetStars">
+                            <span class="star active" onclick="setVetStars(1)"><i class="fa-solid fa-bone"></i></span>
+                            <span class="star active" onclick="setVetStars(2)"><i class="fa-solid fa-bone"></i></span>
+                            <span class="star active" onclick="setVetStars(3)"><i class="fa-solid fa-bone"></i></span>
+                            <span class="star active" onclick="setVetStars(4)"><i class="fa-solid fa-bone"></i></span>
+                            <span class="star active" onclick="setVetStars(5)"><i class="fa-solid fa-bone"></i></span>
                         </div>
                     </div>
                     <textarea id="my-vet-note" class="auto-save" style="height: 80px;" data-i18n-placeholder="phMyVetNote" placeholder="寫下看診心得、醫師態度或注意事項給自己參考..."></textarea>
@@ -2172,6 +2174,7 @@
                 checkupTitle: "Medical Checkup Records",
                 kibbleGuideTitle: "Dog Kibble Guide",
                 vetReviewTitle: "Vet Visit Diary",
+                lblMyVetStars: "Rating",
                 phMyVetName: "Enter or select clinic name...",
                 phMyVetNote: "Write visit notes, doctor's attitude, or reminders...",
                 lblCheckupDate: "Checkup Date",
@@ -2334,6 +2337,7 @@
                 checkupTitle: "醫療檢查紀錄",
                 kibbleGuideTitle: "狗狗飼料建議表",
                 vetReviewTitle: "看診日記",
+                lblMyVetStars: "評分",
                 phMyVetName: "輸入或選擇獸醫院名稱...",
                 phMyVetNote: "寫下看診心得、醫師態度或注意事項給自己參考...",
                 lblCheckupDate: "健檢日期",
@@ -2682,13 +2686,14 @@
 
         function saveMyVetReview(btn) {
             const name = (document.getElementById('my-vet-name')?.value || '').trim();
+            const visitDate = document.getElementById('my-vet-date')?.value || '';
             const note = (document.getElementById('my-vet-note')?.value || '').trim();
-            if (!name && !note) return;
+            if (!name && !note && !visitDate) return;
             const history = JSON.parse(localStorage.getItem('dogData_vetReviewHistory') || '[]');
             const now = new Date();
             const timeStr = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
             const starsStr = '★'.repeat(currentVetStars) + '☆'.repeat(5 - currentVetStars);
-            history.unshift({ time: timeStr, text: `${name || '-'}｜${starsStr}\n${note}` });
+            history.unshift({ time: timeStr, text: `${visitDate ? visitDate + '｜' : ''}${name || '-'}｜${starsStr}\n${note}` });
             localStorage.setItem('dogData_vetReviewHistory', JSON.stringify(history));
             renderLogHistory('vetReviewHistoryBox', 'vetReview');
             const lang = localStorage.getItem('dogCareLang') || 'en';
