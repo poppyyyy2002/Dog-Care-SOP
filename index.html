@@ -293,6 +293,38 @@
             color: #7a5a58;
         }
 
+        .compact-details summary {
+            padding: 10px 14px;
+            font-size: 0.88rem;
+            border-radius: 10px;
+        }
+        .compact-details summary::after {
+            font-size: 1.15rem;
+        }
+        .kibble-table th, .kibble-table td {
+            vertical-align: top;
+            padding: 14px 12px;
+        }
+        .kibble-table td:first-child {
+            font-weight: 700;
+            color: #5d688a;
+            white-space: nowrap;
+        }
+        .brand-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .brand-pill {
+            background: #fff2ef;
+            color: #7a5a58;
+            border: 1px solid #ffe5df;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
         .checkup-chips {
             display: flex;
             flex-wrap: wrap;
@@ -420,6 +452,38 @@
             color: #7a5a58;
         }
 
+        .compact-details summary {
+            padding: 10px 14px;
+            font-size: 0.88rem;
+            border-radius: 10px;
+        }
+        .compact-details summary::after {
+            font-size: 1.15rem;
+        }
+        .kibble-table th, .kibble-table td {
+            vertical-align: top;
+            padding: 14px 12px;
+        }
+        .kibble-table td:first-child {
+            font-weight: 700;
+            color: #5d688a;
+            white-space: nowrap;
+        }
+        .brand-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .brand-pill {
+            background: #fff2ef;
+            color: #7a5a58;
+            border: 1px solid #ffe5df;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
         .checkup-chips {
             display: flex;
             flex-wrap: wrap;
@@ -1521,46 +1585,48 @@
                     <input type="date" id="chk-next-date" class="auto-save">
                 </div>
             </div>
-            <details style="margin-bottom: 12px;">
-                <summary data-i18n="lblCheckupType" style="font-size: 0.95rem;">檢查類型（可複選）</summary>
-                <div class="faq-content">
-                    <div class="checkup-chips" id="chk-type-chips">
-                        <label class="checkup-chip"><input type="checkbox" value="basic" onchange="renderCheckupSubOptions()"> 基礎健檢</label>
-                        <label class="checkup-chip"><input type="checkbox" value="advanced" onchange="renderCheckupSubOptions()"> 進階／全套健檢</label>
-                        <label class="checkup-chip"><input type="checkbox" value="specific" onchange="renderCheckupSubOptions()"> 特定目的檢查</label>
+            <div class="deworm-row" style="margin-bottom: 12px; align-items: start;">
+                <details class="compact-details" style="margin-bottom: 0;">
+                    <summary data-i18n="lblCheckupType">檢查類型（可複選）</summary>
+                    <div class="faq-content">
+                        <div class="checkup-chips" id="chk-type-chips">
+                            <label class="checkup-chip"><input type="checkbox" value="basic" onchange="renderCheckupSubOptions()"> 基礎健檢</label>
+                            <label class="checkup-chip"><input type="checkbox" value="advanced" onchange="renderCheckupSubOptions()"> 進階／全套健檢</label>
+                            <label class="checkup-chip"><input type="checkbox" value="specific" onchange="renderCheckupSubOptions()"> 特定目的檢查</label>
+                        </div>
+                        <div id="chk-sub-options" class="checkup-chips" style="margin-top: 8px;"></div>
                     </div>
-                    <div id="chk-sub-options" class="checkup-chips" style="margin-top: 8px;"></div>
-                </div>
-            </details>
-            <details style="margin-bottom: 12px;">
-                <summary data-i18n="lblCheckupReason" style="font-size: 0.95rem;">檢查原因（可複選）</summary>
-                <div class="faq-content">
-                    <div class="checkup-chips" id="chk-reason-chips">
-                        <label class="checkup-chip"><input type="checkbox" value="定期追蹤（年度／半年健檢）"> 定期追蹤（年度／半年健檢）</label>
-                        <label class="checkup-chip"><input type="checkbox" value="洗牙"> 洗牙</label>
-                        <label class="checkup-chip"><input type="checkbox" value="結紮"> 結紮</label>
-                        <label class="checkup-chip"><input type="checkbox" value="拔牙"> 拔牙</label>
-                        <label class="checkup-chip"><input type="checkbox" value="開刀"> 開刀</label>
-                        <label class="checkup-chip"><input type="checkbox" value="接種疫苗前"> 接種疫苗前</label>
-                        <label class="checkup-chip"><input type="checkbox" value="變得愛喝水"> 變得愛喝水</label>
-                        <label class="checkup-chip"><input type="checkbox" value="尿量變多"> 尿量變多</label>
-                        <label class="checkup-chip"><input type="checkbox" value="食慾變差或暴增"> 食慾變差或暴增</label>
-                        <label class="checkup-chip"><input type="checkbox" value="精神萎靡"> 精神萎靡</label>
-                        <label class="checkup-chip"><input type="checkbox" value="不愛走動"> 不愛走動</label>
-                        <label class="checkup-chip"><input type="checkbox" value="摸到不明腫塊"> 摸到不明腫塊</label>
-                        <label class="checkup-chip"><input type="checkbox" value="走路一跛一跛"> 走路一跛一跛</label>
-                        <label class="checkup-chip"><input type="checkbox" value="頻繁甩頭抓耳朵"> 頻繁甩頭抓耳朵</label>
-                        <label class="checkup-chip"><input type="checkbox" value="掉毛嚴重"> 掉毛嚴重</label>
-                        <label class="checkup-chip"><input type="checkbox" value="有異味"> 有異味</label>
-                        <label class="checkup-chip"><input type="checkbox" value="反覆嘔吐"> 反覆嘔吐</label>
-                        <label class="checkup-chip"><input type="checkbox" value="軟便拉肚子"> 軟便拉肚子</label>
-                        <label class="checkup-chip"><input type="checkbox" value="咳嗽"> 咳嗽</label>
-                        <label class="checkup-chip"><input type="checkbox" value="喘氣聲變大"> 喘氣聲變大</label>
-                        <label class="checkup-chip"><input type="checkbox" value="運動一下就很容易累"> 運動一下就很容易累</label>
+                </details>
+                <details class="compact-details" style="margin-bottom: 0;">
+                    <summary data-i18n="lblCheckupReason">檢查原因（可複選）</summary>
+                    <div class="faq-content">
+                        <div class="checkup-chips" id="chk-reason-chips">
+                            <label class="checkup-chip"><input type="checkbox" value="定期追蹤（年度／半年健檢）"> 定期追蹤（年度／半年健檢）</label>
+                            <label class="checkup-chip"><input type="checkbox" value="洗牙"> 洗牙</label>
+                            <label class="checkup-chip"><input type="checkbox" value="結紮"> 結紮</label>
+                            <label class="checkup-chip"><input type="checkbox" value="拔牙"> 拔牙</label>
+                            <label class="checkup-chip"><input type="checkbox" value="開刀"> 開刀</label>
+                            <label class="checkup-chip"><input type="checkbox" value="接種疫苗前"> 接種疫苗前</label>
+                            <label class="checkup-chip"><input type="checkbox" value="變得愛喝水"> 變得愛喝水</label>
+                            <label class="checkup-chip"><input type="checkbox" value="尿量變多"> 尿量變多</label>
+                            <label class="checkup-chip"><input type="checkbox" value="食慾變差或暴增"> 食慾變差或暴增</label>
+                            <label class="checkup-chip"><input type="checkbox" value="精神萎靡"> 精神萎靡</label>
+                            <label class="checkup-chip"><input type="checkbox" value="不愛走動"> 不愛走動</label>
+                            <label class="checkup-chip"><input type="checkbox" value="摸到不明腫塊"> 摸到不明腫塊</label>
+                            <label class="checkup-chip"><input type="checkbox" value="走路一跛一跛"> 走路一跛一跛</label>
+                            <label class="checkup-chip"><input type="checkbox" value="頻繁甩頭抓耳朵"> 頻繁甩頭抓耳朵</label>
+                            <label class="checkup-chip"><input type="checkbox" value="掉毛嚴重"> 掉毛嚴重</label>
+                            <label class="checkup-chip"><input type="checkbox" value="有異味"> 有異味</label>
+                            <label class="checkup-chip"><input type="checkbox" value="反覆嘔吐"> 反覆嘔吐</label>
+                            <label class="checkup-chip"><input type="checkbox" value="軟便拉肚子"> 軟便拉肚子</label>
+                            <label class="checkup-chip"><input type="checkbox" value="咳嗽"> 咳嗽</label>
+                            <label class="checkup-chip"><input type="checkbox" value="喘氣聲變大"> 喘氣聲變大</label>
+                            <label class="checkup-chip"><input type="checkbox" value="運動一下就很容易累"> 運動一下就很容易累</label>
+                        </div>
+                        <input type="text" id="chk-reason-custom" class="auto-save" style="margin-top: 8px; width:100%; box-sizing:border-box; border:1px solid #ffe5df; padding:8px 10px; border-radius:10px; font-family:'Poppins';" placeholder="其他原因（可自填）...">
                     </div>
-                    <input type="text" id="chk-reason-custom" class="auto-save" style="margin-top: 8px; width:100%; box-sizing:border-box; border:1px solid #ffe5df; padding:10px; border-radius:10px; font-family:'Poppins';" placeholder="其他原因（可自填）...">
-                </div>
-            </details>
+                </details>
+            </div>
             <div class="deworm-row" style="margin-bottom: 12px;">
                 <div class="info-field">
                     <label data-i18n="lblUploadPdf">Upload PDF Report</label>
@@ -1593,61 +1659,61 @@
                 <button type="button" class="faq-cat-btn" onclick="showKibbleTab('byProcess', this)" data-i18n="kgTabProcess">依飼料型態／製程</button>
             </div>
             <div id="kibble-tab-byType" class="kibble-tab-panel" style="overflow-x: auto;">
-                <table class="exercise-table">
+                <table class="exercise-table kibble-table">
                     <thead>
                         <tr>
-                            <th style="white-space:nowrap;">狗狗類型</th>
+                            <th>狗狗類型</th>
                             <th>挑選核心重點</th>
-                            <th>推薦進口品牌與系列</th>
+                            <th>推薦進口品牌</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><td>幼犬（離乳～1歲）</td><td>高蛋白、高熱量、DHA、均衡鈣磷比、小顆粒好咀嚼</td><td>Royal Canin 法國皇家（幼犬）、Hill's 希爾思（幼犬）、ORIJEN 歐睿健、ACANA 愛肯拿、Farmina 法米納、Wellness、Blackwood 柏萊富、TOMA-PRO 優格</td></tr>
-                        <tr><td>成犬（1～7歲）</td><td>維持肌肉量與代謝，依活動量選擇蛋白與脂肪比例</td><td>ACANA、FirstMate 第一饗宴、Nutram 紐頓、Nutrience 紐崔斯、Farmina 法米納、Wellness、Halo、Blackwood 柏萊富、TOMA-PRO 優格、Taste of the Wild、Wealtz 維爾滋</td></tr>
-                        <tr><td>高齡犬／熟齡犬（7歲+）</td><td>低磷減輕腎臟負擔、適度低卡、好消化蛋白、含葡萄糖胺/軟骨素</td><td>Nutram 紐頓（S10）、now Fresh（老犬）、Hill's 希爾思（7+/11+）、GO! Solutions、FirstMate、ACANA、TOMA-PRO 優格、Wealtz 維爾滋</td></tr>
-                        <tr><td>小型犬／迷你犬／品種專用</td><td>小顆粒好咬、能量密度高、護齒、皮毛保養</td><td>Royal Canin 法國皇家（品種專用）、Hill's 希爾思（小型及迷你）、Nutrience 紐崔斯、FirstMate、Oven-Baked 烘焙客、Taste of the Wild、TOMA-PRO 優格</td></tr>
-                        <tr><td>大型犬／巨型犬</td><td>控制成長速度與鈣磷比、大顆粒防狼吞虎嚥、關節保健</td><td>Hill's 希爾思（大型犬）、Royal Canin 法國皇家（大型犬）、ACANA 愛肯拿、Farmina 法米納（中大型潔牙顆粒）、Blackwood 柏萊富、TOMA-PRO 優格</td></tr>
-                        <tr><td>過敏／皮膚敏感犬</td><td>單一動物蛋白（鹿、羊、鴨、海魚、稀有肉）、無穀或單一碳水</td><td>Natural Balance 自然平衡、Addiction 自然癮食（鹿肉/袋鼠）、FirstMate（海魚/羊肉）、ACANA（美膚鴨/羊）、Farmina（海洋系列）、AvoDerm 愛酪麗、Instinct 原點</td></tr>
-                        <tr><td>腸胃敏感／軟便犬</td><td>溫和好消化蛋白、益生菌／益菌生、適度膳食纖維</td><td>Hill's 希爾思（完美消化）、Blackwood 柏萊富（鮭魚+糙米）、Wellness（益生菌）、Instinct 原點（腸胃保健）、Halo 嘿囉、Annamaet 安娜美廚</td></tr>
-                        <tr><td>挑嘴犬</td><td>高含肉量、原肉香氣、凍乾或濕食混搭</td><td>ZIWI 巔峰、K9 Natural、NZ Natural 鮮開凍（woof）、Instinct 原點（凍乾混糧）、Stella &amp; Chewy's、ORIJEN 歐睿健、ACANA（挑嘴）、The Honest Kitchen</td></tr>
-                        <tr><td>體重管理／結紮犬</td><td>低脂、高纖維增加飽足感、維持肌肉不流失</td><td>Hill's 希爾思（完美體重／低卡）、Royal Canin（體重控制／結紮）、Instinct 原點（低脂雞肉）、Wellness CORE（低卡）、GO! Solutions、Blackwood（低卡）</td></tr>
-                        <tr><td>特殊疾病（須獸醫評估）</td><td>精準控制蛋白質、磷、鈉、脂肪或纖維比例</td><td>Royal Canin 法國皇家（處方系列：腸胃、低脂、腎臟、泌尿、水解蛋白等）、Hill's 希爾思（處方系列：w/d、i/d、k/d、c/d、z/d 等）</td></tr>
+                        <tr><td>幼犬（離乳～1歲）</td><td>高蛋白、高熱量、DHA、均衡鈣磷比、小顆粒</td><td><div class="brand-pills"><span class="brand-pill">Royal Canin 法國皇家</span><span class="brand-pill">Hill's 希爾思</span><span class="brand-pill">ORIJEN 歐睿健</span><span class="brand-pill">ACANA 愛肯拿</span><span class="brand-pill">Farmina 法米納</span><span class="brand-pill">Wellness</span><span class="brand-pill">Blackwood 柏萊富</span><span class="brand-pill">TOMA-PRO 優格</span></div></td></tr>
+                        <tr><td>成犬（1～7歲）</td><td>維持肌肉量與代謝，依活動量選蛋白與脂肪比</td><td><div class="brand-pills"><span class="brand-pill">ACANA</span><span class="brand-pill">FirstMate 第一饗宴</span><span class="brand-pill">Nutram 紐頓</span><span class="brand-pill">Nutrience 紐崔斯</span><span class="brand-pill">Farmina 法米納</span><span class="brand-pill">Wellness</span><span class="brand-pill">Halo 嘿囉</span><span class="brand-pill">Blackwood 柏萊富</span><span class="brand-pill">Taste of the Wild</span><span class="brand-pill">Wealtz 維爾滋</span></div></td></tr>
+                        <tr><td>高齡犬（7歲+）</td><td>低磷護腎、適度低卡、好消化蛋白、關節保養</td><td><div class="brand-pills"><span class="brand-pill">Nutram 紐頓 S10</span><span class="brand-pill">now Fresh</span><span class="brand-pill">Hill's 希爾思 7+/11+</span><span class="brand-pill">GO! Solutions</span><span class="brand-pill">FirstMate</span><span class="brand-pill">ACANA</span><span class="brand-pill">TOMA-PRO 優格</span><span class="brand-pill">Wealtz 維爾滋</span></div></td></tr>
+                        <tr><td>小型／品種專用</td><td>小顆粒好咬、能量密度高、護齒、皮毛保養</td><td><div class="brand-pills"><span class="brand-pill">Royal Canin 品種專用</span><span class="brand-pill">Hill's 小型及迷你</span><span class="brand-pill">Nutrience</span><span class="brand-pill">FirstMate</span><span class="brand-pill">Oven-Baked 烘焙客</span><span class="brand-pill">Taste of the Wild</span><span class="brand-pill">TOMA-PRO 優格</span></div></td></tr>
+                        <tr><td>大型／巨型犬</td><td>控制成長速度與鈣磷比、大顆粒、關節保健</td><td><div class="brand-pills"><span class="brand-pill">Hill's 希爾思</span><span class="brand-pill">Royal Canin 法國皇家</span><span class="brand-pill">ACANA 愛肯拿</span><span class="brand-pill">Farmina 潔牙顆粒</span><span class="brand-pill">Blackwood 柏萊富</span><span class="brand-pill">TOMA-PRO 優格</span></div></td></tr>
+                        <tr><td>過敏／皮膚敏感</td><td>單一動物蛋白（鹿、羊、鴨、海魚）、無穀低敏</td><td><div class="brand-pills"><span class="brand-pill">Natural Balance 自然平衡</span><span class="brand-pill">Addiction 自然癮食</span><span class="brand-pill">FirstMate 第一饗宴</span><span class="brand-pill">ACANA 美膚</span><span class="brand-pill">Farmina 海洋系列</span><span class="brand-pill">AvoDerm 愛酪麗</span><span class="brand-pill">Instinct 原點</span></div></td></tr>
+                        <tr><td>腸胃敏感／軟便</td><td>溫和好消化蛋白、益生菌／益菌生、膳食纖維</td><td><div class="brand-pills"><span class="brand-pill">Hill's 完美消化</span><span class="brand-pill">Blackwood 鮭魚糙米</span><span class="brand-pill">Wellness</span><span class="brand-pill">Instinct 腸胃保健</span><span class="brand-pill">Halo 嘿囉</span><span class="brand-pill">Annamaet 安娜美廚</span></div></td></tr>
+                        <tr><td>挑嘴犬</td><td>高含肉量、原肉香氣、凍乾或濕食混搭</td><td><div class="brand-pills"><span class="brand-pill">ZIWI 巔峰</span><span class="brand-pill">K9 Natural</span><span class="brand-pill">NZ Natural 鮮開凍</span><span class="brand-pill">Instinct 凍乾混糧</span><span class="brand-pill">Stella &amp; Chewy's</span><span class="brand-pill">ORIJEN 歐睿健</span><span class="brand-pill">The Honest Kitchen</span></div></td></tr>
+                        <tr><td>體重管理／結紮</td><td>低脂、高纖維增加飽足感、維持肌肉不流失</td><td><div class="brand-pills"><span class="brand-pill">Hill's 完美體重</span><span class="brand-pill">Royal Canin 結紮/體控</span><span class="brand-pill">Instinct 低脂雞肉</span><span class="brand-pill">Wellness CORE 低卡</span><span class="brand-pill">GO! Solutions</span><span class="brand-pill">Blackwood 低卡</span></div></td></tr>
+                        <tr><td>特殊疾病（處方）</td><td>須獸醫評估，精準控制蛋白、磷、鈉或脂肪比例</td><td><div class="brand-pills"><span class="brand-pill">Royal Canin 處方系列</span><span class="brand-pill">Hill's 處方系列 (w/d, i/d, k/d, c/d, z/d)</span></div></td></tr>
                     </tbody>
                 </table>
             </div>
             <div id="kibble-tab-byOrigin" class="kibble-tab-panel" style="display:none; overflow-x: auto;">
-                <table class="exercise-table">
+                <table class="exercise-table kibble-table">
                     <thead>
                         <tr>
-                            <th style="white-space:nowrap;">區域／產地</th>
+                            <th>區域／產地</th>
                             <th>台灣常見進口品牌</th>
-                            <th>品牌定位與特色速覽</th>
+                            <th>品牌定位與特色</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><td>加拿大</td><td>ORIJEN 歐睿健（原名渴望）、ACANA 愛肯拿、FirstMate 第一饗宴、Nutram 紐頓、Nutrience 紐崔斯、BOREAL 波瑞歐、Oven-Baked 烘焙客、Carna4 卡娜芙、now Fresh 鮮肉無穀、GO! Solutions、Open Farm 開放農場</td><td>全球無穀天然糧主力產區。歐睿健、愛肯拿主打高肉量；第一饗宴、紐頓價格相對親民；烘焙客、Carna4 主打低溫烘焙。</td></tr>
-                        <tr><td>美國</td><td>Hill's 希爾思、Instinct 原點、Wellness、Halo 嘿囉、Blackwood 柏萊富、TOMA-PRO 優格、Annamaet 安娜美廚、Natural Balance、AvoDerm 愛酪麗、Artemis、Fromm 楓格、Taste of the Wild 海陸饗宴、Earthborn、Holistic Select、Canidae 卡比、Merrick 奇跡、Nulo、Nutro 美士、Stella &amp; Chewy's、The Honest Kitchen、RAWZ、Health Extension、Evolve、Verus、Essence、Bixbi、Purina 普瑞納、Lucy Pet</td><td>品牌數最多、跨度最大。涵蓋科學處方（希爾思）、凍乾與高蛋白（原點、Stella &amp; Chewy's、RAWZ）、脫水糧（The Honest Kitchen）以及多年獲 WDJ 推薦的日常天然糧。</td></tr>
-                        <tr><td>紐西蘭</td><td>ZIWI 巔峰、K9 Natural、NZ Natural 鮮開凍（woof）、Addiction 自然癮食（ADD）</td><td>以放牧肉源與稀有肉類（鹿肉、袋鼠、草飼羊）聞名，主力是風乾、凍乾、微蒸熟成糧與高含肉量主食罐。</td></tr>
-                        <tr><td>歐洲</td><td>Royal Canin 法國皇家（法）、Farmina 法米納（義）</td><td>皇家主攻品種專用與臨床處方糧；法米納以 N&amp;D 低穀／無穀與天然海洋系列在高階乾糧市場佔有率極高。</td></tr>
-                        <tr><td>韓國</td><td>Wealtz 維爾滋</td><td>主打高肉類蛋白、無穀低敏與獨立小包裝防潮設計。</td></tr>
+                        <tr><td>加拿大</td><td><div class="brand-pills"><span class="brand-pill">ORIJEN 歐睿健</span><span class="brand-pill">ACANA 愛肯拿</span><span class="brand-pill">FirstMate 第一饗宴</span><span class="brand-pill">Nutram 紐頓</span><span class="brand-pill">Nutrience 紐崔斯</span><span class="brand-pill">BOREAL 波瑞歐</span><span class="brand-pill">Oven-Baked 烘焙客</span><span class="brand-pill">Carna4 卡娜芙</span><span class="brand-pill">now Fresh</span><span class="brand-pill">GO! Solutions</span><span class="brand-pill">Open Farm</span></div></td><td>全球無穀天然糧主力產區，涵蓋高肉量、親民天然糧與低溫烘焙糧。</td></tr>
+                        <tr><td>美國</td><td><div class="brand-pills"><span class="brand-pill">Hill's 希爾思</span><span class="brand-pill">Instinct 原點</span><span class="brand-pill">Wellness</span><span class="brand-pill">Halo 嘿囉</span><span class="brand-pill">Blackwood 柏萊富</span><span class="brand-pill">TOMA-PRO 優格</span><span class="brand-pill">Natural Balance</span><span class="brand-pill">Taste of the Wild</span><span class="brand-pill">Stella &amp; Chewy's</span><span class="brand-pill">The Honest Kitchen</span><span class="brand-pill">RAWZ</span><span class="brand-pill">Fromm 楓格</span><span class="brand-pill">Nulo</span></div></td><td>品牌數最多，涵蓋科學處方、凍乾與高蛋白、脫水糧及 WDJ 推薦日常糧。</td></tr>
+                        <tr><td>紐西蘭</td><td><div class="brand-pills"><span class="brand-pill">ZIWI 巔峰</span><span class="brand-pill">K9 Natural</span><span class="brand-pill">NZ Natural 鮮開凍</span><span class="brand-pill">Addiction 自然癮食</span></div></td><td>放牧肉源與稀有肉類（鹿肉、袋鼠、草飼羊），主打風乾、凍乾與高含肉量主食。</td></tr>
+                        <tr><td>歐洲</td><td><div class="brand-pills"><span class="brand-pill">Royal Canin 法國皇家（法）</span><span class="brand-pill">Farmina 法米納（義）</span></div></td><td>皇家專攻品種與臨床處方糧；法米納 N&amp;D 與海洋系列在高階乾糧市佔率極高。</td></tr>
+                        <tr><td>韓國</td><td><div class="brand-pills"><span class="brand-pill">Wealtz 維爾滋</span></div></td><td>主打高肉類蛋白、無穀低敏與獨立小包裝防潮設計。</td></tr>
                     </tbody>
                 </table>
             </div>
             <div id="kibble-tab-byProcess" class="kibble-tab-panel" style="display:none; overflow-x: auto;">
-                <table class="exercise-table">
+                <table class="exercise-table kibble-table">
                     <thead>
                         <tr>
-                            <th style="white-space:nowrap;">飼料型態／製程</th>
+                            <th>飼料型態／製程</th>
                             <th>核心特色與優缺點</th>
                             <th>代表進口品牌</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><td>傳統膨化乾糧</td><td>最普遍、性價比高、好保存；高溫高壓製程部分營養需額外噴塗添加</td><td>Royal Canin、Hill's、ORIJEN、ACANA、Farmina、FirstMate、Nutram、Blackwood、TOMA-PRO、Wellness 等</td></tr>
-                        <tr><td>低溫烘焙糧</td><td>低溫慢烘保留較多原食材營養與香氣、表面不油膩；單價較高</td><td>Oven-Baked 烘焙客、Carna4 卡娜芙、RAWZ（部分系列）</td></tr>
-                        <tr><td>風乾／微蒸熟成糧</td><td>肉含量極高（常達 90%+）、口感接近肉乾、適口性極佳；單價高，可當主食或配料</td><td>ZIWI 巔峰、Addiction 自然癮食（風乾系列）</td></tr>
-                        <tr><td>冷凍乾燥（凍乾）糧</td><td>生食急凍脫水，保留完整酵素與營養；可加水還原或混乾糧增加食慾</td><td>K9 Natural、NZ Natural 鮮開凍（woof）、Stella &amp; Chewy's、Instinct 原點（凍乾系列）</td></tr>
-                        <tr><td>脫水糧</td><td>溫和脫水製程，加水還原成濕食糊狀，好消化且補水佳</td><td>The Honest Kitchen</td></tr>
+                        <tr><td>傳統膨化乾糧</td><td>最普遍、性價比高、好保存；高溫高壓製程部分營養需額外噴塗</td><td><div class="brand-pills"><span class="brand-pill">Royal Canin</span><span class="brand-pill">Hill's</span><span class="brand-pill">ORIJEN</span><span class="brand-pill">ACANA</span><span class="brand-pill">Farmina</span><span class="brand-pill">FirstMate</span><span class="brand-pill">Nutram</span><span class="brand-pill">Blackwood</span></div></td></tr>
+                        <tr><td>低溫烘焙糧</td><td>低溫慢烘保留較多原食材營養與香氣、表面不油膩；單價較高</td><td><div class="brand-pills"><span class="brand-pill">Oven-Baked 烘焙客</span><span class="brand-pill">Carna4 卡娜芙</span><span class="brand-pill">RAWZ</span></div></td></tr>
+                        <tr><td>風乾／微蒸熟成</td><td>肉含量極高（達 90%+）、口感似肉乾、適口性極佳；單價高</td><td><div class="brand-pills"><span class="brand-pill">ZIWI 巔峰</span><span class="brand-pill">Addiction 自然癮食</span></div></td></tr>
+                        <tr><td>冷凍乾燥（凍乾）</td><td>生食急凍脫水保留完整酵素與營養；可加水還原或混乾糧</td><td><div class="brand-pills"><span class="brand-pill">K9 Natural</span><span class="brand-pill">NZ Natural 鮮開凍</span><span class="brand-pill">Stella &amp; Chewy's</span><span class="brand-pill">Instinct 原點</span></div></td></tr>
+                        <tr><td>脫水糧</td><td>溫和脫水製程，加水還原成濕食糊狀，好消化且補水佳</td><td><div class="brand-pills"><span class="brand-pill">The Honest Kitchen</span></div></td></tr>
                     </tbody>
                 </table>
             </div>
