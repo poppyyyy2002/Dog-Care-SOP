@@ -301,14 +301,29 @@
         .compact-details summary::after {
             font-size: 1.15rem;
         }
+        .kibble-table {
+            width: 100%;
+            table-layout: fixed;
+        }
         .kibble-table th, .kibble-table td {
-            vertical-align: top;
+            vertical-align: middle;
             padding: 14px 12px;
         }
-        .kibble-table td:first-child {
+        .kibble-table th:nth-child(1),
+        .kibble-table td:nth-child(1) {
+            width: 18%;
+            text-align: center;
             font-weight: 700;
             color: #5d688a;
-            white-space: nowrap;
+        }
+        .kibble-table th:nth-child(2),
+        .kibble-table td:nth-child(2) {
+            width: 32%;
+            text-align: center;
+        }
+        .kibble-table th:nth-child(3),
+        .kibble-table td:nth-child(3) {
+            width: 50%;
         }
         .brand-pills {
             display: flex;
@@ -460,14 +475,29 @@
         .compact-details summary::after {
             font-size: 1.15rem;
         }
+        .kibble-table {
+            width: 100%;
+            table-layout: fixed;
+        }
         .kibble-table th, .kibble-table td {
-            vertical-align: top;
+            vertical-align: middle;
             padding: 14px 12px;
         }
-        .kibble-table td:first-child {
+        .kibble-table th:nth-child(1),
+        .kibble-table td:nth-child(1) {
+            width: 18%;
+            text-align: center;
             font-weight: 700;
             color: #5d688a;
-            white-space: nowrap;
+        }
+        .kibble-table th:nth-child(2),
+        .kibble-table td:nth-child(2) {
+            width: 32%;
+            text-align: center;
+        }
+        .kibble-table th:nth-child(3),
+        .kibble-table td:nth-child(3) {
+            width: 50%;
         }
         .brand-pills {
             display: flex;
@@ -1669,8 +1699,8 @@
                     <thead>
                         <tr>
                             <th>狗狗類型</th>
-                            <th>挑選核心重點</th>
-                            <th>推薦進口品牌</th>
+                            <th>特點</th>
+                            <th>飼料品牌</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -1692,16 +1722,16 @@
                     <thead>
                         <tr>
                             <th>區域／產地</th>
-                            <th>台灣常見進口品牌</th>
-                            <th>品牌定位與特色</th>
+                            <th>特點</th>
+                            <th>飼料品牌</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><td>加拿大</td><td><div class="brand-pills"><span class="brand-pill">ORIJEN 歐睿健</span><span class="brand-pill">ACANA 愛肯拿</span><span class="brand-pill">FirstMate 第一饗宴</span><span class="brand-pill">Nutram 紐頓</span><span class="brand-pill">Nutrience 紐崔斯</span><span class="brand-pill">BOREAL 波瑞歐</span><span class="brand-pill">Oven-Baked 烘焙客</span><span class="brand-pill">Carna4 卡娜芙</span><span class="brand-pill">now Fresh</span><span class="brand-pill">GO! Solutions</span><span class="brand-pill">Open Farm</span></div></td><td>全球無穀天然糧主力產區，涵蓋高肉量、親民天然糧與低溫烘焙糧。</td></tr>
-                        <tr><td>美國</td><td><div class="brand-pills"><span class="brand-pill">Hill's 希爾思</span><span class="brand-pill">Instinct 原點</span><span class="brand-pill">Wellness</span><span class="brand-pill">Halo 嘿囉</span><span class="brand-pill">Blackwood 柏萊富</span><span class="brand-pill">TOMA-PRO 優格</span><span class="brand-pill">Natural Balance</span><span class="brand-pill">Taste of the Wild</span><span class="brand-pill">Stella &amp; Chewy's</span><span class="brand-pill">The Honest Kitchen</span><span class="brand-pill">RAWZ</span><span class="brand-pill">Fromm 楓格</span><span class="brand-pill">Nulo</span></div></td><td>品牌數最多，涵蓋科學處方、凍乾與高蛋白、脫水糧及 WDJ 推薦日常糧。</td></tr>
-                        <tr><td>紐西蘭</td><td><div class="brand-pills"><span class="brand-pill">ZIWI 巔峰</span><span class="brand-pill">K9 Natural</span><span class="brand-pill">NZ Natural 鮮開凍</span><span class="brand-pill">Addiction 自然癮食</span></div></td><td>放牧肉源與稀有肉類（鹿肉、袋鼠、草飼羊），主打風乾、凍乾與高含肉量主食。</td></tr>
-                        <tr><td>歐洲</td><td><div class="brand-pills"><span class="brand-pill">Royal Canin 法國皇家（法）</span><span class="brand-pill">Farmina 法米納（義）</span></div></td><td>皇家專攻品種與臨床處方糧；法米納 N&amp;D 與海洋系列在高階乾糧市佔率極高。</td></tr>
-                        <tr><td>韓國</td><td><div class="brand-pills"><span class="brand-pill">Wealtz 維爾滋</span></div></td><td>主打高肉類蛋白、無穀低敏與獨立小包裝防潮設計。</td></tr>
+                        <tr><td>加拿大</td><td>全球無穀天然糧主力產區，涵蓋高肉量、親民天然糧與低溫烘焙糧。</td><td><div class="brand-pills"><span class="brand-pill">ORIJEN 歐睿健</span><span class="brand-pill">ACANA 愛肯拿</span><span class="brand-pill">FirstMate 第一饗宴</span><span class="brand-pill">Nutram 紐頓</span><span class="brand-pill">Nutrience 紐崔斯</span><span class="brand-pill">BOREAL 波瑞歐</span><span class="brand-pill">Oven-Baked 烘焙客</span><span class="brand-pill">Carna4 卡娜芙</span><span class="brand-pill">now Fresh</span><span class="brand-pill">GO! Solutions</span><span class="brand-pill">Open Farm</span></div></td></tr>
+                        <tr><td>美國</td><td>品牌數最多，涵蓋科學處方、凍乾與高蛋白、脫水糧及 WDJ 推薦日常糧。</td><td><div class="brand-pills"><span class="brand-pill">Hill's 希爾思</span><span class="brand-pill">Instinct 原點</span><span class="brand-pill">Wellness</span><span class="brand-pill">Halo 嘿囉</span><span class="brand-pill">Blackwood 柏萊富</span><span class="brand-pill">TOMA-PRO 優格</span><span class="brand-pill">Natural Balance</span><span class="brand-pill">Taste of the Wild</span><span class="brand-pill">Stella &amp; Chewy's</span><span class="brand-pill">The Honest Kitchen</span><span class="brand-pill">RAWZ</span><span class="brand-pill">Fromm 楓格</span><span class="brand-pill">Nulo</span></div></td></tr>
+                        <tr><td>紐西蘭</td><td>放牧肉源與稀有肉類（鹿肉、袋鼠、草飼羊），主打風乾、凍乾與高含肉量主食。</td><td><div class="brand-pills"><span class="brand-pill">ZIWI 巔峰</span><span class="brand-pill">K9 Natural</span><span class="brand-pill">NZ Natural 鮮開凍</span><span class="brand-pill">Addiction 自然癮食</span></div></td></tr>
+                        <tr><td>歐洲</td><td>皇家專攻品種與臨床處方糧；法米納 N&amp;D 與海洋系列在高階乾糧市佔率極高。</td><td><div class="brand-pills"><span class="brand-pill">Royal Canin 法國皇家（法）</span><span class="brand-pill">Farmina 法米納（義）</span></div></td></tr>
+                        <tr><td>韓國</td><td>主打高肉類蛋白、無穀低敏與獨立小包裝防潮設計。</td><td><div class="brand-pills"><span class="brand-pill">Wealtz 維爾滋</span></div></td></tr>
                     </tbody>
                 </table>
             </div>
@@ -1710,15 +1740,15 @@
                     <thead>
                         <tr>
                             <th>飼料型態／製程</th>
-                            <th>核心特色與優缺點</th>
-                            <th>代表進口品牌</th>
+                            <th>特點</th>
+                            <th>飼料品牌</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><td>傳統膨化乾糧</td><td>最普遍、性價比高、好保存；高溫高壓製程部分營養需額外噴塗</td><td><div class="brand-pills"><span class="brand-pill">Royal Canin</span><span class="brand-pill">Hill's</span><span class="brand-pill">ORIJEN</span><span class="brand-pill">ACANA</span><span class="brand-pill">Farmina</span><span class="brand-pill">FirstMate</span><span class="brand-pill">Nutram</span><span class="brand-pill">Blackwood</span></div></td></tr>
+                        <tr><td>傳統乾糧</td><td>最普遍、性價比高、好保存；高溫高壓製程部分營養需額外噴塗</td><td><div class="brand-pills"><span class="brand-pill">Royal Canin</span><span class="brand-pill">Hill's</span><span class="brand-pill">ORIJEN</span><span class="brand-pill">ACANA</span><span class="brand-pill">Farmina</span><span class="brand-pill">FirstMate</span><span class="brand-pill">Nutram</span><span class="brand-pill">Blackwood</span></div></td></tr>
                         <tr><td>低溫烘焙糧</td><td>低溫慢烘保留較多原食材營養與香氣、表面不油膩；單價較高</td><td><div class="brand-pills"><span class="brand-pill">Oven-Baked 烘焙客</span><span class="brand-pill">Carna4 卡娜芙</span><span class="brand-pill">RAWZ</span></div></td></tr>
                         <tr><td>風乾／微蒸熟成</td><td>肉含量極高（達 90%+）、口感似肉乾、適口性極佳；單價高</td><td><div class="brand-pills"><span class="brand-pill">ZIWI 巔峰</span><span class="brand-pill">Addiction 自然癮食</span></div></td></tr>
-                        <tr><td>冷凍乾燥（凍乾）</td><td>生食急凍脫水保留完整酵素與營養；可加水還原或混乾糧</td><td><div class="brand-pills"><span class="brand-pill">K9 Natural</span><span class="brand-pill">NZ Natural 鮮開凍</span><span class="brand-pill">Stella &amp; Chewy's</span><span class="brand-pill">Instinct 原點</span></div></td></tr>
+                        <tr><td>冷凍乾燥</td><td>生食急凍脫水保留完整酵素與營養；可加水還原或混乾糧</td><td><div class="brand-pills"><span class="brand-pill">K9 Natural</span><span class="brand-pill">NZ Natural 鮮開凍</span><span class="brand-pill">Stella &amp; Chewy's</span><span class="brand-pill">Instinct 原點</span></div></td></tr>
                         <tr><td>脫水糧</td><td>溫和脫水製程，加水還原成濕食糊狀，好消化且補水佳</td><td><div class="brand-pills"><span class="brand-pill">The Honest Kitchen</span></div></td></tr>
                     </tbody>
                 </table>
