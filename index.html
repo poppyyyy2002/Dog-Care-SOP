@@ -38,6 +38,18 @@
             margin-top: 0;
             margin-bottom: 5px;
             line-height: 1.15;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+        }
+
+        .title-poodle-icon {
+            width: 0.92em;
+            height: 0.92em;
+            flex-shrink: 0;
+            transform: rotate(-6deg);
+            display: block;
         }
 
         .author {
@@ -1443,7 +1455,25 @@
         </div>
 
         <div class="title-hero-row">
-            <h1 data-i18n="mainTitle">🐾 Dog Care SOP</h1>
+            <h1>
+                <svg class="title-poodle-icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <!-- Fluffy poodle crown -->
+                    <path d="M23 26 C21 15 31 11 36 16 C39 10 49 10 51 17 C57 12 65 17 61 27" stroke="#5d688a" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Left fluffy drooping ear -->
+                    <path d="M23 26 C13 24 8 33 12 40 C8 46 11 56 18 56 C23 56 26 51 25 45" stroke="#5d688a" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Right fluffy drooping ear -->
+                    <path d="M61 27 C70 25 74 34 70 41 C73 47 70 57 62 56 C57 56 54 50 56 44" stroke="#5d688a" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Soft rounded poodle muzzle & chin -->
+                    <path d="M25 45 C24 58 32 65 41 65 C50 65 57 58 56 44" stroke="#5d688a" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Eyes -->
+                    <circle cx="33" cy="39" r="3" fill="#5d688a"/>
+                    <circle cx="49" cy="39" r="3" fill="#5d688a"/>
+                    <!-- Nose & gentle smile -->
+                    <ellipse cx="41" cy="48" rx="4.2" ry="3" fill="#5d688a"/>
+                    <path d="M35.5 54 C37 57.5 39.8 57.5 41 54 C42.2 57.5 45 57.5 46.5 54" stroke="#5d688a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span data-i18n="mainTitle">Dog Care SOP</span>
+            </h1>
         </div>
         <span class="author" data-i18n="author">made by Poppy H.</span>
 
@@ -2375,7 +2405,7 @@
             en: {
                 btnPrint: "Export Caretaker Guide",
                 btnEmergency: "Emergency Vet Finder",
-                mainTitle: "🐾 Dog Care SOP",
+                mainTitle: "Dog Care SOP",
                 author: "made by Poppy H.",
                 introText: "Welcome to the Dog Care Manual! We hope this helps first-time dog owners get started quickly. Wishing you and your dog a wonderful time together!",
                 profileTitle: "Dog Profile",
@@ -2542,7 +2572,7 @@
             zh: {
                 btnPrint: "匯出照顧指南",
                 btnEmergency: "尋找 24 小時急診獸醫",
-                mainTitle: "🐾 狗狗照顧 SOP",
+                mainTitle: "狗狗照顧 SOP",
                 author: "made by Poppy H.",
                 introText: "歡迎來到狗狗照護手冊！希望能幫助新手飼主快速上手，祝您與毛孩共度美好時光！",
                 profileTitle: "狗狗檔案",
