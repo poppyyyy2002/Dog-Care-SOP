@@ -41,15 +41,45 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 18px;
+            gap: 10px;
+            cursor: default;
+        }
+
+        .title-poodle-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            margin-right: -4px;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform: rotate(-8deg) translateY(3px);
+        }
+
+        h1:hover .title-poodle-wrap {
+            transform: rotate(6deg) translateY(-6px) scale(1.06);
         }
 
         .title-poodle-icon {
-            width: 0.92em;
-            height: 0.92em;
+            width: 1.12em;
+            height: 1.12em;
             flex-shrink: 0;
-            transform: rotate(-6deg);
             display: block;
+            filter: drop-shadow(0 6px 10px rgba(93, 104, 138, 0.14));
+        }
+
+        .title-poodle-heart {
+            position: absolute;
+            top: -2px;
+            right: 2px;
+            width: 0.28em;
+            height: 0.28em;
+            opacity: 0.9;
+            transform: rotate(14deg);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+        }
+
+        h1:hover .title-poodle-heart {
+            transform: rotate(22deg) translate(4px, -6px) scale(1.22);
+            opacity: 1;
         }
 
         .author {
@@ -1456,22 +1486,29 @@
 
         <div class="title-hero-row">
             <h1>
-                <svg class="title-poodle-icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <!-- Fluffy poodle crown -->
-                    <path d="M23 26 C21 15 31 11 36 16 C39 10 49 10 51 17 C57 12 65 17 61 27" stroke="#5d688a" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-                    <!-- Left fluffy drooping ear -->
-                    <path d="M23 26 C13 24 8 33 12 40 C8 46 11 56 18 56 C23 56 26 51 25 45" stroke="#5d688a" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-                    <!-- Right fluffy drooping ear -->
-                    <path d="M61 27 C70 25 74 34 70 41 C73 47 70 57 62 56 C57 56 54 50 56 44" stroke="#5d688a" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-                    <!-- Soft rounded poodle muzzle & chin -->
-                    <path d="M25 45 C24 58 32 65 41 65 C50 65 57 58 56 44" stroke="#5d688a" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-                    <!-- Eyes -->
-                    <circle cx="33" cy="39" r="3" fill="#5d688a"/>
-                    <circle cx="49" cy="39" r="3" fill="#5d688a"/>
-                    <!-- Nose & gentle smile -->
-                    <ellipse cx="41" cy="48" rx="4.2" ry="3" fill="#5d688a"/>
-                    <path d="M35.5 54 C37 57.5 39.8 57.5 41 54 C42.2 57.5 45 57.5 46.5 54" stroke="#5d688a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
+                <span class="title-poodle-wrap" aria-hidden="true">
+                    <svg class="title-poodle-icon" viewBox="0 0 96 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Chubby fluffy poodle silhouette base (soft cream fill) -->
+                        <path d="M23 28 C19 14 31 8 39 14 C44 6 57 7 60 15 C68 9 77 17 73 29 C84 29 90 40 84 49 C89 58 82 69 72 67 C68 75 59 78 48 78 C37 78 28 75 24 67 C14 69 7 58 12 49 C6 40 12 29 23 28 Z" fill="#fff8f5" stroke="#5d688a" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <!-- Soft chubby cheek puff inner curves -->
+                        <path d="M24 29 C23 39 20 49 23 61" stroke="#5d688a" stroke-width="3.6" stroke-linecap="round" opacity="0.28"/>
+                        <path d="M72 29 C73 39 76 49 73 61" stroke="#5d688a" stroke-width="3.6" stroke-linecap="round" opacity="0.28"/>
+                        <!-- Blush cheeks -->
+                        <ellipse cx="30" cy="54" rx="5.5" ry="3.2" fill="#f4b7ab" opacity="0.65"/>
+                        <ellipse cx="66" cy="54" rx="5.5" ry="3.2" fill="#f4b7ab" opacity="0.65"/>
+                        <!-- Cute round eyes -->
+                        <circle cx="38" cy="44" r="3.8" fill="#5d688a"/>
+                        <circle cx="58" cy="44" r="3.8" fill="#5d688a"/>
+                        <circle cx="36.6" cy="42.6" r="1.2" fill="#ffffff"/>
+                        <circle cx="56.6" cy="42.6" r="1.2" fill="#ffffff"/>
+                        <!-- Plump nose & happy smile -->
+                        <ellipse cx="48" cy="53" rx="5" ry="3.4" fill="#5d688a"/>
+                        <path d="M41.5 59.5 C43.5 63.5 46.8 63.5 48 59.5 C49.2 63.5 52.5 63.5 54.5 59.5" stroke="#5d688a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <svg class="title-poodle-heart" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 21s-7.5-4.8-9.5-9C.9 8.6 2.8 5 6.4 5c2.1 0 3.7 1.1 4.6 2.6h2C13.9 6.1 15.5 5 17.6 5c3.6 0 5.5 3.6 3.9 7-2 4.2-9.5 9-9.5 9z" fill="#7a5a58"/>
+                    </svg>
+                </span>
                 <span data-i18n="mainTitle">Dog Care SOP</span>
             </h1>
         </div>
@@ -1777,7 +1814,7 @@
 
         <div class="section-box" id="sec-kibble-guide">
             <h2 data-i18n="kibbleGuideTitle">Dog Kibble Guide</h2>
-            <p class="section-subnote" data-i18n="kibbleGuideNote">台灣市售進口狗飼料完整指南（排除台灣與中國品牌）</p>
+            <p class="section-subnote" data-i18n="kibbleGuideNote">依照您填寫狗狗檔案的資訊，推薦給您狗狗最適合的！🐩</p>
             <div class="faq-cat-tabs" style="margin-top: 0;">
                 <button type="button" class="faq-cat-btn active" onclick="showKibbleTab('byType', this)" data-i18n="kgTabType">依狗狗類型</button>
                 <button type="button" class="faq-cat-btn" onclick="showKibbleTab('byOrigin', this)" data-i18n="kgTabOrigin">依產地與品牌</button>
@@ -2438,7 +2475,7 @@
                 chk6Desc: `<ul class="checklist-list"><li>Store hazards away: keep electrical cords, cleaners, medications, plastic bags, and toxic foods (chocolate, onions, grapes, xylitol) in cabinets or high places.</li><li>Slip & fall prevention: secure balcony and window gaps.</li><li>Place non-slip mats on smooth tile floors in play areas to protect joints.</li><li>Set up a quiet corner with a bed (or crate), water bowl, and pee pad so your dog has a safe retreat.</li></ul>`,
                 checkupTitle: "Medical Checkup Records",
                 kibbleGuideTitle: "Dog Kibble Guide",
-                kibbleGuideNote: "Comprehensive Imported Dog Kibble Guide in Taiwan (excluding TW/CN brands)",
+                kibbleGuideNote: "Based on your dog's profile, here are the best recommendations! 🐩",
                 kgTabType: "By Dog Type",
                 kgTabOrigin: "By Origin & Brand",
                 kgTabProcess: "By Process / Form",
@@ -2605,7 +2642,7 @@
                 chk6Desc: `<ul class="checklist-list"><li>將電線、清潔劑、藥物、塑膠袋，以及對狗有毒的食物收好，避免誤食或觸電</li><li>防滑與防墜：確認陽台與窗戶縫隙安全</li><li>磁磚等光滑地板，在活動區鋪設防滑墊，保護關節</li><li>在安靜的角落，擺放睡窩或運輸籠、水碗與尿布墊，讓狗狗有能夠躲藏休息的區域</li></ul>`,
                 checkupTitle: "醫療檢查紀錄",
                 kibbleGuideTitle: "狗狗飼料建議表",
-                kibbleGuideNote: "台灣市售進口狗飼料完整指南（排除台灣與中國品牌）",
+                kibbleGuideNote: "依照您填寫狗狗檔案的資訊，推薦給您狗狗最適合的！🐩",
                 kgTabType: "依狗狗類型",
                 kgTabOrigin: "依產地與品牌",
                 kgTabProcess: "依飼料型態",
